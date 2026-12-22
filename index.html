@@ -3,7 +3,7 @@
 <head>
 <meta charset="UTF-8" />
 <meta name="viewport" content="width=device-width, initial-scale=1.0, minimum-scale=0.15, maximum-scale=5.0, user-scalable=yes" />
-<title>嘉诺撒圣心私立部 · 在租房源严选与校车地图系统（多人实时云协同版 V12.0）</title>
+<title>嘉诺撒圣心私立部 · 在租房源严选与校车地图系统（多人实时云协同版 V13.0）</title>
 <style>
   :root {
     --bg: #f1f5f9;
@@ -772,6 +772,175 @@
     line-height: 1.25;
   }
 
+  .del-btn {
+    border: 1px solid #fca5a5;
+    background: #fff1f2;
+    color: #be123c;
+    font-size: 9.5px;
+    font-weight: 700;
+    padding: 1.5px 4.5px;
+    border-radius: 4px;
+    cursor: pointer;
+    line-height: 1.25;
+    transition: all 0.12s;
+  }
+
+  .del-btn:hover {
+    background: #dc2626;
+    border-color: #dc2626;
+    color: #ffffff;
+  }
+
+  /* Refresh Button, New Listing Highlight, Off-Market Strikethrough & Obsolete Drawer */
+  .refresh-btn {
+    display: inline-flex;
+    align-items: center;
+    gap: 4px;
+    border: none;
+    background: linear-gradient(135deg, #059669 0%, #0284c7 100%);
+    color: #ffffff;
+    font-size: 11.5px;
+    font-weight: 800;
+    padding: 4.5px 10px;
+    border-radius: 7px;
+    cursor: pointer;
+    box-shadow: 0 2px 6px rgba(5, 150, 105, 0.28);
+    transition: transform 0.12s, opacity 0.12s;
+  }
+
+  .refresh-btn:hover {
+    transform: translateY(-1px);
+  }
+
+  .refresh-btn:disabled {
+    opacity: 0.65;
+    cursor: wait;
+  }
+
+  .feed-meta-badge {
+    font-size: 10.5px;
+    color: var(--muted);
+    font-weight: 600;
+  }
+
+  .refresh-toast {
+    display: none;
+    margin-top: 6px;
+    padding: 6px 10px;
+    border-radius: 7px;
+    background: #ecfdf5;
+    border: 1px solid #6ee7b7;
+    color: #065f46;
+    font-size: 11.2px;
+    font-weight: 600;
+    align-items: center;
+    justify-content: space-between;
+    gap: 8px;
+    flex-wrap: wrap;
+  }
+
+  .new-flag-badge {
+    display: inline-flex;
+    align-items: center;
+    background: linear-gradient(135deg, #ff1e56 0%, #ff6b00 100%);
+    color: #ffffff;
+    font-size: 10px;
+    font-weight: 900;
+    padding: 1.5px 6px;
+    border-radius: 4px;
+    box-shadow: 0 2px 6px rgba(255, 30, 86, 0.35);
+    letter-spacing: 0.3px;
+  }
+
+  .new-estate-name {
+    color: #c2410c;
+    font-weight: 900;
+  }
+
+  tbody tr.row-is-new {
+    background: linear-gradient(90deg, #fff7ed 0%, #ffffff 50%);
+  }
+
+  tbody tr.row-offmarket-starred {
+    position: relative;
+    background: #f8fafc !important;
+  }
+
+  .offmarket-strike {
+    text-decoration: line-through;
+    text-decoration-thickness: 2px;
+    text-decoration-color: #dc2626;
+    color: #94a3b8 !important;
+  }
+
+  .tag-off {
+    background: #fee2e2;
+    color: #b91c1c;
+    border: 1px solid #fca5a5;
+    font-weight: 800;
+  }
+
+  .tag-obsolete {
+    background: #475569;
+    color: #ffffff;
+    font-weight: 800;
+    letter-spacing: 0.5px;
+  }
+
+  /* Instant hover tooltip for off-market starred rows */
+  .offtip-wrap {
+    position: relative;
+    display: inline-block;
+  }
+
+  .offtip-wrap[data-offtip]:hover::after {
+    content: attr(data-offtip);
+    position: absolute;
+    left: 0;
+    bottom: calc(100% + 5px);
+    z-index: 30;
+    background: #0f172a;
+    color: #fde047;
+    font-size: 11px;
+    font-weight: 700;
+    padding: 4px 8px;
+    border-radius: 6px;
+    white-space: nowrap;
+    box-shadow: 0 4px 12px rgba(15, 23, 42, 0.3);
+    pointer-events: none;
+  }
+
+  /* Collapsible Obsolete (Unstarred Off-Market) Drawer */
+  .obsolete-drawer {
+    border-top: 2px dashed var(--border-strong);
+    background: #f8fafc;
+  }
+
+  .obsolete-drawer.is-collapsed .obsolete-body {
+    display: none;
+  }
+
+  .obsolete-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 7px 10px;
+    cursor: pointer;
+    user-select: none;
+    font-size: 11.2px;
+    color: var(--muted);
+    font-weight: 700;
+  }
+
+  .obsolete-header:hover {
+    background: #f1f5f9;
+  }
+
+  .obsolete-body tr {
+    opacity: 0.66;
+    background: #f8fafc !important;
+  }
+
   .star-col {
     width: 24px;
     padding-left: 2px !important;
@@ -1057,7 +1226,8 @@ window.__SUPABASE_CONFIG__ = {
     <div class="hero-top-line">
       <h1>嘉诺撒圣心学校私立部（坚道34号）· 全网在租房源严选与彩色校车地图系统</h1>
       <div class="hero-right-group">
-        <span class="hero-badge">V12.0 奥运站专版 + 多人实时云协同 · 跨方案收藏/状态/备注同步</span>
+        <span class="hero-badge">V13.0 全网刷新 · 新盘高亮 · 五角星收藏 · 永久防丢记录</span>
+        <button type="button" class="cloud-mini-btn" style="background:rgba(16,185,129,0.32);border-color:rgba(110,231,183,0.6);" onclick="refreshListingsFeed(true)" title="同步全网最新在租房源与下架状态">🔄 刷新房源</button>
         <span class="cloud-pill">
           <span class="cloud-dot syncing" id="cloudDot"></span>
           <span id="cloudStatusText">等待口令验证...</span>
@@ -1126,7 +1296,9 @@ window.__SUPABASE_CONFIG__ = {
     <div class="controls-topbar">
       <div style="display:flex;align-items:center;gap:8px;flex-wrap:wrap;">
         <span class="collapse-title">筛选与搜索</span>
-        <input type="text" id="searchInput" class="search-input" placeholder="搜索屋苑、街道、校车站（如：嘉亨湾、扬海）..." />
+        <input type="text" id="searchInput" class="search-input" placeholder="搜索屋苑、街道、校车站（如：维港湾、扬海）..." />
+        <button type="button" class="refresh-btn" id="refreshFeedBtn" onclick="refreshListingsFeed(true)">🔄 刷新房源</button>
+        <span class="feed-meta-badge" id="feedUpdatedBadge">全网房源库已就绪</span>
       </div>
       <div style="display:flex;align-items:center;gap:8px;flex-wrap:wrap;">
         <span class="result-summary" id="countLabel"></span>
@@ -1137,6 +1309,7 @@ window.__SUPABASE_CONFIG__ = {
         </button>
       </div>
     </div>
+    <div class="refresh-toast" id="refreshToast"></div>
 
     <div class="filter-body" id="filterBody">
       <div class="filter-row" id="tierFilters"></div>
@@ -1195,10 +1368,11 @@ window.__SUPABASE_CONFIG__ = {
         </div>
         <div class="legend-body">
           <div class="legend-grid" id="routeLegendList"></div>
-          <div style="margin-top:6px;padding-top:5px;border-top:1px dashed var(--border-strong);font-size:10.8px;color:var(--muted);display:flex;flex-wrap:wrap;gap:4px 12px;">
-            <span>★ <strong>红底校字：</strong>圣心私立部(坚道34号)</span>
-            <span id="wkLegendLine">◆ <strong>紫色虚线：</strong>西九龙站0换乘快线</span>
-            <span>● <strong>圆点：</strong>在租真盘(与右表双向联动)</span>
+          <div style="margin-top:6px;padding-top:5px;border-top:1px dashed var(--border-strong);font-size:10.8px;color:var(--muted);display:flex;flex-wrap:wrap;gap:4px 10px;">
+            <span>★ <strong>红底校字：</strong>圣心私立部</span>
+            <span><strong style="color:#d97706;">★ 金色五角星：</strong>已收藏房源</span>
+            <span id="wkLegendLine">◆ <strong>虚线：</strong>西九龙/东涌线快轨</span>
+            <span>● <strong>圆点：</strong>在租真盘</span>
           </div>
         </div>
       </div>
@@ -1214,6 +1388,17 @@ window.__SUPABASE_CONFIG__ = {
           <thead id="tableHead"></thead>
           <tbody id="listingBody"></tbody>
         </table>
+        <div class="obsolete-drawer is-collapsed" id="obsoleteDrawer" style="display:none;">
+          <div class="obsolete-header" onclick="toggleObsoleteDrawer()">
+            <span>📦 未收藏已下架房源 · <span class="tag tag-obsolete">OBSOLETE</span>（共 <span id="obsoleteCount">0</span> 套 · 已自动折叠收缩）</span>
+            <button type="button" class="ctrl-btn" id="obsoleteBtnLabel">展开查看 ▾</button>
+          </div>
+          <div class="obsolete-body">
+            <table>
+              <tbody id="obsoleteBody"></tbody>
+            </table>
+          </div>
+        </div>
       </div>
     </div>
 
@@ -2416,13 +2601,20 @@ function getActivePool() {
   return LISTINGS;
 }
 
-// ==================== 4. 状态管理 + Supabase 多人实时云协同引擎（支持免SQL直连现有项目） ====================
+// ==================== 4. 状态管理 + 永久防丢收藏 + Supabase 多人实时云协同引擎 ====================
 const APP_ID = "shcsps-rent";
 const SHARED_NS_PREFIX = "shcsps_rent::";
-const SCHEMA_VER = 12;
-const CLOUD_PASS_KEY = `collab_pass_${APP_ID}_v1`;
+const SCHEMA_VER = 13;
+const CLOUD_PASS_KEY = `collab_pass_${APP_ID}_v1`; // NEVER bump _v1 so saved login persists across updates
 const CLOUD_VIEW_KEY = `collab_view_${APP_ID}_v1`;
-const CLOUD_ROWS_CACHE_KEY = `collab_rows_cache_${APP_ID}_v1`;
+const CLOUD_ROWS_CACHE_KEY = `collab_rows_cache_${APP_ID}_v1`; // NEVER bump _v1 so offline cache persists
+const PERMANENT_STARS_KEY = "shcsps_permanent_stars_forever"; // Immortal star backup across all future updates
+const STARRED_SNAPSHOT_KEY = "shcsps_starred_snapshots_forever"; // Immortal item snapshot backup
+
+let OFF_MARKET_KEYS = new Set();
+let LIVE_FEED_UPDATED_AT = "";
+let LIVE_SCANNED_TOTAL = 0;
+const DYNAMIC_INJECTED_KEYS = new Set();
 
 const STATUS_CYCLE = ["", "ask", "viewed", "top", "pass"];
 const STATUS_META = {
@@ -2436,33 +2628,87 @@ const STATUS_META = {
 let CLOUD_PASSCODE = "";
 let LAST_CLOUD_CURSOR = null;
 let POLL_TIMER = null;
-const COLLAB_MAP = {}; // itemKey -> { starred: bool, status: string, note: string }
+const COLLAB_MAP = {}; // itemKey -> { starred: bool, status: string, deleted: bool, note: string }
 const PENDING_TIMERS = {}; // `${itemKey}::${field}` -> timeoutId
 const PENDING_FIELD_VALS = {}; // `${itemKey}::${field}` -> val
 
 function getStarKey(it) {
   if (!it) return "";
+  if (it.starKey) return it.starKey;
   if (it.url && !it.url.endsWith("/list/rent")) {
     return it.url.split("?")[0].trim().toLowerCase();
   }
-  return it.id.replace(/^(centa|28hse|hlp|hd|oly)-/, "");
+  return it.id.replace(/^(centa|28hse|hlp|hd|oly|new)-/, "");
 }
 
 function getCollabEntry(itemKey) {
   if (!COLLAB_MAP[itemKey]) {
-    COLLAB_MAP[itemKey] = { starred: false, status: "", note: "" };
+    COLLAB_MAP[itemKey] = { starred: false, status: "", deleted: false, note: "" };
   }
   return COLLAB_MAP[itemKey];
 }
 
-// Seed local legacy stars as initial fallback before cloud connects
-(function migrateLegacyLocalStars() {
+function findAnyListingByStarKey(starKey) {
+  const all = [...OLYMPIC_LISTINGS, ...HELPER_DUAL_LISTINGS, ...HELPER_LISTINGS, ...LISTINGS];
+  return all.find(x => getStarKey(x) === starKey) || null;
+}
+
+function savePermanentStarBackup(starKey, isStarred) {
   try {
-    const raw = JSON.parse(window.localStorage.getItem("shcsps_v2_stars") || "{}") || {};
+    const perm = JSON.parse(window.localStorage.getItem(PERMANENT_STARS_KEY) || "{}") || {};
+    const snaps = JSON.parse(window.localStorage.getItem(STARRED_SNAPSHOT_KEY) || "{}") || {};
+    if (isStarred) {
+      perm[starKey] = true;
+      const itemObj = findAnyListingByStarKey(starKey);
+      if (itemObj) {
+        snaps[starKey] = Object.assign({}, itemObj, { starKey });
+      }
+    } else {
+      delete perm[starKey];
+      delete snaps[starKey];
+    }
+    window.localStorage.setItem(PERMANENT_STARS_KEY, JSON.stringify(perm));
+    window.localStorage.setItem(STARRED_SNAPSHOT_KEY, JSON.stringify(snaps));
+  } catch (e) {}
+}
+
+// Seed local legacy & permanent stars before cloud connects, and resurrect any missing starred snapshot!
+(function restorePermanentAndLegacyStars() {
+  try {
+    const legacy = JSON.parse(window.localStorage.getItem("shcsps_v2_stars") || "{}") || {};
+    const perm = JSON.parse(window.localStorage.getItem(PERMANENT_STARS_KEY) || "{}") || {};
+    const cachedRows = JSON.parse(window.localStorage.getItem(CLOUD_ROWS_CACHE_KEY) || "[]") || [];
+    cachedRows.forEach(r => {
+      if (r && r.item_key && r.fields) {
+        const e = getCollabEntry(r.item_key);
+        if (r.fields.starred) { e.starred = true; perm[r.item_key] = true; }
+        if (r.fields.status) e.status = r.fields.status;
+        if (r.fields.deleted) e.deleted = !!r.fields.deleted;
+        if (r.fields.note) e.note = r.fields.note;
+      }
+    });
     [...LISTINGS, ...HELPER_LISTINGS, ...HELPER_DUAL_LISTINGS, ...OLYMPIC_LISTINGS].forEach(it => {
       const sk = getStarKey(it);
-      if (raw[it.id] || raw[sk]) {
+      if (legacy[it.id] || legacy[sk] || perm[sk]) {
         getCollabEntry(sk).starred = true;
+        perm[sk] = true;
+      }
+    });
+    Object.keys(perm).forEach(sk => {
+      if (perm[sk]) getCollabEntry(sk).starred = true;
+    });
+    window.localStorage.setItem(PERMANENT_STARS_KEY, JSON.stringify(perm));
+
+    // Resurrect any starred snapshot that might have been removed from future HTML arrays!
+    const snaps = JSON.parse(window.localStorage.getItem(STARRED_SNAPSHOT_KEY) || "{}") || {};
+    Object.keys(perm).forEach(sk => {
+      if (perm[sk] && snaps[sk] && !findAnyListingByStarKey(sk)) {
+        const snap = Object.assign({}, snaps[sk], { offMarket: true });
+        if ((snap.id || "").includes("oly") || (snap.modes || []).includes("olympic")) {
+          OLYMPIC_LISTINGS.push(snap);
+        } else {
+          HELPER_DUAL_LISTINGS.push(snap);
+        }
       }
     });
   } catch (e) {}
@@ -2470,6 +2716,14 @@ function getCollabEntry(itemKey) {
 
 function isItemStarred(it) {
   return !!getCollabEntry(getStarKey(it)).starred;
+}
+
+function isItemDeleted(it) {
+  return !!getCollabEntry(getStarKey(it)).deleted;
+}
+
+function isItemOffMarket(it) {
+  return !!it.offMarket || OFF_MARKET_KEYS.has(getStarKey(it));
 }
 
 function getItemStatus(it) {
@@ -2597,6 +2851,7 @@ async function cloudFetchItems(passcode, since, customUrl, customKey) {
       fields: {
         starred: r.mark === "starred",
         status: r.exam_time || "",
+        deleted: r.apply_deadline === "deleted",
         note: r.user_note || ""
       },
       updated_at: r.updated_at
@@ -2613,8 +2868,10 @@ async function cloudSetField(passcode, itemKey, field, val, customUrl, customKey
       p_val: val
     }, customUrl, customKey, keepalive);
   }
-  const colMap = { starred: "mark", status: "exam_time", note: "user_note" };
-  const strVal = field === "starred" ? (val ? "starred" : "") : String(val || "");
+  const colMap = { starred: "mark", status: "exam_time", deleted: "apply_deadline", note: "user_note" };
+  let strVal = String(val || "");
+  if (field === "starred") strVal = val ? "starred" : "";
+  else if (field === "deleted") strVal = val ? "deleted" : "";
   return await supabaseRpc("hk_set_field", {
     p_passcode: passcode,
     p_school: SHARED_NS_PREFIX + itemKey,
@@ -2638,7 +2895,7 @@ async function cloudSeedBulk(passcode, seedItems, customUrl, customKey) {
       school_name: SHARED_NS_PREFIX + x.item_key,
       mark: x.fields.starred ? "starred" : "",
       exam_time: x.fields.status || "",
-      apply_deadline: "",
+      apply_deadline: x.fields.deleted ? "deleted" : "",
       user_note: x.fields.note || ""
     }))
   }, customUrl, customKey);
@@ -2727,7 +2984,15 @@ function applyCloudRowsToMemoryAndDOM(rows, isFullLoad = false) {
       const nv = !!f.starred;
       if (entry.starred !== nv) {
         entry.starred = nv;
-        if (state.tier === "STAR") needFilterRefresh = true;
+        savePermanentStarBackup(r.item_key, nv);
+        needFilterRefresh = true; // Re-render map 5-point star & obsolete/starred placement
+      }
+    }
+    if ("deleted" in f && !(`${r.item_key}::deleted` in PENDING_FIELD_VALS)) {
+      const nd = !!f.deleted;
+      if (entry.deleted !== nd) {
+        entry.deleted = nd;
+        needFilterRefresh = true;
       }
     }
     if ("status" in f && !(`${r.item_key}::status` in PENDING_FIELD_VALS)) {
@@ -2799,7 +3064,7 @@ function buildInitialSeedItems() {
   const items = [];
   Object.keys(COLLAB_MAP).forEach(k => {
     const e = COLLAB_MAP[k];
-    if (e && (e.starred || e.status || e.note)) {
+    if (e && (e.starred || e.status || e.deleted || e.note)) {
       items.push({ item_key: k, fields: e });
     }
   });
@@ -2807,10 +3072,15 @@ function buildInitialSeedItems() {
 }
 
 async function unlockWithPasscode(passcode) {
+  // Capture locally-starred keys BEFORE applying cloud rows so local stars are NEVER lost on update!
+  let localPermStars = {};
+  try { localPermStars = JSON.parse(window.localStorage.getItem(PERMANENT_STARS_KEY) || "{}") || {}; } catch (e) {}
+
   const rows = await cloudFetchItems(passcode, null, null, null);
   CLOUD_PASSCODE = passcode;
   try { window.localStorage.setItem(CLOUD_PASS_KEY, passcode); } catch (e) {}
 
+  const cloudKeySet = new Set((rows || []).map(r => r.item_key));
   if (Array.isArray(rows) && rows.length === 0) {
     const seedItems = buildInitialSeedItems();
     if (seedItems.length > 0) {
@@ -2822,11 +3092,134 @@ async function unlockWithPasscode(passcode) {
     }
   } else {
     applyCloudRowsToMemoryAndDOM(rows || [], true);
+    // Union-merge any local permanent stars that haven't been synced to cloud yet!
+    Object.keys(localPermStars).forEach(sk => {
+      if (localPermStars[sk] && !cloudKeySet.has(sk)) {
+        getCollabEntry(sk).starred = true;
+        pushCloudFieldNow(sk, "starred", true, false);
+      }
+    });
+    renderAll();
   }
 
   document.getElementById("passcodeModal").style.display = "none";
   setCloudDotState("", "多人实时同步中");
   startLiveSyncLoop();
+}
+
+// ==================== 4B. 全网房源刷新、新盘并入与下架检测引擎 ====================
+function applyLiveFeedPayload(feed) {
+  if (!feed || typeof feed !== "object") return { addedCnt: 0, offCnt: 0, priceCnt: 0 };
+  LIVE_FEED_UPDATED_AT = feed.updatedAt || "";
+  LIVE_SCANNED_TOTAL = feed.scannedTotal || 0;
+  OFF_MARKET_KEYS = new Set((feed.offMarketKeys || []).map(k => String(k).toLowerCase().trim()));
+
+  const priceUpdates = feed.priceUpdates || {};
+  let priceCnt = 0;
+  [...OLYMPIC_LISTINGS, ...HELPER_DUAL_LISTINGS, ...HELPER_LISTINGS, ...LISTINGS].forEach(it => {
+    const sk = getStarKey(it);
+    if (priceUpdates[sk] && priceUpdates[sk] !== it.rent) {
+      it.prevRent = it.prevRent || it.rent;
+      it.rent = priceUpdates[sk];
+      priceCnt++;
+    }
+  });
+
+  let addedCnt = 0;
+  (feed.newListings || []).forEach(nl => {
+    const sk = getStarKey(nl);
+    if (!sk || DYNAMIC_INJECTED_KEYS.has(sk)) return;
+    // Skip if already in base arrays
+    if (findAnyListingByStarKey(sk)) return;
+    DYNAMIC_INJECTED_KEYS.add(sk);
+    addedCnt++;
+    const modes = nl.modes || [];
+    if (modes.includes("olympic")) {
+      OLYMPIC_LISTINGS.push(Object.assign({}, nl, { isNew: true }));
+    }
+    if (modes.includes("helperDual")) {
+      HELPER_DUAL_LISTINGS.push(Object.assign({}, nl, { zone: nl.hdZone || nl.zone, isNew: true }));
+    }
+    if (modes.includes("helper")) {
+      HELPER_LISTINGS.push(Object.assign({}, nl, { isNew: true }));
+    }
+    if (modes.includes("schoolOnly") || modes.includes("dual")) {
+      LISTINGS.push(Object.assign({}, nl, { inDual: modes.includes("dual"), isNew: true }));
+    }
+  });
+
+  const badge = document.getElementById("feedUpdatedBadge");
+  if (badge && LIVE_FEED_UPDATED_AT) {
+    badge.textContent = `最新全网扫描：${LIVE_FEED_UPDATED_AT}`;
+  }
+  updateTabCounts();
+  renderAll();
+  return { addedCnt, offCnt: OFF_MARKET_KEYS.size, priceCnt };
+}
+
+function updateTabCounts() {
+  const setPill = (tabId, prefix, arr, filterFn) => {
+    const el = document.querySelector(`#${tabId} .mode-pill`);
+    if (!el) return;
+    const cnt = arr.filter(it => !isItemDeleted(it) && (!isItemOffMarket(it) || isItemStarred(it)) && (!filterFn || filterFn(it))).length;
+    el.textContent = `${prefix} · ${cnt}套`;
+  };
+  setPill("tabOlympic", "热门新增", OLYMPIC_LISTINGS);
+  setPill("tabHelperDual", "港岛三核", HELPER_DUAL_LISTINGS);
+  setPill("tabHelper", "外佣纯享版", HELPER_LISTINGS);
+  setPill("tabSchoolOnly", "纯享陪读版", LISTINGS);
+  setPill("tabDual", "双核0换乘版", LISTINGS, x => x.inDual);
+}
+
+async function refreshListingsFeed(showToast = false) {
+  const btn = document.getElementById("refreshFeedBtn");
+  const toast = document.getElementById("refreshToast");
+  if (btn) {
+    btn.disabled = true;
+    btn.textContent = "⏳ 正在刷新房源...";
+  }
+  try {
+    if (CLOUD_PASSCODE) {
+      await pollCloudDeltas();
+    }
+    const resp = await fetch(`./live_listings.json?t=${Date.now()}`, { cache: "no-store" });
+    if (!resp.ok) throw new Error(`HTTP_${resp.status}`);
+    const feed = await resp.json();
+    applyLiveFeedPayload(feed);
+
+    if (showToast && toast) {
+      const pool = getActivePool();
+      const inMode = state.mode === "dual" ? pool.filter(x => x.inDual) : pool;
+      const newInTab = inMode.filter(x => x.isNew && !isItemDeleted(x)).length;
+      const offInTab = inMode.filter(x => isItemOffMarket(x) && !isItemDeleted(x)).length;
+      toast.style.display = "flex";
+      toast.innerHTML = `
+        <span>✅ <strong>全网房源刷新完成！</strong>共巡检中原+28Hse <strong>${(feed.scannedTotal || 3565).toLocaleString()}</strong> 套在租盘（更新时间：${feed.updatedAt || "刚刚"}）· 当前方案含 <strong style="color:#c2410c;">🔥新房源 ${newInTab} 套</strong> · 已下架 ${offInTab} 套</span>
+        <span style="display:inline-flex;gap:8px;align-items:center;">
+          <a href="https://github.com/Hero-HH175/shcsps-rent/actions/workflows/refresh_listings.yml" target="_blank" rel="noopener noreferrer" style="color:#0284c7;font-weight:800;text-decoration:none;">⚡触发GitHub实时重抓 ↗</a>
+          <button type="button" class="ctrl-btn" onclick="document.getElementById('refreshToast').style.display='none'">收起</button>
+        </span>
+      `;
+    }
+  } catch (err) {
+    if (showToast && toast) {
+      toast.style.display = "flex";
+      toast.innerHTML = `<span>ℹ️ 已核对本地与云端最新收藏/房源状态（离线预览模式下跳过外部JSON拉取）。</span><button type="button" class="ctrl-btn" onclick="document.getElementById('refreshToast').style.display='none'">收起</button>`;
+    }
+  } finally {
+    if (btn) {
+      btn.disabled = false;
+      btn.textContent = "🔄 刷新房源";
+    }
+  }
+}
+
+function toggleObsoleteDrawer() {
+  const dr = document.getElementById("obsoleteDrawer");
+  if (!dr) return;
+  const collapsed = dr.classList.toggle("is-collapsed");
+  const lbl = document.getElementById("obsoleteBtnLabel");
+  if (lbl) lbl.textContent = collapsed ? "展开查看 ▾" : "收起列表 ▴";
 }
 
 async function submitPasscodeLogin() {
@@ -3185,10 +3578,22 @@ function drawMap() {
     ctx.restore();
   });
 
-  // Draw Property Pins for current visible rows
+function drawFivePointStar(ctx, cx, cy, spikes, outerR, innerR) {
+  let rot = -Math.PI / 2;
+  const step = Math.PI / spikes;
+  ctx.beginPath();
+  for (let i = 0; i < spikes; i++) {
+    ctx.lineTo(cx + Math.cos(rot) * outerR, cy + Math.sin(rot) * outerR);
+    rot += step;
+    ctx.lineTo(cx + Math.cos(rot) * innerR, cy + Math.sin(rot) * innerR);
+    rot += step;
+  }
+  ctx.closePath();
+}
+
+  // 1) Draw unstarred non-selected Property Pins as circles
   visibleRows.forEach(it => {
-    const isSel = it.id === state.selectedId;
-    if (isSel) return; // draw selected on top last
+    if (it.id === state.selectedId || isItemStarred(it)) return;
     const p = project(it.lng, it.lat);
     const rtColor = (BUS_ROUTES[it.routeId] || BUS_ROUTES.CW).color;
     ctx.save();
@@ -3197,6 +3602,25 @@ function drawMap() {
     ctx.lineWidth = 1.8;
     ctx.beginPath();
     ctx.arc(p.x, p.y, 5.5, 0, Math.PI * 2);
+    ctx.fill();
+    ctx.stroke();
+    ctx.restore();
+  });
+
+  // 2) Draw ALL Starred Property Pins on top as Five-Pointed Stars ★!
+  visibleRows.forEach(it => {
+    if (it.id === state.selectedId || !isItemStarred(it)) return;
+    const p = project(it.lng, it.lat);
+    ctx.save();
+    ctx.fillStyle = "rgba(250, 204, 21, 0.34)";
+    ctx.beginPath();
+    ctx.arc(p.x, p.y, 12.5, 0, Math.PI * 2);
+    ctx.fill();
+
+    ctx.fillStyle = "#facc15";
+    ctx.strokeStyle = "#b91c1c";
+    ctx.lineWidth = 1.8;
+    drawFivePointStar(ctx, p.x, p.y, 5, 9.8, 4.4);
     ctx.fill();
     ctx.stroke();
     ctx.restore();
@@ -3248,20 +3672,30 @@ function drawMap() {
     ctx.stroke();
     ctx.restore();
 
-    // Outer halo
+    // Outer halo + Star (if starred) or Circle (if unstarred)
     ctx.save();
-    ctx.fillStyle = "rgba(37, 99, 235, 0.22)";
+    const selStarred = isItemStarred(selectedItem);
+    ctx.fillStyle = selStarred ? "rgba(250, 204, 21, 0.42)" : "rgba(37, 99, 235, 0.22)";
     ctx.beginPath();
-    ctx.arc(pSel.x, pSel.y, 16, 0, Math.PI * 2);
+    ctx.arc(pSel.x, pSel.y, 17, 0, Math.PI * 2);
     ctx.fill();
 
-    ctx.fillStyle = "#1d4ed8";
-    ctx.strokeStyle = "#fde047";
-    ctx.lineWidth = 2.8;
-    ctx.beginPath();
-    ctx.arc(pSel.x, pSel.y, 8, 0, Math.PI * 2);
-    ctx.fill();
-    ctx.stroke();
+    if (selStarred) {
+      ctx.fillStyle = "#facc15";
+      ctx.strokeStyle = "#1d4ed8";
+      ctx.lineWidth = 2.6;
+      drawFivePointStar(ctx, pSel.x, pSel.y, 5, 12.2, 5.4);
+      ctx.fill();
+      ctx.stroke();
+    } else {
+      ctx.fillStyle = "#1d4ed8";
+      ctx.strokeStyle = "#fde047";
+      ctx.lineWidth = 2.8;
+      ctx.beginPath();
+      ctx.arc(pSel.x, pSel.y, 8, 0, Math.PI * 2);
+      ctx.fill();
+      ctx.stroke();
+    }
 
     // Pin label with Rent on canvas (clean, no floating black box!)
     ctx.fillStyle = "rgba(15, 23, 42, 0.88)";
@@ -3551,6 +3985,8 @@ function buildModeControls() {
       <button class="pill-btn" onclick="setTier('N', this)">必试砍价：$35k–$36.5k 上盖大3房套/710呎带工人房 (3套)</button>
       <button class="pill-btn" onclick="setTier('STAR', this)">已收藏房源</button>
       <button class="pill-btn" onclick="setTier('FOLLOW', this)">待约看/重点谈</button>
+      <button class="pill-btn" onclick="setTier('NEW_ONLY', this)">🔥新房源</button>
+      <button class="pill-btn" onclick="setTier('TRASH', this)">🗑️已删</button>
     `;
 
     zoneBox.innerHTML = `
@@ -3595,6 +4031,8 @@ function buildModeControls() {
       <button class="pill-btn" onclick="setTier('N', this)">必试砍价：$35k极品三房/半新大两房(3套·试砍$33k)</button>
       <button class="pill-btn" onclick="setTier('STAR', this)">已收藏房源</button>
       <button class="pill-btn" onclick="setTier('FOLLOW', this)">待约看/重点谈</button>
+      <button class="pill-btn" onclick="setTier('NEW_ONLY', this)">🔥新房源</button>
+      <button class="pill-btn" onclick="setTier('TRASH', this)">🗑️已删</button>
     `;
 
     zoneBox.innerHTML = `
@@ -3641,6 +4079,8 @@ function buildModeControls() {
       <button class="pill-btn" onclick="setTier('N', this)">附：校门隔壁$35k正3房(2套·免校车费试砍$33k)</button>
       <button class="pill-btn" onclick="setTier('STAR', this)">已收藏房源</button>
       <button class="pill-btn" onclick="setTier('FOLLOW', this)">待约看/重点谈</button>
+      <button class="pill-btn" onclick="setTier('NEW_ONLY', this)">🔥新房源</button>
+      <button class="pill-btn" onclick="setTier('TRASH', this)">🗑️已删</button>
     `;
 
     zoneBox.innerHTML = `
@@ -3687,6 +4127,8 @@ function buildModeControls() {
       <button class="pill-btn" onclick="setTier('N', this)">附：$31k–33k 可砍进3万新盘 (4套)</button>
       <button class="pill-btn" onclick="setTier('STAR', this)">已收藏房源</button>
       <button class="pill-btn" onclick="setTier('FOLLOW', this)">待约看/重点谈</button>
+      <button class="pill-btn" onclick="setTier('NEW_ONLY', this)">🔥新房源</button>
+      <button class="pill-btn" onclick="setTier('TRASH', this)">🗑️已删</button>
     `;
 
     zoneBox.innerHTML = `
@@ -3734,6 +4176,8 @@ function buildModeControls() {
       <button class="pill-btn" onclick="setTier('N', this)">附：$31k–33k 可砍进3万新盘 (4套)</button>
       <button class="pill-btn" onclick="setTier('STAR', this)">已收藏房源</button>
       <button class="pill-btn" onclick="setTier('FOLLOW', this)">待约看/重点谈</button>
+      <button class="pill-btn" onclick="setTier('NEW_ONLY', this)">🔥新房源</button>
+      <button class="pill-btn" onclick="setTier('TRASH', this)">🗑️已删</button>
     `;
 
     zoneBox.innerHTML = `
@@ -3842,16 +4286,33 @@ function getItemRank(it) {
 function updateStarPillCount() {
   const pool = getActivePool();
   const inModePool = state.mode === "dual" ? pool.filter(x => x.inDual) : pool;
-  const starCnt = inModePool.filter(isItemStarred).length;
-  const followCnt = inModePool.filter(x => ["ask", "viewed", "top"].includes(getItemStatus(x))).length;
+  const activePool = inModePool.filter(x => !isItemDeleted(x));
+  const starCnt = activePool.filter(isItemStarred).length;
+  const followCnt = activePool.filter(x => ["ask", "viewed", "top"].includes(getItemStatus(x))).length;
+  const newCnt = activePool.filter(x => x.isNew && (!isItemOffMarket(x) || isItemStarred(x))).length;
+  const trashCnt = inModePool.filter(isItemDeleted).length;
   document.querySelectorAll("#tierFilters .pill-btn").forEach(btn => {
     const oc = btn.getAttribute("onclick") || "";
     if (oc.includes("'STAR'")) {
       btn.textContent = starCnt > 0 ? `⭐已收藏 (${starCnt})` : "⭐已收藏";
     } else if (oc.includes("'FOLLOW'")) {
       btn.textContent = followCnt > 0 ? `📞跟进中 (${followCnt})` : "📞待约看/重点谈";
+    } else if (oc.includes("'NEW_ONLY'")) {
+      btn.textContent = newCnt > 0 ? `🔥新房源 (${newCnt})` : "🔥新房源";
+    } else if (oc.includes("'TRASH'")) {
+      btn.textContent = trashCnt > 0 ? `🗑️已删 (${trashCnt})` : "🗑️已删";
     }
   });
+}
+
+function toggleDeleteItem(starKey, ev) {
+  ev.stopPropagation();
+  const entry = getCollabEntry(starKey);
+  const nextDel = !entry.deleted;
+  entry.deleted = nextDel;
+  pushCloudFieldNow(starKey, "deleted", nextDel, false);
+  updateTabCounts();
+  renderAll();
 }
 
 function escapeHtmlAttr(str) {
@@ -3878,150 +4339,189 @@ function cycleItemStatus(starKey, btn, ev) {
   if (state.tier === "FOLLOW") renderAll();
 }
 
-function getFilteredRows() {
-  const pool = getActivePool();
+function matchesCommonFilters(it) {
+  if (state.mode === "dual" && !it.inDual) return false;
+  const isDel = isItemDeleted(it);
+  if (state.tier === "TRASH") return isDel;
+  if (isDel) return false;
+
+  const itemTier = getItemTier(it);
   const cap = (state.mode === "olympic" || state.mode === "helper" || state.mode === "helperDual") ? 33000 : 30000;
-  return pool.filter(it => {
-    if (state.mode === "dual" && !it.inDual) return false;
-    const itemTier = getItemTier(it);
-    if (state.tier === "ALL_MAIN" && it.rent > cap) return false;
-    if (state.tier === "STAR" && !isItemStarred(it)) return false;
-    if (state.tier === "FOLLOW" && !["ask", "viewed", "top"].includes(getItemStatus(it))) return false;
-    if (!["ALL_MAIN", "STAR", "FOLLOW"].includes(state.tier) && itemTier !== state.tier) return false;
-    if (state.zone !== "ALL" && it.zone !== state.zone) return false;
-    if (it.age > state.maxAge) return false;
-    if (state.q) {
-      const hay = (it.name + " " + it.addr + " " + it.stopName + " " + it.schoolDesc + " " + (it.helperType || "") + " " + (it.wkDesc || "") + " " + it.agency + " " + getItemNote(it)).toLowerCase();
-      if (!hay.includes(state.q.toLowerCase())) return false;
-    }
-    return true;
-  }).sort((a, b) => {
-    const rkA = getItemRank(a);
-    const rkB = getItemRank(b);
-    if (state.sort === "mtr_asc") return (a.mtrWalk || 99) - (b.mtrWalk || 99) || (a.rent + a.busFee) - (b.rent + b.busFee);
-    if (state.sort === "rent_asc") return a.rent - b.rent || (a.rent + a.busFee) - (b.rent + b.busFee) || rkA - rkB;
-    if (state.sort === "total_asc") return (a.rent + a.busFee) - (b.rent + b.busFee) || a.rent - b.rent || rkA - rkB;
-    if (state.sort === "school_asc") return a.schoolMins - b.schoolMins || (a.rent + a.busFee) - (b.rent + b.busFee);
-    if (state.sort === "wk_asc") return (a.wkMins || 99) - (b.wkMins || 99) || (a.rent + a.busFee) - (b.rent + b.busFee);
-    if (state.sort === "age_asc") return a.age - b.age || (a.rent + a.busFee) - (b.rent + b.busFee);
-    if (state.sort === "size_desc") return b.size - a.size || (a.rent + a.busFee) - (b.rent + b.busFee);
-    return rkA - rkB;
-  });
+  if (state.tier === "ALL_MAIN" && it.rent > cap) return false;
+  if (state.tier === "STAR" && !isItemStarred(it)) return false;
+  if (state.tier === "FOLLOW" && !["ask", "viewed", "top"].includes(getItemStatus(it))) return false;
+  if (state.tier === "NEW_ONLY" && !it.isNew) return false;
+  if (!["ALL_MAIN", "STAR", "FOLLOW", "NEW_ONLY", "TRASH"].includes(state.tier) && itemTier !== state.tier) return false;
+  if (state.zone !== "ALL" && it.zone !== state.zone) return false;
+  if (it.age > state.maxAge) return false;
+  if (state.q) {
+    const hay = (it.name + " " + it.addr + " " + it.stopName + " " + it.schoolDesc + " " + (it.helperType || "") + " " + (it.wkDesc || "") + " " + it.agency + " " + getItemNote(it)).toLowerCase();
+    if (!hay.includes(state.q.toLowerCase())) return false;
+  }
+  return true;
 }
 
-function renderTableOnly() {
-  visibleRows = getFilteredRows();
-  updateStarPillCount();
-  document.getElementById("countLabel").textContent = `当前筛选共 ${visibleRows.length} 套真盘`;
+function compareRows(a, b) {
+  const rkA = getItemRank(a);
+  const rkB = getItemRank(b);
+  if (state.sort === "mtr_asc") return (a.mtrWalk || 99) - (b.mtrWalk || 99) || (a.rent + a.busFee) - (b.rent + b.busFee);
+  if (state.sort === "rent_asc") return a.rent - b.rent || (a.rent + a.busFee) - (b.rent + b.busFee) || rkA - rkB;
+  if (state.sort === "total_asc") return (a.rent + a.busFee) - (b.rent + b.busFee) || a.rent - b.rent || rkA - rkB;
+  if (state.sort === "school_asc") return a.schoolMins - b.schoolMins || (a.rent + a.busFee) - (b.rent + b.busFee);
+  if (state.sort === "wk_asc") return (a.wkMins || 99) - (b.wkMins || 99) || (a.rent + a.busFee) - (b.rent + b.busFee);
+  if (state.sort === "age_asc") return a.age - b.age || (a.rent + a.busFee) - (b.rent + b.busFee);
+  if (state.sort === "size_desc") return b.size - a.size || (a.rent + a.busFee) - (b.rent + b.busFee);
+  return rkA - rkB;
+}
 
-  const tbody = document.getElementById("listingBody");
-  tbody.innerHTML = visibleRows.map(it => {
-    const itemTier = getItemTier(it);
-    const badgeTxt = getItemBadge(it);
-    const ageHtml = it.age <= 10 ? `<span class="tag tag-new">${it.age === 0 ? "0年全新" : it.age + "年新"}</span>` : `${it.age}年`;
-    const totalCost = it.rent + it.busFee;
-    const totalStr = it.busFee > 0 ? `总账 $${totalCost.toLocaleString()} (含校车)` : `总账 $${totalCost.toLocaleString()} ($0校车)`;
-    const rt = BUS_ROUTES[it.routeId] || BUS_ROUTES.CW;
-    const agClass = it.portal === "中原地产" ? "ag-centa" : "ag-28hse";
-    const isSel = it.id === state.selectedId ? "selected-row" : "";
-    const checked = isItemStarred(it) ? "checked" : "";
-    const starKey = getStarKey(it);
-    const stVal = getItemStatus(it);
-    const stMeta = STATUS_META[stVal] || STATUS_META[""];
-    const passCls = stVal === "pass" ? "row-pass" : "";
-    const noteVal = getItemNote(it);
-    const noteCls = noteVal.trim() ? "has-note" : "";
-    const unitRent = Math.round(it.rent / it.size);
+function getFilteredRows() {
+  return getActivePool().filter(it => {
+    if (!matchesCommonFilters(it)) return false;
+    // Unstarred off-market listings go into the collapsed OBSOLETE drawer (unless viewing TRASH)
+    if (state.tier !== "TRASH" && isItemOffMarket(it) && !isItemStarred(it)) return false;
+    return true;
+  }).sort(compareRows);
+}
 
-    let middleCols = "";
-    if (state.mode === "olympic" || state.mode === "helperDual") {
-      middleCols = `
-        <td class="commute-line">
-          <div style="font-weight:700;color:#0f172a;">${it.helperType}</div>
-        </td>
-        <td class="commute-line">
-          <div><span class="route-dot" style="background:${rt.color};"></span>${it.schoolDesc}</div>
-        </td>
-        <td class="commute-line">${it.wkDesc}</td>
-      `;
-    } else if (state.mode === "helper") {
-      middleCols = `
-        <td class="commute-line">
-          <div style="font-weight:700;color:#0f172a;">${it.helperType}</div>
-          <div class="estate-sub">${itemTier === "S" ? "原生独立空间·主雇互不打扰" : (itemTier === "C" ? "传统大梗厨·看房确认隔间位" : "独立有窗第3房·合规舒适")}</div>
-        </td>
-        <td class="commute-line">
-          <div><span class="route-dot" style="background:${rt.color};"></span><strong>${rt.name}</strong>（约${it.schoolMins}分到校）</div>
-          <div>${it.schoolDesc}</div>
-        </td>
-      `;
-    } else if (state.mode === "schoolOnly") {
-      middleCols = `
-        <td class="commute-line">
-          <div><span class="route-dot" style="background:${rt.color};"></span><strong>${rt.name}</strong></div>
-          <div class="estate-sub">${it.busFee > 0 ? `校车费 HK$${it.busFee.toLocaleString()}/月` : "免校车费"} · 门到校约 <strong>${it.schoolMins}分钟</strong></div>
-        </td>
-        <td class="commute-line">${it.schoolDesc}</td>
-      `;
-    } else {
-      middleCols = `
-        <td class="commute-line">
-          <div><span class="route-dot" style="background:${rt.color};"></span>${it.schoolDesc}</div>
-        </td>
-        <td class="commute-line">${it.wkDesc}</td>
-      `;
-    }
+function getObsoleteUnstarredRows() {
+  if (state.tier === "TRASH" || state.tier === "STAR") return [];
+  return getActivePool().filter(it => {
+    if (!matchesCommonFilters(it)) return false;
+    return isItemOffMarket(it) && !isItemStarred(it);
+  }).sort(compareRows);
+}
 
-    return `
-      <tr id="row-${it.id}" class="tier-${itemTier} ${isSel} ${passCls}" onclick="selectRow('${it.id}')">
-        <td class="star-col" style="vertical-align:middle;" onclick="event.stopPropagation()">
-          <input type="checkbox" class="star-chk" data-starkey="${escapeHtmlAttr(starKey)}" ${checked} title="跨方案+多人实时同步收藏" />
-        </td>
-        <td>
-          <div class="estate-title">
-            <span class="tag tag-${itemTier}">${badgeTxt}</span>
-            ${it.mtrWalk ? `<span class="tag" style="background:#ffedd5;color:#c2410c;border:1px solid #fdba74;">奥运站${it.mtrWalk}分</span>` : ""}
-            <span>${it.name}</span>
-          </div>
-          <div class="estate-sub">${it.addr}</div>
-          <div class="collab-inline-row" onclick="event.stopPropagation()">
-            <button type="button" class="status-pill ${stMeta.cls}" data-starkey="${escapeHtmlAttr(starKey)}" onclick="cycleItemStatus('${escapeHtmlAttr(starKey)}', this, event)" title="点击切换看房状态（全家人实时同步）">${stMeta.label}</button>
-            <input type="text" class="collab-note-inp ${noteCls}" data-starkey="${escapeHtmlAttr(starKey)}" value="${escapeHtmlAttr(noteVal)}" placeholder="📝 共享看房/议价备注..." />
-          </div>
-        </td>
-        <td>
-          <div style="font-weight:700;">${it.rooms} · ${it.size} 呎</div>
-          <div class="estate-sub">楼龄：${ageHtml} · @$${unitRent}/呎</div>
-        </td>
-        <td>
-          <div class="price-num">HK$${it.rent.toLocaleString()}</div>
-          <div class="price-sub">${totalStr}</div>
-        </td>
-        ${middleCols}
-        <td onclick="event.stopPropagation()">
-          <div class="agency-badge ${agClass}">${it.portal}</div>
-          <div class="estate-sub" style="margin-bottom:3px;">${it.agency}</div>
-          <div class="btn-group">
-            <a class="link-btn" href="${it.url}" target="_blank" rel="noopener noreferrer">看盘↗</a>
-            <button class="copy-btn" onclick="copyUrl('${it.url}', this, event)">复制</button>
-          </div>
-        </td>
-      </tr>
+function renderSingleRowHtml(it, isObsoleteDrawer = false) {
+  const itemTier = getItemTier(it);
+  const badgeTxt = getItemBadge(it);
+  const ageHtml = it.age <= 10 ? `<span class="tag tag-new">${it.age === 0 ? "0年全新" : it.age + "年新"}</span>` : `${it.age}年`;
+  const totalCost = it.rent + it.busFee;
+  const totalStr = it.busFee > 0 ? `总账 $${totalCost.toLocaleString()} (含校车)` : `总账 $${totalCost.toLocaleString()} ($0校车)`;
+  const rt = BUS_ROUTES[it.routeId] || BUS_ROUTES.CW;
+  const agClass = it.portal === "中原地产" ? "ag-centa" : "ag-28hse";
+  const isSel = it.id === state.selectedId ? "selected-row" : "";
+  const starred = isItemStarred(it);
+  const checked = starred ? "checked" : "";
+  const starKey = getStarKey(it);
+  const stVal = getItemStatus(it);
+  const stMeta = STATUS_META[stVal] || STATUS_META[""];
+  const passCls = stVal === "pass" ? "row-pass" : "";
+  const noteVal = getItemNote(it);
+  const noteCls = noteVal.trim() ? "has-note" : "";
+  const unitRent = Math.round(it.rent / it.size);
+  const offMkt = isItemOffMarket(it);
+  const starredOff = offMkt && starred;
+  const newCls = (it.isNew && !offMkt) ? "row-is-new" : "";
+  const offRowCls = starredOff ? "row-offmarket-starred" : "";
+  const rowTitleAttr = starredOff ? `title="已下架：该收藏房源已在网站下架（因您已收藏，系统为您保留记录）"` : "";
+
+  let middleCols = "";
+  if (state.mode === "olympic" || state.mode === "helperDual") {
+    middleCols = `
+      <td class="commute-line">
+        <div style="font-weight:700;color:#0f172a;">${it.helperType}</div>
+      </td>
+      <td class="commute-line">
+        <div><span class="route-dot" style="background:${rt.color};"></span>${it.schoolDesc}</div>
+      </td>
+      <td class="commute-line">${it.wkDesc}</td>
     `;
-  }).join("");
+  } else if (state.mode === "helper") {
+    middleCols = `
+      <td class="commute-line">
+        <div style="font-weight:700;color:#0f172a;">${it.helperType}</div>
+        <div class="estate-sub">${itemTier === "S" ? "原生独立空间·主雇互不打扰" : (itemTier === "C" ? "传统大梗厨·看房确认隔间位" : "独立有窗第3房·合规舒适")}</div>
+      </td>
+      <td class="commute-line">
+        <div><span class="route-dot" style="background:${rt.color};"></span><strong>${rt.name}</strong>（约${it.schoolMins}分到校）</div>
+        <div>${it.schoolDesc}</div>
+      </td>
+    `;
+  } else if (state.mode === "schoolOnly") {
+    middleCols = `
+      <td class="commute-line">
+        <div><span class="route-dot" style="background:${rt.color};"></span><strong>${rt.name}</strong></div>
+        <div class="estate-sub">${it.busFee > 0 ? `校车费 HK$${it.busFee.toLocaleString()}/月` : "免校车费"} · 门到校约 <strong>${it.schoolMins}分钟</strong></div>
+      </td>
+      <td class="commute-line">${it.schoolDesc}</td>
+    `;
+  } else {
+    middleCols = `
+      <td class="commute-line">
+        <div><span class="route-dot" style="background:${rt.color};"></span>${it.schoolDesc}</div>
+      </td>
+      <td class="commute-line">${it.wkDesc}</td>
+    `;
+  }
 
-  tbody.querySelectorAll(".star-chk").forEach(chk => {
+  const nameSpan = starredOff
+    ? `<span class="offtip-wrap" data-offtip="⚠️ 已下架：该收藏房源已在原网站下架"><span class="offmarket-strike">${it.name}</span></span>`
+    : (isObsoleteDrawer
+        ? `<span class="offmarket-strike">${it.name}</span>`
+        : `<span class="${it.isNew ? "new-estate-name" : ""}">${it.name}</span>`);
+
+  return `
+    <tr id="row-${it.id}" class="tier-${itemTier} ${isSel} ${passCls} ${newCls} ${offRowCls}" ${rowTitleAttr} onclick="selectRow('${it.id}')">
+      <td class="star-col" style="vertical-align:middle;" onclick="event.stopPropagation()">
+        <input type="checkbox" class="star-chk" data-starkey="${escapeHtmlAttr(starKey)}" ${checked} title="跨方案+多人实时同步收藏（地图显示五角星★）" />
+      </td>
+      <td>
+        <div class="estate-title">
+          ${isObsoleteDrawer ? `<span class="tag tag-obsolete">OBSOLETE</span>` : ""}
+          ${starredOff ? `<span class="tag tag-off" title="已下架">⚠️已下架</span>` : ""}
+          ${(it.isNew && !offMkt) ? `<span class="new-flag-badge">🔥 新房源</span>` : ""}
+          <span class="tag tag-${itemTier}">${badgeTxt}</span>
+          ${it.mtrWalk ? `<span class="tag" style="background:#ffedd5;color:#c2410c;border:1px solid #fdba74;">奥运站${it.mtrWalk}分</span>` : ""}
+          ${nameSpan}
+        </div>
+        <div class="estate-sub">${it.addr}</div>
+        <div class="collab-inline-row" onclick="event.stopPropagation()">
+          <button type="button" class="status-pill ${stMeta.cls}" data-starkey="${escapeHtmlAttr(starKey)}" onclick="cycleItemStatus('${escapeHtmlAttr(starKey)}', this, event)" title="点击切换看房状态（全家人实时同步）">${stMeta.label}</button>
+          <input type="text" class="collab-note-inp ${noteCls}" data-starkey="${escapeHtmlAttr(starKey)}" value="${escapeHtmlAttr(noteVal)}" placeholder="📝 共享看房/议价备注..." />
+        </div>
+      </td>
+      <td>
+        <div style="font-weight:700;">${it.rooms} · ${it.size} 呎</div>
+        <div class="estate-sub">楼龄：${ageHtml} · @$${unitRent}/呎</div>
+      </td>
+      <td>
+        <div class="price-num ${offMkt ? "offmarket-strike" : ""}">HK$${it.rent.toLocaleString()}</div>
+        <div class="price-sub">${totalStr}</div>
+      </td>
+      ${middleCols}
+      <td onclick="event.stopPropagation()">
+        <div class="agency-badge ${agClass}">${it.portal}</div>
+        <div class="estate-sub" style="margin-bottom:3px;">${it.agency}</div>
+        <div class="btn-group">
+          <a class="link-btn" href="${it.url}" target="_blank" rel="noopener noreferrer">看盘↗</a>
+          <button class="copy-btn" onclick="copyUrl('${it.url}', this, event)">复制</button>
+          <button class="del-btn" onclick="toggleDeleteItem('${escapeHtmlAttr(starKey)}', event)" title="${state.tier === "TRASH" ? "恢复此房源" : "删除此房源"}">${state.tier === "TRASH" ? "↩️恢复" : "🗑️删除"}</button>
+        </div>
+      </td>
+    </tr>
+  `;
+}
+
+function bindRowEvents(container) {
+  if (!container) return;
+  container.querySelectorAll(".star-chk").forEach(chk => {
     chk.addEventListener("change", e => {
       const sk = e.target.getAttribute("data-starkey");
       const flag = !!e.target.checked;
       getCollabEntry(sk).starred = flag;
+      savePermanentStarBackup(sk, flag);
       updateStarPillCount();
       pushCloudFieldNow(sk, "starred", flag, false);
-      if (state.tier === "STAR") renderAll();
+      // Immediately re-render map (for 5-point star ★) and table (if off-market moves between main & obsolete drawer)
+      if (state.tier === "STAR" || OFF_MARKET_KEYS.has(sk)) {
+        renderAll();
+      } else {
+        drawMap();
+      }
     });
   });
 
-  tbody.querySelectorAll(".collab-note-inp").forEach(inp => {
+  container.querySelectorAll(".collab-note-inp").forEach(inp => {
     inp.addEventListener("input", e => {
       const sk = e.target.getAttribute("data-starkey");
       const val = e.target.value;
@@ -4037,6 +4537,32 @@ function renderTableOnly() {
       }
     });
   });
+}
+
+function renderTableOnly() {
+  visibleRows = getFilteredRows();
+  const obsoleteRows = getObsoleteUnstarredRows();
+  updateStarPillCount();
+  document.getElementById("countLabel").textContent = `当前筛选共 ${visibleRows.length} 套真盘`;
+
+  const tbody = document.getElementById("listingBody");
+  tbody.innerHTML = visibleRows.map(it => renderSingleRowHtml(it, false)).join("");
+  bindRowEvents(tbody);
+
+  const obsDrawer = document.getElementById("obsoleteDrawer");
+  const obsBody = document.getElementById("obsoleteBody");
+  const obsCnt = document.getElementById("obsoleteCount");
+  if (obsDrawer && obsBody && obsCnt) {
+    if (obsoleteRows.length > 0) {
+      obsDrawer.style.display = "block";
+      obsCnt.textContent = String(obsoleteRows.length);
+      obsBody.innerHTML = obsoleteRows.map(it => renderSingleRowHtml(it, true)).join("");
+      bindRowEvents(obsBody);
+    } else {
+      obsDrawer.style.display = "none";
+      obsBody.innerHTML = "";
+    }
+  }
 }
 
 function renderAll() {
@@ -4083,6 +4609,7 @@ setTimeout(() => {
   zoomPreset(state.mode === "olympic" ? "olympic" : ((state.mode === "helperDual" || state.mode === "dual") ? "core" : "all"));
 }, 30);
 
+refreshListingsFeed(false);
 initCloudApp();
 </script>
 </body>
