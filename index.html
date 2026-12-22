@@ -1,0 +1,4089 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0, minimum-scale=0.15, maximum-scale=5.0, user-scalable=yes" />
+<title>嘉诺撒圣心私立部 · 在租房源严选与校车地图系统（多人实时云协同版 V12.0）</title>
+<style>
+  :root {
+    --bg: #f1f5f9;
+    --card: #ffffff;
+    --ink: #0f172a;
+    --sub: #334155;
+    --muted: #64748b;
+    --border: #e2e8f0;
+    --border-strong: #cbd5e1;
+    --blue: #1d4ed8;
+    --blue-soft: #eff6ff;
+    --green: #15803d;
+    --green-soft: #dcfce7;
+    --amber: #b45309;
+    --amber-soft: #fef3c7;
+    --purple: #6d28d9;
+    --purple-soft: #f3e8ff;
+    --rose: #be123c;
+    --rose-soft: #ffe4e6;
+  }
+
+  * { box-sizing: border-box; }
+
+  html, body {
+    margin: 0;
+    padding: 0;
+    font-family: -apple-system, BlinkMacSystemFont, "PingFang SC", "Hiragino Sans GB", "Microsoft YaHei", sans-serif;
+    background: var(--bg);
+    color: var(--ink);
+    line-height: 1.4;
+    overflow-x: hidden;
+    overflow-y: auto;
+    touch-action: pan-x pan-y pinch-zoom;
+    -webkit-text-size-adjust: 100%;
+  }
+
+  .container {
+    max-width: 100%;
+    min-height: 100vh;
+    margin: 0 auto;
+    padding: 8px 10px 24px;
+    display: flex;
+    flex-direction: column;
+    gap: 7px;
+  }
+
+  /* Compact Header & 3 Mode Tabs */
+  .hero {
+    flex-shrink: 0;
+    background: linear-gradient(135deg, #0f172a 0%, #1e3a8a 100%);
+    color: #ffffff;
+    border-radius: 12px;
+    padding: 10px 16px 0;
+    box-shadow: 0 4px 16px rgba(15, 23, 42, 0.12);
+  }
+
+  .hero-top-line {
+    display: flex;
+    justify-content: space-between;
+    align-items: baseline;
+    gap: 12px;
+    flex-wrap: wrap;
+    margin-bottom: 7px;
+  }
+
+  .hero h1 {
+    margin: 0;
+    font-size: 16.5px;
+    font-weight: 800;
+  }
+
+  .hero-badge {
+    display: inline-block;
+    font-size: 11px;
+    font-weight: 700;
+    background: rgba(255, 255, 255, 0.16);
+    padding: 2px 9px;
+    border-radius: 999px;
+  }
+
+  .mode-tabs {
+    display: flex;
+    gap: 6px;
+    flex-wrap: wrap;
+  }
+
+  .mode-tab {
+    flex: 1;
+    min-width: 155px;
+    border: 1px solid rgba(255, 255, 255, 0.22);
+    border-bottom: none;
+    background: rgba(15, 23, 42, 0.45);
+    color: #cbd5e1;
+    padding: 6px 9px;
+    border-radius: 9px 9px 0 0;
+    cursor: pointer;
+    text-align: left;
+    transition: all 0.15s ease;
+  }
+
+  .mode-tab:hover {
+    background: rgba(255, 255, 255, 0.12);
+    color: #ffffff;
+  }
+
+  .mode-tab.active {
+    background: #ffffff;
+    color: var(--ink);
+    border-color: #ffffff;
+  }
+
+  .mode-tab .t-title {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 6px;
+    font-size: 13px;
+    font-weight: 800;
+  }
+
+  .mode-tab .t-sub {
+    display: block;
+    font-size: 11px;
+    margin-top: 1px;
+    opacity: 0.82;
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+  }
+
+  .mode-pill {
+    font-size: 10.5px;
+    padding: 1px 6px;
+    border-radius: 999px;
+    background: #2563eb;
+    color: #ffffff;
+    font-weight: 700;
+    white-space: nowrap;
+  }
+
+  .mode-tab:not(.active) .mode-pill {
+    background: rgba(255, 255, 255, 0.2);
+  }
+
+  /* Left-Right Split Workspace (Narrow Map+BusLegend on Left | Full Zero-HScroll Property List on Right) */
+  .main-split {
+    display: flex;
+    align-items: flex-start;
+    gap: 0;
+    width: 100%;
+    min-width: 0;
+  }
+
+  .left-pane {
+    width: 26%;
+    min-width: 190px;
+    max-width: 65%;
+    flex-shrink: 0;
+    position: sticky;
+    top: 8px;
+    display: flex;
+    flex-direction: column;
+    gap: 6px;
+  }
+
+  .split-resizer {
+    width: 10px;
+    align-self: stretch;
+    flex-shrink: 0;
+    cursor: ew-resize;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    user-select: none;
+  }
+
+  .split-resizer::after {
+    content: "";
+    width: 4px;
+    height: 64px;
+    border-radius: 999px;
+    background: #cbd5e1;
+    transition: background 0.15s, height 0.15s;
+  }
+
+  .split-resizer:hover::after,
+  .split-resizer.dragging::after {
+    background: var(--blue);
+    height: 110px;
+  }
+
+  .right-pane {
+    flex: 1;
+    min-width: 0;
+    width: 0;
+  }
+
+  @media (max-width: 680px) {
+    .main-split {
+      flex-direction: column;
+      gap: 8px;
+    }
+    .left-pane {
+      width: 100% !important;
+      max-width: 100% !important;
+      position: static;
+    }
+    .split-resizer {
+      display: none !important;
+    }
+    .right-pane {
+      width: 100%;
+    }
+  }
+
+  /* Map Card (Left Top - Compact) */
+  .map-section {
+    position: relative;
+    width: 100%;
+    background: var(--card);
+    border: 1px solid var(--border);
+    border-radius: 10px;
+    padding: 6px 8px 2px;
+    box-shadow: 0 2px 8px rgba(15, 23, 42, 0.04);
+  }
+
+  .map-section.is-collapsed {
+    padding-bottom: 6px;
+  }
+
+  .map-section.is-collapsed .canvas-wrap,
+  .map-section.is-collapsed .map-resize-bar {
+    display: none;
+  }
+
+  .map-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 4px;
+    flex-wrap: wrap;
+    margin-bottom: 5px;
+  }
+
+  .map-section.is-collapsed .map-header {
+    margin-bottom: 0;
+  }
+
+  .map-title {
+    font-size: 11.8px;
+    font-weight: 800;
+    color: var(--ink);
+    display: flex;
+    align-items: center;
+    gap: 4px;
+    flex-wrap: wrap;
+  }
+
+  .map-hint {
+    font-size: 10px;
+    font-weight: 500;
+    color: var(--muted);
+  }
+
+  .map-btns {
+    display: flex;
+    align-items: center;
+    gap: 3px;
+    flex-wrap: wrap;
+  }
+
+  .ctrl-btn {
+    border: 1px solid var(--border-strong);
+    background: #f8fafc;
+    color: var(--sub);
+    font-size: 10px;
+    font-weight: 700;
+    padding: 2px 5.5px;
+    border-radius: 5px;
+    cursor: pointer;
+  }
+
+  .ctrl-btn:hover {
+    border-color: var(--blue);
+    color: var(--blue);
+  }
+
+  .canvas-wrap {
+    width: 100%;
+    position: relative;
+    height: 310px;
+    border-radius: 8px;
+    overflow: hidden;
+    border: 1px solid #cbd5e1;
+    background: #dbeafe;
+    user-select: none;
+  }
+
+  .map-resize-bar {
+    height: 10px;
+    margin-top: 2px;
+    cursor: ns-resize;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    user-select: none;
+  }
+
+  .map-resize-bar::after {
+    content: "";
+    width: 42px;
+    height: 3.5px;
+    border-radius: 999px;
+    background: #cbd5e1;
+    transition: background 0.15s, width 0.15s;
+  }
+
+  .map-resize-bar:hover::after {
+    background: var(--blue);
+    width: 68px;
+  }
+
+  #hkMap {
+    width: 100%;
+    height: 100%;
+    display: block;
+    cursor: grab;
+  }
+
+  #hkMap:active {
+    cursor: grabbing;
+  }
+
+  /* 7 School Bus Routes Panel (Below Map - Compact Single Column) */
+  .legend-panel {
+    width: 100%;
+    border: 1px solid var(--border);
+    border-radius: 9px;
+    padding: 6px 8px;
+    background: var(--card);
+    box-shadow: 0 2px 8px rgba(15, 23, 42, 0.03);
+    font-size: 10.5px;
+  }
+
+  .legend-panel.is-collapsed .legend-body {
+    display: none;
+  }
+
+  .legend-grid {
+    display: grid;
+    grid-template-columns: 1fr;
+    gap: 2px;
+    margin-top: 4px;
+  }
+
+  .legend-title {
+    font-weight: 800;
+    font-size: 11.2px;
+    margin-bottom: 3px;
+    color: var(--ink);
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 4px;
+  }
+
+  .route-item {
+    display: flex;
+    align-items: flex-start;
+    gap: 5px;
+    padding: 3px 5px;
+    border-radius: 5px;
+    cursor: pointer;
+    border: 1px solid transparent;
+    margin-bottom: 0;
+    transition: all 0.12s;
+  }
+
+  .route-item:hover {
+    background: #f8fafc;
+    border-color: var(--border-strong);
+  }
+
+  .route-item.active-route {
+    background: #ffffff;
+    border-color: var(--ink);
+    box-shadow: 0 1px 4px rgba(0,0,0,0.06);
+  }
+
+  .route-item.dimmed {
+    opacity: 0.42;
+  }
+
+  .route-swatch {
+    width: 11px;
+    height: 11px;
+    border-radius: 3px;
+    margin-top: 2px;
+    flex-shrink: 0;
+  }
+
+  .route-info strong {
+    display: block;
+    font-size: 10.8px;
+    color: var(--ink);
+    line-height: 1.22;
+  }
+
+  .route-info span {
+    font-size: 10px;
+    color: var(--muted);
+  }
+
+  /* Collapsible Mode Banner Summary */
+  .insight-wrap {
+    flex-shrink: 0;
+    background: #ffffff;
+    border: 1px solid var(--border);
+    border-left: 4px solid var(--blue);
+    border-radius: 9px;
+    overflow: hidden;
+  }
+
+  .collapse-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 5px 12px;
+    background: #f8fafc;
+    cursor: pointer;
+    user-select: none;
+    gap: 10px;
+  }
+
+  .collapse-header:hover {
+    background: #f1f5f9;
+  }
+
+  .collapse-title {
+    font-size: 12px;
+    font-weight: 800;
+    color: var(--ink);
+    display: flex;
+    align-items: center;
+    gap: 6px;
+  }
+
+  .icon-toggle-btn {
+    display: inline-flex;
+    align-items: center;
+    gap: 4px;
+    border: 1px solid var(--border-strong);
+    background: #ffffff;
+    color: var(--sub);
+    font-size: 11.5px;
+    font-weight: 700;
+    padding: 2.5px 8px;
+    border-radius: 6px;
+    cursor: pointer;
+    transition: all 0.14s;
+  }
+
+  .icon-toggle-btn:hover {
+    border-color: var(--blue);
+    color: var(--blue);
+    background: var(--blue-soft);
+  }
+
+  .icon-toggle-btn svg {
+    width: 13px;
+    height: 13px;
+    transition: transform 0.18s ease;
+  }
+
+  .is-collapsed .icon-toggle-btn svg {
+    transform: rotate(-90deg);
+  }
+
+  .insight-banner {
+    padding: 7px 12px 9px;
+    border-top: 1px solid var(--border);
+    font-size: 12.2px;
+    color: var(--sub);
+    line-height: 1.46;
+  }
+
+  .insight-wrap.is-collapsed .insight-banner {
+    display: none;
+  }
+
+  /* Collapsible Filter Controls */
+  .controls {
+    flex-shrink: 0;
+    background: var(--card);
+    border: 1px solid var(--border);
+    border-radius: 10px;
+    padding: 6px 12px;
+    box-shadow: 0 1px 6px rgba(15, 23, 42, 0.03);
+  }
+
+  .controls-topbar {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 10px;
+    flex-wrap: wrap;
+  }
+
+  .filter-body {
+    padding-top: 8px;
+    margin-top: 6px;
+    border-top: 1px dashed var(--border);
+  }
+
+  .controls.is-collapsed .filter-body {
+    display: none;
+  }
+
+  .filter-row {
+    display: flex;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 6px;
+    margin-bottom: 6px;
+  }
+
+  .filter-row:last-child {
+    margin-bottom: 0;
+  }
+
+  .filter-label {
+    font-size: 11.8px;
+    font-weight: 700;
+    color: var(--sub);
+    min-width: 64px;
+  }
+
+  .pill-btn {
+    border: 1px solid var(--border-strong);
+    background: #f8fafc;
+    color: var(--sub);
+    font-size: 11.8px;
+    font-weight: 600;
+    padding: 3.5px 9px;
+    border-radius: 999px;
+    cursor: pointer;
+    transition: all 0.14s ease;
+  }
+
+  .pill-btn:hover {
+    border-color: var(--blue);
+    color: var(--blue);
+  }
+
+  .pill-btn.active {
+    background: var(--blue);
+    border-color: var(--blue);
+    color: #ffffff;
+  }
+
+  .search-input {
+    width: 240px;
+    max-width: 100%;
+    padding: 4.5px 10px;
+    border: 1px solid var(--border-strong);
+    border-radius: 7px;
+    font-size: 12px;
+    outline: none;
+  }
+
+  .sort-select {
+    padding: 4.5px 9px;
+    border: 1px solid var(--border-strong);
+    border-radius: 7px;
+    font-size: 12px;
+    font-weight: 700;
+    color: var(--ink);
+    background: #ffffff;
+    cursor: pointer;
+  }
+
+  .result-summary {
+    font-size: 12px;
+    color: var(--sub);
+    font-weight: 700;
+    white-space: nowrap;
+  }
+
+  /* Zero-Horizontal-Scroll Property Table (Right Pane) */
+  .table-card {
+    max-height: 82vh;
+    min-height: 360px;
+    width: 100%;
+    background: var(--card);
+    border: 1px solid var(--border);
+    border-radius: 10px;
+    overflow-y: auto;
+    overflow-x: hidden;
+    box-shadow: 0 2px 10px rgba(15, 23, 42, 0.04);
+  }
+
+  table {
+    width: 100%;
+    min-width: 0;
+    table-layout: fixed;
+    border-collapse: collapse;
+    font-size: 10.8px;
+  }
+
+  thead th {
+    position: sticky;
+    top: 0;
+    z-index: 6;
+    background: #f1f5f9;
+    color: var(--sub);
+    font-weight: 700;
+    font-size: 10.4px;
+    line-height: 1.25;
+    text-align: left;
+    padding: 6.5px 5px;
+    box-shadow: inset 0 -2px 0 var(--border-strong);
+    white-space: normal;
+    word-break: break-word;
+  }
+
+  tbody tr {
+    cursor: pointer;
+    transition: background 0.12s;
+  }
+
+  tbody td {
+    padding: 6.5px 5px;
+    border-bottom: 1px solid var(--border);
+    vertical-align: top;
+    word-break: break-word;
+    overflow-wrap: anywhere;
+    line-height: 1.34;
+  }
+
+  tbody tr:hover {
+    background: #eff6ff !important;
+  }
+
+  tbody tr.selected-row {
+    background: #dbeafe !important;
+    outline: 2px solid #2563eb;
+    outline-offset: -2px;
+  }
+
+  tbody tr.tier-S {
+    background: #f0fdf4;
+  }
+
+  .estate-title {
+    font-weight: 800;
+    font-size: 11.6px;
+    line-height: 1.28;
+    color: var(--ink);
+    display: flex;
+    align-items: center;
+    gap: 3px;
+    flex-wrap: wrap;
+  }
+
+  .estate-sub {
+    font-size: 10px;
+    line-height: 1.28;
+    color: var(--muted);
+    margin-top: 2px;
+  }
+
+  .tag {
+    display: inline-block;
+    font-size: 9.6px;
+    line-height: 1.22;
+    font-weight: 700;
+    padding: 1px 4px;
+    border-radius: 3.5px;
+    white-space: normal;
+  }
+
+  .tag-S { background: var(--amber-soft); color: var(--amber); border: 1px solid #fcd34d; }
+  .tag-B3 { background: var(--green-soft); color: var(--green); border: 1px solid #86efac; }
+  .tag-C { background: #e0f2fe; color: #0369a1; }
+  .tag-A { background: var(--blue-soft); color: var(--blue); }
+  .tag-M { background: var(--purple-soft); color: var(--purple); }
+  .tag-E { background: #cffafe; color: #0e7490; }
+  .tag-B { background: #f1f5f9; color: #475569; }
+  .tag-N { background: var(--rose-soft); color: var(--rose); }
+  .tag-new { background: var(--green-soft); color: var(--green); }
+
+  .route-dot {
+    display: inline-block;
+    width: 7.5px;
+    height: 7.5px;
+    border-radius: 50%;
+    margin-right: 3px;
+  }
+
+  .price-num {
+    font-size: 12.4px;
+    font-weight: 800;
+    color: #b91c1c;
+    line-height: 1.25;
+  }
+
+  .price-sub {
+    font-size: 9.8px;
+    color: var(--muted);
+    margin-top: 2px;
+    line-height: 1.25;
+  }
+
+  .commute-line {
+    font-size: 10.6px;
+    color: var(--sub);
+    line-height: 1.34;
+  }
+
+  .commute-fast {
+    color: var(--green);
+    font-weight: 700;
+  }
+
+  .agency-badge {
+    display: inline-block;
+    padding: 1px 4px;
+    border-radius: 3.5px;
+    font-size: 9.5px;
+    font-weight: 700;
+    margin-bottom: 2px;
+    line-height: 1.2;
+  }
+
+  .ag-centa { background: #fee2e2; color: #991b1b; }
+  .ag-28hse { background: #dbeafe; color: #1e40af; }
+
+  .btn-group {
+    display: flex;
+    gap: 3px;
+    flex-wrap: wrap;
+  }
+
+  .link-btn {
+    display: inline-flex;
+    align-items: center;
+    text-decoration: none;
+    background: var(--blue);
+    color: #ffffff;
+    font-size: 9.8px;
+    font-weight: 700;
+    padding: 2px 4.5px;
+    border-radius: 4px;
+    line-height: 1.25;
+  }
+
+  .copy-btn {
+    border: 1px solid var(--border-strong);
+    background: #ffffff;
+    color: var(--sub);
+    font-size: 9.5px;
+    font-weight: 600;
+    padding: 1.5px 4px;
+    border-radius: 4px;
+    cursor: pointer;
+    line-height: 1.25;
+  }
+
+  .star-col {
+    width: 24px;
+    padding-left: 2px !important;
+    padding-right: 2px !important;
+    text-align: center !important;
+  }
+
+  .star-chk {
+    width: 13px;
+    height: 13px;
+    margin: 0;
+    cursor: pointer;
+    accent-color: var(--blue);
+  }
+
+  /* ==================== Cloud Collab Status, Inline Controls & Mobile Pinch-Zoom ==================== */
+  .hero-right-group {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    flex-wrap: wrap;
+  }
+
+  .cloud-pill {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    background: rgba(15, 23, 42, 0.55);
+    border: 1px solid rgba(255, 255, 255, 0.25);
+    padding: 2.5px 9px;
+    border-radius: 999px;
+    font-size: 11px;
+    font-weight: 700;
+    color: #f8fafc;
+  }
+
+  .cloud-dot {
+    width: 8px;
+    height: 8px;
+    border-radius: 50%;
+    background: #22c55e;
+    box-shadow: 0 0 6px rgba(34, 197, 94, 0.8);
+    flex-shrink: 0;
+  }
+
+  .cloud-dot.syncing {
+    background: #38bdf8;
+    box-shadow: 0 0 6px rgba(56, 189, 248, 0.85);
+  }
+
+  .cloud-dot.err {
+    background: #ef4444;
+    box-shadow: 0 0 6px rgba(239, 68, 68, 0.85);
+  }
+
+  .cloud-mini-btn {
+    border: 1px solid rgba(255, 255, 255, 0.28);
+    background: rgba(255, 255, 255, 0.12);
+    color: #ffffff;
+    font-size: 10.5px;
+    font-weight: 700;
+    padding: 1.5px 6px;
+    border-radius: 999px;
+    cursor: pointer;
+  }
+
+  .cloud-mini-btn:hover {
+    background: rgba(255, 255, 255, 0.24);
+  }
+
+  .collab-inline-row {
+    display: flex;
+    align-items: center;
+    gap: 4px;
+    margin-top: 4px;
+  }
+
+  .status-pill {
+    flex-shrink: 0;
+    border: 1px solid var(--border-strong);
+    background: #f8fafc;
+    color: var(--muted);
+    font-size: 9.5px;
+    font-weight: 700;
+    padding: 1.5px 5px;
+    border-radius: 4px;
+    cursor: pointer;
+    line-height: 1.2;
+    user-select: none;
+  }
+
+  .status-pill:hover {
+    border-color: var(--blue);
+    color: var(--blue);
+  }
+
+  .status-pill.st-ask { background: #eff6ff; color: #1d4ed8; border-color: #93c5fd; }
+  .status-pill.st-viewed { background: #f3e8ff; color: #6d28d9; border-color: #c4b5fd; }
+  .status-pill.st-top { background: #dcfce7; color: #15803d; border-color: #86efac; }
+  .status-pill.st-pass { background: #fee2e2; color: #b91c1c; border-color: #fca5a5; }
+
+  tbody tr.row-pass {
+    opacity: 0.48;
+  }
+
+  .collab-note-inp {
+    flex: 1;
+    min-width: 0;
+    width: 100%;
+    border: 1px dashed #cbd5e1;
+    background: rgba(248, 250, 252, 0.85);
+    color: var(--ink);
+    font-size: 10px;
+    padding: 2px 5px;
+    border-radius: 4px;
+    outline: none;
+    transition: border-color 0.14s, background 0.14s;
+  }
+
+  .collab-note-inp:focus {
+    border-style: solid;
+    border-color: var(--blue);
+    background: #ffffff;
+  }
+
+  .collab-note-inp.has-note {
+    border-style: solid;
+    border-color: #93c5fd;
+    background: #eff6ff;
+    font-weight: 600;
+  }
+
+  /* Passcode & Setup Modals */
+  .cloud-overlay {
+    position: fixed;
+    inset: 0;
+    z-index: 9999;
+    background: rgba(15, 23, 42, 0.72);
+    backdrop-filter: blur(6px);
+    -webkit-backdrop-filter: blur(6px);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: 16px;
+  }
+
+  .cloud-card {
+    width: 100%;
+    max-width: 430px;
+    background: #ffffff;
+    border-radius: 14px;
+    padding: 22px 24px;
+    box-shadow: 0 20px 50px rgba(15, 23, 42, 0.35);
+    border: 1px solid var(--border);
+  }
+
+  .cloud-card h2 {
+    margin: 0 0 8px;
+    font-size: 17px;
+    color: var(--ink);
+  }
+
+  .cloud-card p {
+    margin: 0 0 14px;
+    font-size: 12.5px;
+    color: var(--sub);
+    line-height: 1.5;
+  }
+
+  .cloud-field {
+    margin-bottom: 12px;
+  }
+
+  .cloud-field label {
+    display: block;
+    font-size: 11.8px;
+    font-weight: 700;
+    color: var(--ink);
+    margin-bottom: 4px;
+  }
+
+  .cloud-field input {
+    width: 100%;
+    padding: 9px 11px;
+    border: 1px solid var(--border-strong);
+    border-radius: 8px;
+    font-size: 13.5px;
+    outline: none;
+  }
+
+  .cloud-field input:focus {
+    border-color: var(--blue);
+    box-shadow: 0 0 0 3px rgba(29, 78, 216, 0.12);
+  }
+
+  .cloud-btn {
+    width: 100%;
+    border: none;
+    background: linear-gradient(135deg, #1d4ed8 0%, #1e3a8a 100%);
+    color: #ffffff;
+    font-size: 13.5px;
+    font-weight: 800;
+    padding: 10px 14px;
+    border-radius: 8px;
+    cursor: pointer;
+  }
+
+  .cloud-btn:disabled {
+    opacity: 0.65;
+    cursor: not-allowed;
+  }
+
+  .cloud-msg {
+    display: none;
+    margin-top: 10px;
+    padding: 8px 10px;
+    border-radius: 7px;
+    font-size: 12px;
+    line-height: 1.45;
+  }
+
+  @media (max-width: 820px) {
+    .container { padding: 6px 6px 18px; }
+    .table-card {
+      overflow: visible !important;
+      height: auto !important;
+      max-height: none !important;
+    }
+  }
+</style>
+</head>
+<body>
+
+<!-- Passcode Gate Overlay (No skip button; passcode verified strictly via Supabase RPC) -->
+<div class="cloud-overlay" id="passcodeModal">
+  <div class="cloud-card">
+    <h2>🔒 圣心私小选房系统 · 多人实时协同版</h2>
+    <p>请输入家庭共享访问口令进入。验证通过后本设备会自动记住口令，所有人的「⭐跨方案收藏、看房状态、看房/还价备注」将实时云端同步。</p>
+    <div class="cloud-field">
+      <label>共享访问口令</label>
+      <input type="password" id="passInput" placeholder="请输入共享访问口令..." onkeydown="if(event.key==='Enter') submitPasscodeLogin()" />
+    </div>
+    <button class="cloud-btn" id="passSubmitBtn" onclick="submitPasscodeLogin()">进入协同选房系统</button>
+    <div class="cloud-msg" id="passMsg"></div>
+  </div>
+</div>
+
+<!-- Optional Zero-Code Supabase Setup Wizard (hidden when SUPABASE_CONFIG is already bound) -->
+<div class="cloud-overlay" id="setupModal" style="display:none;">
+  <div class="cloud-card" style="max-width:500px;">
+    <h2>⚙️ 云端数据库配置向导（免改代码）</h2>
+    <p>请先在 Supabase SQL Editor 执行同目录下的 <code>supabase_setup.sql</code>，再核对下方 URL、Publishable Key 并输入设定的访问口令以测试连通并导出最新 <code>index.html</code>（口令绝不写入源码）：</p>
+    <div class="cloud-field">
+      <label>1. Supabase Project URL</label>
+      <input type="text" id="cfgUrlInput" placeholder="https://xxxxxxxxxxxx.supabase.co" />
+    </div>
+    <div class="cloud-field">
+      <label>2. Supabase Publishable / Anon Key</label>
+      <input type="text" id="cfgKeyInput" placeholder="sb_publishable_... 或 eyJ..." />
+    </div>
+    <div class="cloud-field">
+      <label>3. 你在 SQL 中设定的共享访问口令（仅用于测试连通与初始化导入）</label>
+      <input type="password" id="cfgPassInput" placeholder="请输入你在 SQL 中设定的口令" />
+    </div>
+    <div style="display:flex;gap:8px;">
+      <button class="cloud-btn" id="cfgBuildBtn" onclick="runOneClickCloudSetup()">🚀 测试连接并导出 index.html</button>
+      <button type="button" class="ctrl-btn" style="padding:0 14px;font-size:12px;" onclick="document.getElementById('setupModal').style.display='none'">关闭</button>
+    </div>
+    <div class="cloud-msg" id="cfgMsg"></div>
+  </div>
+</div>
+
+<script id="cloudConfigTag">
+window.__SUPABASE_CONFIG__ = {
+  "url": "https://sgttlbcrxnmeuovayyhy.supabase.co",
+  "anonKey": "sb_publishable_96deGY75SkoCYEgiq5okgg_ctxrEkwY"
+};
+</script>
+
+<div class="container">
+
+  <div class="hero">
+    <div class="hero-top-line">
+      <h1>嘉诺撒圣心学校私立部（坚道34号）· 全网在租房源严选与彩色校车地图系统</h1>
+      <div class="hero-right-group">
+        <span class="hero-badge">V12.0 奥运站专版 + 多人实时云协同 · 跨方案收藏/状态/备注同步</span>
+        <span class="cloud-pill">
+          <span class="cloud-dot syncing" id="cloudDot"></span>
+          <span id="cloudStatusText">等待口令验证...</span>
+          <button type="button" class="cloud-mini-btn" onclick="openSetupWizard()" title="查看或更换 Supabase 云项目">⚙️</button>
+          <button type="button" class="cloud-mini-btn" onclick="lockCloudSession()" title="清除本机记住的口令并锁定">🔒 锁定</button>
+        </span>
+      </div>
+    </div>
+
+    <div class="mode-tabs">
+      <button class="mode-tab active" id="tabOlympic" onclick="switchMode('olympic')">
+        <span class="t-title">
+          <span>方案五：奥运站地铁圈 · 带菲佣专版</span>
+          <span class="mode-pill" style="background:#ea580c;">热门新增 · 18套</span>
+        </span>
+        <span class="t-sub">离奥运站1–8分 · 东涌线2站5分香港站接$1,120校车 · 1站2分西九龙站</span>
+      </button>
+      <button class="mode-tab" id="tabHelperDual" onclick="switchMode('helperDual')">
+        <span class="t-title">
+          <span>方案四：港岛带菲佣 + 爸爸深圳通勤</span>
+          <span class="mode-pill">港岛三核 · 18套</span>
+        </span>
+        <span class="t-sub">≤3.3万(放宽楼龄) · 菲佣独立空间 × 女儿轻松上圣心 × 爸爸极速去西九龙站</span>
+      </button>
+      <button class="mode-tab" id="tabHelper" onclick="switchMode('helper')">
+        <span class="t-title">
+          <span>方案三：带菲佣房 · 只看女儿上学</span>
+          <span class="mode-pill">外佣纯享版 · 30套</span>
+        </span>
+        <span class="t-sub">≤3.3万 · 不考虑爸爸通勤 · 解锁港岛东/南区「2房+工人房」及600–835呎大3房</span>
+      </button>
+      <button class="mode-tab" id="tabSchoolOnly" onclick="switchMode('schoolOnly')">
+        <span class="t-title">
+          <span>方案二：标准2房 · 只看女儿上学</span>
+          <span class="mode-pill">纯享陪读版 · 46套</span>
+        </span>
+        <span class="t-sub">≤3万 · 无菲佣 · 解锁半山全新盘 + 西营盘/湾仔校车 + 黄竹坑上盖新盘</span>
+      </button>
+      <button class="mode-tab" id="tabDual" onclick="switchMode('dual')">
+        <span class="t-title">
+          <span>方案一：标准2房 · 兼顾爸爸深圳通勤</span>
+          <span class="mode-pill">双核0换乘版 · 30套</span>
+        </span>
+        <span class="t-sub">≤3万 · 无菲佣 · 水街970/971零停站过海 &amp; 香港站东涌线1站直达</span>
+      </button>
+    </div>
+  </div>
+
+  <!-- Collapsible Section 1: Mode Insight (Moved ABOVE Map!) -->
+  <div class="insight-wrap" id="insightWrap">
+    <div class="collapse-header" onclick="toggleInsight()">
+      <span class="collapse-title">
+        <span>当前方案选房建议与避坑要点</span>
+        <span style="font-weight:500;color:var(--muted);font-size:11.5px;" id="insightHintText">（点击右侧按钮可收起以腾出屏幕高度）</span>
+      </span>
+      <button class="icon-toggle-btn" id="insightToggleBtn" type="button" title="收起/展开方案介绍">
+        <svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><polyline points="5 8 10 13 15 8"></polyline></svg>
+        <span id="insightBtnLabel">隐藏介绍</span>
+      </button>
+    </div>
+    <div class="insight-banner" id="modeInsight"></div>
+  </div>
+
+  <!-- Collapsible Section 2: Filters & Always-accessible Search/Sort -->
+  <div class="controls" id="controlsWrap">
+    <div class="controls-topbar">
+      <div style="display:flex;align-items:center;gap:8px;flex-wrap:wrap;">
+        <span class="collapse-title">筛选与搜索</span>
+        <input type="text" id="searchInput" class="search-input" placeholder="搜索屋苑、街道、校车站（如：嘉亨湾、扬海）..." />
+      </div>
+      <div style="display:flex;align-items:center;gap:8px;flex-wrap:wrap;">
+        <span class="result-summary" id="countLabel"></span>
+        <select id="sortSelect" class="sort-select"></select>
+        <button class="icon-toggle-btn" id="filterToggleBtn" type="button" onclick="toggleFilters()" title="收起/展开筛选条件">
+          <svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><polyline points="5 8 10 13 15 8"></polyline></svg>
+          <span id="filterBtnLabel">隐藏筛选</span>
+        </button>
+      </div>
+    </div>
+
+    <div class="filter-body" id="filterBody">
+      <div class="filter-row" id="tierFilters"></div>
+      <div class="filter-row" id="zoneFilters"></div>
+      <div class="filter-row" id="ageFilters">
+        <span class="filter-label">楼龄要求：</span>
+        <button class="pill-btn active" data-age="99" onclick="setAge(99, this)">不限楼龄（含30–46年实用大则）</button>
+        <button class="pill-btn" data-age="12" onclick="setAge(12, this)">≤ 12 年全新/半新盘</button>
+        <button class="pill-btn" data-age="28" onclick="setAge(28, this)">≤ 28 年会所屋苑</button>
+        <button class="pill-btn" data-age="40" onclick="setAge(40, this)">≤ 40 年传统名盘</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Main Left-Right Resizable Split Workspace -->
+  <div class="main-split" id="mainSplit">
+
+    <!-- LEFT PANE: Map (Top) + 7 School Bus Routes & Fees (Below Map) -->
+    <div class="left-pane" id="leftMapPane">
+      <div class="map-section" id="mapSection">
+        <div class="map-header">
+          <div class="map-title">
+            <span>港岛校车与房源定位图</span>
+            <span class="map-hint" id="mapDimHint">（拖动中间竖条调左右占比）</span>
+          </div>
+          <div class="map-btns">
+            <button class="ctrl-btn" onclick="zoomPreset('olympic')">奥运</button>
+            <button class="ctrl-btn" onclick="zoomPreset('core')">近校</button>
+            <button class="ctrl-btn" onclick="zoomPreset('all')">全岛</button>
+            <button class="ctrl-btn" onclick="zoomBy(1.3)">＋</button>
+            <button class="ctrl-btn" onclick="zoomBy(0.77)">－</button>
+            <button class="ctrl-btn" onclick="clearRouteFilter()">全部线</button>
+            <button class="ctrl-btn" onclick="resetMapWindow()" title="恢复默认左右比例与地图高度">重置比例</button>
+            <button class="icon-toggle-btn" id="mapToggleBtn" type="button" onclick="toggleMapSection()" title="收起/展开地图">
+              <svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><polyline points="5 8 10 13 15 8"></polyline></svg>
+              <span id="mapBtnLabel">隐藏地图</span>
+            </button>
+          </div>
+        </div>
+
+        <div class="canvas-wrap" id="canvasWrap">
+          <canvas id="hkMap"></canvas>
+        </div>
+
+        <div class="map-resize-bar" id="mapResizeBar" title="上下拖动自由调整地图高度"></div>
+      </div>
+
+      <!-- 7 School Bus Routes & Fees (Directly BELOW the Map!) -->
+      <div class="legend-panel" id="legendPanel">
+        <div class="legend-title" style="margin-bottom:0;">
+          <span>2026-2027 圣心校车7大彩色线路与费用（点击线路单独高亮）</span>
+          <button class="icon-toggle-btn" type="button" onclick="toggleLegendPanel()">
+            <svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><polyline points="5 8 10 13 15 8"></polyline></svg>
+            <span id="legendBtnLabel">隐藏路线</span>
+          </button>
+        </div>
+        <div class="legend-body">
+          <div class="legend-grid" id="routeLegendList"></div>
+          <div style="margin-top:6px;padding-top:5px;border-top:1px dashed var(--border-strong);font-size:10.8px;color:var(--muted);display:flex;flex-wrap:wrap;gap:4px 12px;">
+            <span>★ <strong>红底校字：</strong>圣心私立部(坚道34号)</span>
+            <span id="wkLegendLine">◆ <strong>紫色虚线：</strong>西九龙站0换乘快线</span>
+            <span>● <strong>圆点：</strong>在租真盘(与右表双向联动)</span>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- CENTER DRAGGABLE VERTICAL RESIZER -->
+    <div class="split-resizer" id="splitResizer" title="左右拖动调整地图与房屋列表占比（双击恢复默认比例）"></div>
+
+    <!-- RIGHT PANE: Scrollable Property Table -->
+    <div class="right-pane" id="rightTablePane">
+      <div class="table-card">
+        <table>
+          <thead id="tableHead"></thead>
+          <tbody id="listingBody"></tbody>
+        </table>
+      </div>
+    </div>
+
+  </div>
+
+</div>
+
+<script>
+// ==================== 1. 真实地理轮廓（香港岛 + 鸭脷洲 + 九龙半岛 WGS84 坐标） ====================
+const HK_ISLAND_POLY = [
+  [114.1264,22.2834],[114.1292,22.2856],[114.1314,22.2859],[114.1373,22.2893],
+  [114.1444,22.2900],[114.1510,22.2881],[114.1585,22.2868],[114.1625,22.2855],
+  [114.1673,22.2822],[114.1731,22.2838],[114.1815,22.2825],[114.1890,22.2835],
+  [114.1913,22.2880],[114.1953,22.2925],[114.1999,22.2938],[114.2065,22.2922],
+  [114.2118,22.2892],[114.2198,22.2872],[114.2246,22.2856],[114.2285,22.2812],
+  [114.2379,22.2785],[114.2425,22.2740],[114.2445,22.2685],[114.2512,22.2665],
+  [114.2525,22.2605],[114.2465,22.2510],[114.2520,22.2306],[114.2560,22.2190],
+  [114.2442,22.2093],[114.2350,22.2180],[114.2255,22.2380],[114.2180,22.2160],
+  [114.2097,22.2181],[114.2032,22.2225],[114.1957,22.2389],[114.1857,22.2455],
+  [114.1765,22.2360],[114.1690,22.2430],[114.1641,22.2445],[114.1558,22.2475],
+  [114.1462,22.2485],[114.1370,22.2504],[114.1299,22.2626],[114.1237,22.2705],
+  [114.1195,22.2785],[114.1240,22.2822]
+];
+
+const AP_LEI_CHAU_POLY = [
+  [114.1445,22.2448],[114.1487,22.2455],[114.1552,22.2452],[114.1595,22.2435],
+  [114.1610,22.2365],[114.1550,22.2325],[114.1480,22.2405]
+];
+
+const KOWLOON_POLY = [
+  [114.1380,22.3320],[114.1510,22.3260],[114.1548,22.3215],[114.1552,22.3175],
+  [114.1585,22.3145],[114.1548,22.3020],[114.1591,22.3002],[114.1655,22.2995],
+  [114.1691,22.2935],[114.1755,22.2940],[114.1840,22.3005],[114.1910,22.3040],
+  [114.1945,22.3135],[114.2055,22.3130],[114.2128,22.3062],[114.2200,22.3110],
+  [114.2387,22.2984],[114.2450,22.3150],[114.2200,22.3380],[114.1400,22.3380]
+];
+
+const SCHOOL_COORD = { lng: 114.15299, lat: 22.28050, name: "嘉诺撒圣心学校私立部（坚道34号）" };
+const WEST_KLN_COORD = { lng: 114.1650, lat: 22.3038, name: "香港西九龙高铁站" };
+const OLYMPIC_MTR_COORD = { lng: 114.1602, lat: 22.3180, name: "港铁奥运站(奥海城)" };
+
+// ==================== 2. 7条官方校车彩色路线及站点真实GPS ====================
+const BUS_ROUTES = {
+  "WALK": {
+    id: "WALK", name: "半山纯步行免校车圈", feeText: "$0（步行3–10分钟）", color: "#0f766e",
+    stops: [
+      { name: "坚道/些利街/英辉台", lng: 114.1515, lat: 22.2810 },
+      { name: "般咸道28号", lng: 114.1459, lat: 22.2839 }
+    ]
+  },
+  "CW": {
+    id: "CW", name: "中区·上环·西营盘线", feeText: "$1,120/月（最便宜·10–13分）", color: "#10b981",
+    stops: [
+      { name: "德辅道西均益二期", lng: 114.13828, lat: 22.28783 },
+      { name: "德辅道西朝光街/兆安大厦", lng: 114.14145, lat: 22.28813 },
+      { name: "大道西荷李活道口(日日鮮)", lng: 114.14506, lat: 22.28675 },
+      { name: "大道中马百良/伟利商场", lng: 114.14950, lat: 22.28560 },
+      { name: "荷李活华庭", lng: 114.15119, lat: 22.28421 },
+      { name: "中环机铁香港站", lng: 114.15800, lat: 22.28490 },
+      { name: "圣心学校(坚道34号)", lng: 114.15299, lat: 22.28050 }
+    ]
+  },
+  "WEST": {
+    id: "WEST", name: "西区线(坚尼地城·石塘咀·般咸道)", feeText: "$1,120–1,135/月（12–20分）", color: "#2563eb",
+    stops: [
+      { name: "吉席街泓都/加多近街", lng: 114.12637, lat: 22.28344 },
+      { name: "卑路乍街再辉大厦", lng: 114.13012, lat: 22.28272 },
+      { name: "石塘咀市政大厦", lng: 114.13605, lat: 22.28572 },
+      { name: "般咸道颖章大厦(宁养台)", lng: 114.14086, lat: 22.28442 },
+      { name: "般咸道正街口/宝威阁", lng: 114.14580, lat: 22.28420 },
+      { name: "圣心学校(坚道34号)", lng: 114.15299, lat: 22.28050 }
+    ]
+  },
+  "ML": {
+    id: "ML", name: "西半山线(蒲飞路·宝翠园·干德道)", feeText: "$1,120–1,295/月（注:满20人开）", color: "#8b5cf6",
+    stops: [
+      { name: "蒲飞路翰林轩", lng: 114.13023, lat: 22.28159 },
+      { name: "宝翠园1,3,6座", lng: 114.13267, lat: 22.28474 },
+      { name: "旭龢道/列堤顿道", lng: 114.14340, lat: 22.28310 },
+      { name: "罗便臣道殷桦花园", lng: 114.14934, lat: 22.28168 },
+      { name: "干德道沿途", lng: 114.15070, lat: 22.27937 },
+      { name: "圣心学校(坚道34号)", lng: 114.15299, lat: 22.28050 }
+    ]
+  },
+  "WC": {
+    id: "WC", name: "湾仔·铜锣湾·大坑·北角半山线", feeText: "$1,135–1,495/月（12–22分）", color: "#f59e0b",
+    stops: [
+      { name: "宝马山/云景道/励德邨", lng: 114.19790, lat: 22.28670 },
+      { name: "炮台山道富泽花园", lng: 114.19369, lat: 22.28758 },
+      { name: "大坑道光明台/铜锣湾道浣纱街", lng: 114.19280, lat: 22.27750 },
+      { name: "怡和街/轩尼诗道宝灵顿道", lng: 114.18028, lat: 22.27844 },
+      { name: "湾仔中旅社/夏巴油站", lng: 114.17293, lat: 22.27739 },
+      { name: "湾仔卫兰轩(分域街)", lng: 114.16896, lat: 22.27758 },
+      { name: "圣心学校(坚道34号)", lng: 114.15299, lat: 22.28050 }
+    ]
+  },
+  "NP": {
+    id: "NP", name: "北角·炮台山专线", feeText: "$1,375/月（东廊直达18–23分）", color: "#ef4444",
+    stops: [
+      { name: "七姊妹道/丹拿道", lng: 114.20250, lat: 22.29080 },
+      { name: "渣华道北角汇/和富中心", lng: 114.19850, lat: 22.29250 },
+      { name: "英皇道新都城/北角城中心", lng: 114.19620, lat: 22.29050 },
+      { name: "电气道元气寿司/留仙街口", lng: 114.19180, lat: 22.28500 },
+      { name: "经东区走廊/中环湾仔绕道", lng: 114.16800, lat: 22.28450 },
+      { name: "圣心学校(坚道34号)", lng: 114.15299, lat: 22.28050 }
+    ]
+  },
+  "EAST": {
+    id: "EAST", name: "太古城·康怡·西湾河·小西湾线", feeText: "$1,445–1,605/月（东廊22–35分）", color: "#06b6d4",
+    stops: [
+      { name: "小西湾蓝湾半岛", lng: 114.25085, lat: 22.26628 },
+      { name: "柴湾/杏花邨街市", lng: 114.24049, lat: 22.27805 },
+      { name: "筲箕湾爱东商场/天悦", lng: 114.22777, lat: 22.28086 },
+      { name: "西湾河嘉亨湾·逸涛湾", lng: 114.22459, lat: 22.28508 },
+      { name: "太古城(华山阁/汇丰/金枫阁)", lng: 114.21734, lat: 22.28676 },
+      { name: "康怡花园(B,D,G,K,Q座)", lng: 114.21518, lat: 22.28384 },
+      { name: "鰂鱼涌新威园/北角官小", lng: 114.21189, lat: 22.28580 },
+      { name: "经东区走廊高速直达", lng: 114.17500, lat: 22.28600 },
+      { name: "圣心学校(坚道34号)", lng: 114.15299, lat: 22.28050 }
+    ]
+  },
+  "SOUTH": {
+    id: "SOUTH", name: "南区线(黄竹坑·海怡·香港仔·置富)", feeText: "$1,445–1,605/月（20–32分）", color: "#ec4899",
+    stops: [
+      { name: "海怡半岛(2,5,13,16,18,31座)", lng: 114.14870, lat: 22.24393 },
+      { name: "鸭脷洲深湾轩/悦海华庭", lng: 114.15850, lat: 22.24371 },
+      { name: "黄竹坑晋环对面", lng: 114.16884, lat: 22.24631 },
+      { name: "香港仔中心/田湾", lng: 114.15459, lat: 22.24789 },
+      { name: "华富邨/置富花园(1,8,9,15座)", lng: 114.13928, lat: 22.25549 },
+      { name: "薄扶林花园/摩星岭路口", lng: 114.13300, lat: 22.27500 },
+      { name: "圣心学校(坚道34号)", lng: 114.15299, lat: 22.28050 }
+    ]
+  }
+};
+
+// ==================== 3. 全港岛 46 套真实在租房源数据库（均带真实GPS与直达URL） ====================
+const LISTINGS = [
+  // --- 近校步行 / 般咸道 / 西营盘海旁 $1,120 校车圈 ---
+  {
+    id: "centa-LJJ880", name: "The MVP（低层F室·0年全新）", zone: "西半山/般咸道", addr: "般咸道28号（英皇0年全新入伙）",
+    lng: 114.14588, lat: 22.28393, routeId: "WEST", stopName: "柏道/般咸道宝威阁（或平路直走）",
+    rooms: "2房", size: 454, age: 0, rent: 30000, busFee: 0, schoolMins: 8,
+    schoolRank: 1, dualRank: 4, inDual: true, schoolTier: "S", dualTier: "S",
+    schoolBadge: "女儿满分首选", dualBadge: "S级0年新",
+    schoolDesc: "<strong>般咸道同海拔平路散步10分钟零爬坡进校门（免校车费）</strong>；或对面30米坐校车($1,120)/小巴仅4分钟！",
+    wkMins: 23, wkDesc: "23–25分到西九龙（下山走11分搭970/914零换乘，或西营盘地铁换乘）",
+    portal: "中原地产", agency: "中原实盘 LJJ880", url: "https://hk.centanet.com/findproperty/detail/The-MVP_LJJ880"
+  },
+  {
+    id: "28hse-4149328", name: "尚逸 The Giverny（低层A室）", zone: "西营盘/石塘咀", addr: "西营盘德辅道西328号（0年一手未住）",
+    lng: 114.13838, lat: 22.28712, routeId: "CW", stopName: "德辅道西均益二期",
+    rooms: "2房2卫(露台)", size: 389, age: 0, rent: 29800, busFee: 1120, schoolMins: 12,
+    schoolRank: 2, dualRank: 1, inDual: true, schoolTier: "S", dualTier: "S",
+    schoolBadge: "0年新·校车50m", dualBadge: "双核冠军·0年新",
+    schoolDesc: "<strong>校车：德辅道西均益二期</strong>（大堂外50米平路）· <strong>原地落车</strong> · 最低月费$1,120 · 车程11–14分钟",
+    wkMins: 14, wkDesc: "<span class='commute-fast'>14分到西九龙(0换乘第1)</span>：走80米水街搭970/971零停站6分过海→柯士甸",
+    portal: "28Hse", agency: "万乐地产（新上架）", url: "https://www.28hse.com.cn/rent/apartment/property-4149328"
+  },
+  {
+    id: "centa-LHQ855", name: "艺里坊·2号 Two ArtLane", zone: "西营盘/石塘咀", addr: "西营盘忠正街1号（恒基5年新）",
+    lng: 114.14129, lat: 22.28744, routeId: "CW", stopName: "德辅道西兆安大厦",
+    rooms: "2房", size: 381, age: 5, rent: 28800, busFee: 1120, schoolMins: 12,
+    schoolRank: 3, dualRank: 3, inDual: true, schoolTier: "S", dualTier: "S",
+    schoolBadge: "5年新·原地校车", dualBadge: "S级5年新",
+    schoolDesc: "<strong>校车：德辅道西兆安大厦</strong>（平走95米/1.5分）· <strong>原地落车</strong> · $1,120/月 · 车程10–13分钟",
+    wkMins: 16, wkDesc: "<span class='commute-fast'>16分到西九龙(0换乘)</span>：平走330米水街搭970/971零停站过海→柯士甸",
+    portal: "中原地产", agency: "中原实盘 LHQ855", url: "https://hk.centanet.com/findproperty/detail/%E8%97%9D%E9%87%8C%E5%9D%8A%EF%BC%8E2%E8%99%9F_LHQ855"
+  },
+  {
+    id: "centa-LCE609", name: "聚贤居 CentreStage（1座低层）", zone: "上环/荷李活道", addr: "荷李活道108号（恒基双子塔会所）",
+    lng: 114.15099, lat: 22.28376, routeId: "CW", stopName: "荷李活华庭",
+    rooms: "2房", size: 400, age: 20, rent: 28000, busFee: 0, schoolMins: 8,
+    schoolRank: 4, dualRank: 5, inDual: true, schoolTier: "S", dualTier: "A",
+    schoolBadge: "可走可校车名盘", dualBadge: "A+双子塔名盘",
+    schoolDesc: "<strong>步行8–10分钟到校（省校车费）</strong>；雨天门口65米「荷李活华庭」上校车($1,120 · 车程仅6–8分)！",
+    wkMins: 20, wkDesc: "20分到西九龙(0换乘)：连廊走11分香港站→东涌线1站九龙站(或文华里914)",
+    portal: "中原地产", agency: "中原实盘 LCE609", url: "https://hk.centanet.com/findproperty/detail/%E8%81%9A%E8%B3%A2%E5%B1%85_LCE609"
+  },
+  {
+    id: "centa-LCF076", name: "聚贤居 CentreStage（2座）", zone: "上环/荷李活道", addr: "荷李活道108号",
+    lng: 114.15069, lat: 22.28381, routeId: "CW", stopName: "荷李活华庭",
+    rooms: "2房", size: 400, age: 20, rent: 28000, busFee: 0, schoolMins: 8,
+    schoolRank: 5, dualRank: 6, inDual: true, schoolTier: "S", dualTier: "A",
+    schoolBadge: "可走可校车名盘", dualBadge: "A+双子塔名盘",
+    schoolDesc: "<strong>步行8–10分钟到校</strong>；或门口65米「荷李活华庭」校车($1,120 · 车程6–8分)",
+    wkMins: 20, wkDesc: "20分到西九龙(0换乘)：香港站东涌线1站九龙站 或 文华里914",
+    portal: "中原地产", agency: "中原实盘 LCF076", url: "https://hk.centanet.com/findproperty/detail/%E8%81%9A%E8%B3%A2%E5%B1%85_LCF076"
+  },
+  {
+    id: "centa-LHC503", name: "晓誉 High West（481呎大两房）", zone: "西营盘/石塘咀", addr: "石塘咀加伦台36号（恒基12年半新）",
+    lng: 114.13669, lat: 22.28479, routeId: "WEST", stopName: "石塘咀市政大厦",
+    rooms: "2房", size: 481, age: 12, rent: 29000, busFee: 1135, schoolMins: 15,
+    schoolRank: 6, dualRank: 2, inDual: true, schoolTier: "S", dualTier: "S",
+    schoolBadge: "12年481呎大2房", dualBadge: "S级大两房王牌",
+    schoolDesc: "<strong>校车：石塘咀市政大厦</strong>（平走150米/2分）· <strong>原地落车</strong> · $1,135/月 · 车程13–16分钟",
+    wkMins: 16, wkDesc: "<span class='commute-fast'>16分到西九龙(0换乘)</span>：走4分搭970X零停站飞天桥入西隧→柯士甸",
+    portal: "中原地产", agency: "中原实盘 LHC503", url: "https://hk.centanet.com/findproperty/detail/%E6%9B%89%E8%AD%BD_LHC503"
+  },
+
+  // --- 黄竹坑港铁上盖【港岛南岸】1–4年全新顶级豪宅群（方案二大放异彩！） ---
+  {
+    id: "28hse-3888153", name: "港岛南岸 Blue Coast II（3座中层E室）", zone: "黄竹坑上盖", addr: "黄竹坑站上盖香叶道11号（长实1年全新）",
+    lng: 114.16820, lat: 22.24760, routeId: "SOUTH", stopName: "黄竹坑晋环对面",
+    rooms: "2房", size: 474, age: 1, rent: 26800, busFee: 1605, schoolMins: 24,
+    schoolRank: 7, dualRank: 15, inDual: true, schoolTier: "M", dualTier: "M",
+    schoolBadge: "1年新上盖豪宅王", dualBadge: "1年全新地铁上盖",
+    schoolDesc: "<strong>校车：黄竹坑晋环对面（屋苑正门口！）</strong> · <strong>原地落车</strong> · $1,605/月 · 穿香港仔隧道22–25分直达",
+    wkMins: 27, wkDesc: "27–28分到西九龙（黄竹坑2站6分到金钟→红磡→柯士甸）",
+    portal: "28Hse", agency: "新华唐地产（比中原低$3.2k）", url: "https://www.28hse.com.cn/rent/apartment/property-3888153"
+  },
+  {
+    id: "28hse-4149971", name: "港岛南岸 Blue Coast II（3座高层E室）", zone: "黄竹坑上盖", addr: "黄竹坑站上盖香叶道11号（1年全新高层）",
+    lng: 114.16830, lat: 22.24770, routeId: "SOUTH", stopName: "黄竹坑晋环对面",
+    rooms: "2房", size: 474, age: 1, rent: 27000, busFee: 1605, schoolMins: 24,
+    schoolRank: 8, dualRank: 16, inDual: true, schoolTier: "M", dualTier: "M",
+    schoolBadge: "1年新高层笋盘", dualBadge: "1年全新高层",
+    schoolDesc: "<strong>校车：黄竹坑晋环对面（门口原地落车）</strong> · $1,605/月 · 车程22–25分钟",
+    wkMins: 27, wkDesc: "27–28分到西九龙（港铁换乘）",
+    portal: "28Hse", agency: "新华唐地产", url: "https://www.28hse.com.cn/rent/apartment/property-4149971"
+  },
+  {
+    id: "centa-TOC483", name: "港岛南岸1期 晋环（2A座高层B室）", zone: "黄竹坑上盖", addr: "黄竹坑站上盖香叶道11号（4年新）",
+    lng: 114.16884, lat: 22.24631, routeId: "SOUTH", stopName: "黄竹坑晋环对面",
+    rooms: "2房", size: 476, age: 4, rent: 28000, busFee: 1605, schoolMins: 23,
+    schoolRank: 9, dualRank: 17, inDual: true, schoolTier: "M", dualTier: "M",
+    schoolBadge: "校车点就在大门口", dualBadge: "4年新上盖豪宅",
+    schoolDesc: "<strong>校车：黄竹坑晋环对面（就在楼下马路对面！）</strong> · <strong>原地落车</strong> · $1,605/月 · 22–25分到校",
+    wkMins: 27, wkDesc: "27–28分到西九龙（港铁换乘）",
+    portal: "中原地产", agency: "中原实盘 TOC483", url: "https://hk.centanet.com/findproperty/detail/%E6%B8%AF%E5%B3%B6%E5%8D%97%E5%B2%B8_TOC483"
+  },
+  {
+    id: "28hse-3506294", name: "港岛南岸2期 扬海（1B座中层连平台）", zone: "黄竹坑上盖", addr: "黄竹坑站上盖（嘉里+信和4年豪宅）",
+    lng: 114.16850, lat: 22.24600, routeId: "SOUTH", stopName: "黄竹坑晋环对面",
+    rooms: "2房(连平台)", size: 481, age: 4, rent: 28800, busFee: 1605, schoolMins: 24,
+    schoolRank: 10, dualRank: 18, inDual: true, schoolTier: "M", dualTier: "M",
+    schoolBadge: "嘉里豪宅会所", dualBadge: "嘉里豪宅连平台",
+    schoolDesc: "<strong>校车：黄竹坑晋环对面（原地落车）</strong> · $1,605/月 · 商场THE SOUTHSIDE直连",
+    wkMins: 27, wkDesc: "27–28分到西九龙（港铁换乘）",
+    portal: "28Hse", agency: "香港置业独家盘", url: "https://www.28hse.com.cn/rent/apartment/property-3506294"
+  },
+  {
+    id: "centa-TOC494", name: "港岛南岸1期 晋环（2A座低层 493呎）", zone: "黄竹坑上盖", addr: "黄竹坑站上盖香叶道11号",
+    lng: 114.16890, lat: 22.24640, routeId: "SOUTH", stopName: "黄竹坑晋环对面",
+    rooms: "2房", size: 493, age: 4, rent: 29000, busFee: 1605, schoolMins: 23,
+    schoolRank: 11, dualRank: 19, inDual: true, schoolTier: "M", dualTier: "M",
+    schoolBadge: "493呎大两房", dualBadge: "493呎大两房",
+    schoolDesc: "<strong>校车：黄竹坑晋环对面（原地落车）</strong> · $1,605/月 · 车程22–25分钟",
+    wkMins: 27, wkDesc: "27–28分到西九龙（港铁换乘）",
+    portal: "中原地产", agency: "中原实盘 TOC494", url: "https://hk.centanet.com/findproperty/detail/%E6%B8%AF%E5%B3%B6%E5%8D%97%E5%B2%B8_TOC494"
+  },
+  {
+    id: "28hse-4145525", name: "港岛南岸4B期 海盈山（1B座中层）", zone: "黄竹坑上盖", addr: "黄竹坑站上盖（1年全新·年付$28.5k）",
+    lng: 114.16930, lat: 22.24660, routeId: "SOUTH", stopName: "黄竹坑晋环对面",
+    rooms: "2房", size: 484, age: 1, rent: 30000, busFee: 1605, schoolMins: 24,
+    schoolRank: 12, dualRank: 23, inDual: true, schoolTier: "M", dualTier: "M",
+    schoolBadge: "1年新·年付95折", dualBadge: "1年新·年付$28.5k",
+    schoolDesc: "<strong>校车：黄竹坑晋环对面（原地落车）</strong> · 年付折合月租仅$28,500！",
+    wkMins: 27, wkDesc: "27–28分到西九龙（港铁换乘）",
+    portal: "28Hse", agency: "东方物业", url: "https://www.28hse.com.cn/rent/apartment/property-4145525"
+  },
+
+  // --- 湾仔 / 大坑 / 天后 / 北角半新精品盘（方案二全新重磅解锁！） ---
+  {
+    id: "28hse-4148176", name: "尚翘峰 The Zenith（3座低层）", zone: "湾仔/大坑/天后", addr: "湾仔皇后大道东258号（平地三座大屋苑）",
+    lng: 114.17364, lat: 22.27543, routeId: "WC", stopName: "湾仔中旅社/夏巴油站",
+    rooms: "2房", size: 487, age: 20, rent: 28800, busFee: 1135, schoolMins: 15,
+    schoolRank: 13, dualRank: 11, inDual: true, schoolTier: "A", dualTier: "A",
+    schoolBadge: "湾仔平地大屋苑", dualBadge: "A+湾仔大屋苑",
+    schoolDesc: "<strong>校车：湾仔中旅社/夏巴油站</strong>（平走3分·$1,135·车程仅13–15分）或楼下23/40巴士直达校门口！",
+    wkMins: 24, wkDesc: "24分到西九龙（会展→红磡→柯士甸）",
+    portal: "28Hse", agency: "铂森物业", url: "https://www.28hse.com.cn/rent/apartment/property-4148176"
+  },
+  {
+    id: "centa-TDU211", name: "尚翘峰 1期 2座（实用504呎）", zone: "湾仔/大坑/天后", addr: "湾仔皇后大道东258号",
+    lng: 114.17383, lat: 22.27471, routeId: "WC", stopName: "湾仔中旅社/夏巴油站",
+    rooms: "2房", size: 504, age: 20, rent: 30000, busFee: 1135, schoolMins: 15,
+    schoolRank: 14, dualRank: 13, inDual: true, schoolTier: "A", dualTier: "A",
+    schoolBadge: "湾仔504呎大2房", dualBadge: "A+湾仔504呎",
+    schoolDesc: "<strong>湾仔校车($1,135·车程14分)</strong> 或 楼下城巴23/40/103直达坚道明爱中心校门口",
+    wkMins: 24, wkDesc: "24分到西九龙（会展→红磡→柯士甸）",
+    portal: "中原地产", agency: "中原实盘 TDU211", url: "https://hk.centanet.com/findproperty/detail/%E5%B0%9A%E7%BF%B9%E5%B3%B0_TDU211"
+  },
+  {
+    id: "centa-DNM869", name: "雋琚 Jones Hive（大坑10年半新豪宅）", zone: "湾仔/大坑/天后", addr: "大坑重士街8号（恒基名盘·传统名校区）",
+    lng: 114.19112, lat: 22.27828, routeId: "WC", stopName: "铜锣湾道浣纱街口",
+    rooms: "2房", size: 439, age: 10, rent: 30000, busFee: 1335, schoolMins: 18,
+    schoolRank: 15, dualRank: 99, inDual: false, schoolTier: "A", dualTier: "B",
+    schoolBadge: "方案二新解锁·10年新", dualBadge: "",
+    schoolDesc: "<strong>校车：铜锣湾道浣纱街口</strong>（平走180米/2分钟）· <strong>原地落车</strong> · $1,335/月 · 车程16–20分钟",
+    wkMins: 33, wkDesc: "约33分到西九龙",
+    portal: "中原地产", agency: "中原实盘 DNM869", url: "https://hk.centanet.com/findproperty/detail/%E9%9B%8B%E7%90%9A_DNM869"
+  },
+  {
+    id: "centa-DNK801", name: "DIVA（高层C室·11年493呎大两房）", zone: "湾仔/大坑/天后", addr: "天后电气道133-139号（长实半新盘）",
+    lng: 114.19120, lat: 22.28613, routeId: "NP", stopName: "电气道元气寿司店",
+    rooms: "2房", size: 493, age: 11, rent: 29000, busFee: 1375, schoolMins: 20,
+    schoolRank: 16, dualRank: 99, inDual: false, schoolTier: "A", dualTier: "B",
+    schoolBadge: "方案二新解锁·11年新", dualBadge: "",
+    schoolDesc: "<strong>校车：电气道元气寿司店</strong>（就在楼下50米！）· <strong>原地落车</strong> · $1,375/月 · 上东廊18–22分直达",
+    wkMins: 33, wkDesc: "约33分到西九龙",
+    portal: "中原地产", agency: "中原实盘 DNK801", url: "https://hk.centanet.com/findproperty/detail/DIVA_DNK801?fromagent=32925"
+  },
+  {
+    id: "centa-DQY145", name: "101 Kings Road（1年全新入伙！）", zone: "北角/太古/西湾河", addr: "炮台山英皇道101号（宏安1年全新盘）",
+    lng: 114.19258, lat: 22.28717, routeId: "NP", stopName: "英皇道留仙街口/电气道",
+    rooms: "2房", size: 376, age: 1, rent: 27500, busFee: 1375, schoolMins: 20,
+    schoolRank: 17, dualRank: 99, inDual: false, schoolTier: "A", dualTier: "B",
+    schoolBadge: "1年全新·$27.5k", dualBadge: "",
+    schoolDesc: "<strong>校车：英皇道留仙街口 / 电气道元气寿司</strong>（走2分钟）· $1,375/月 · 经中环湾仔绕道18–22分钟到校",
+    wkMins: 34, wkDesc: "约34分到西九龙",
+    portal: "中原地产", agency: "中原实盘 DQY145", url: "https://hk.centanet.com/findproperty/detail/101-Kings-Road_DQY145"
+  },
+  {
+    id: "centa-DQU998", name: "君誉峰 Novum Point（中层H室·6年新）", zone: "北角/太古/西湾河", addr: "北角马宝道3号（恒基6年新盘）",
+    lng: 114.19982, lat: 22.29189, routeId: "NP", stopName: "渣华道翡翠窗帘/北角汇",
+    rooms: "2房", size: 365, age: 6, rent: 25000, busFee: 1375, schoolMins: 22,
+    schoolRank: 18, dualRank: 99, inDual: false, schoolTier: "A", dualTier: "B",
+    schoolBadge: "6年新仅$25,000！", dualBadge: "",
+    schoolDesc: "<strong>校车：渣华道翡翠窗帘 / 新都城</strong>（平走2分钟·<strong>原地落车</strong>·$1,375/月）· 东廊直达约20–23分",
+    wkMins: 35, wkDesc: "约35分到西九龙",
+    portal: "中原地产", agency: "中原实盘 DQU998", url: "https://hk.centanet.com/findproperty/detail/%E5%90%9B%E8%AD%BD%E5%B3%B0_DQU998"
+  },
+  {
+    id: "centa-DQM558", name: "晓峰 Highland Park（549呎2房1套）", zone: "北角/太古/西湾河", addr: "北角明园西街28号（15年半新大两房套）",
+    lng: 114.19887, lat: 22.28954, routeId: "NP", stopName: "英皇道新都城/北角城中心",
+    rooms: "2房1套", size: 549, age: 15, rent: 29000, busFee: 1375, schoolMins: 22,
+    schoolRank: 19, dualRank: 99, inDual: false, schoolTier: "A", dualTier: "B",
+    schoolBadge: "549呎宽敞两房套", dualBadge: "",
+    schoolDesc: "<strong>校车：英皇道北角城中心</strong>（走3分钟·<strong>原地落车</strong>·$1,375/月）· 车程约21–24分钟",
+    wkMins: 35, wkDesc: "约35分到西九龙",
+    portal: "中原地产", agency: "中原实盘 DQM558", url: "https://hk.centanet.com/findproperty/detail/%E6%9B%89%E5%B3%B0_DQM558"
+  },
+  {
+    id: "28hse-4149227", name: "嘉居·天后（高层·0年全新）", zone: "湾仔/大坑/天后", addr: "天后英皇道33号（嘉华0年新楼）",
+    lng: 114.19239, lat: 22.28409, routeId: "NP", stopName: "英皇道留仙街口",
+    rooms: "2房", size: 361, age: 0, rent: 29800, busFee: 1375, schoolMins: 20,
+    schoolRank: 20, dualRank: 34, inDual: true, schoolTier: "A", dualTier: "B",
+    schoolBadge: "0年全新楼", dualBadge: "0年全新天后盘",
+    schoolDesc: "<strong>校车：英皇道留仙街口</strong>（楼下1分钟 · $1,375/月 · 车程19–23分钟）",
+    wkMins: 34, wkDesc: "34分到西九龙（天后总站914始发有座0换乘）",
+    portal: "28Hse", agency: "世纪21启壹独家盘", url: "https://www.28hse.com.cn/rent/apartment/property-4149227"
+  },
+
+  // --- 港岛东临海指标大屋苑（嘉亨湾 / 逸涛湾 / 形荟 / 太古城 / 康怡 / 海德园） ---
+  {
+    id: "centa-DKB652", name: "嘉亨湾 6座（临海五座豪华会所大盘）", zone: "北角/太古/西湾河", addr: "西湾河太康街38号（恒基指标临海屋苑）",
+    lng: 114.22512, lat: 22.28496, routeId: "EAST", stopName: "西湾河嘉亨湾·逸涛湾专站",
+    rooms: "2房", size: 527, age: 21, rent: 24000, busFee: 1445, schoolMins: 25,
+    schoolRank: 21, dualRank: 99, inDual: false, schoolTier: "E", dualTier: "B",
+    schoolBadge: "校车点名专站·$24k!", dualBadge: "",
+    schoolDesc: "<strong>校车表专设「西湾河嘉亨湾、逸涛湾」站（屋苑门口原地落车！）</strong> · $1,445/月 · 上东廊高速23–26分直达！",
+    wkMins: 38, wkDesc: "约38分到西九龙",
+    portal: "中原地产", agency: "中原实盘 DKB652", url: "https://hk.centanet.com/findproperty/detail/%E5%98%89%E4%BA%A8%E7%81%A3_DKB652"
+  },
+  {
+    id: "28hse-4137935", name: "嘉亨湾 5座（高层E室开扬两房）", zone: "北角/太古/西湾河", addr: "西湾河太康街38号（海滨长廊旁）",
+    lng: 114.22485, lat: 22.28521, routeId: "EAST", stopName: "西湾河嘉亨湾·逸涛湾专站",
+    rooms: "2房", size: 494, age: 21, rent: 27000, busFee: 1445, schoolMins: 25,
+    schoolRank: 22, dualRank: 99, inDual: false, schoolTier: "E", dualTier: "B",
+    schoolBadge: "高层海滨会所大盘", dualBadge: "",
+    schoolDesc: "<strong>屋苑门口「嘉亨湾」专站原地落车</strong>（$1,445/月 · 东廊高速23–26分钟）· 周末下楼即海滨公园",
+    wkMins: 38, wkDesc: "约38分到西九龙",
+    portal: "28Hse", agency: "美源物业", url: "https://www.28hse.com.cn/rent/apartment/property-4137935"
+  },
+  {
+    id: "centa-DJC438", name: "逸涛湾 2座夏池轩（太古临海品质盘）", zone: "北角/太古/西湾河", addr: "西湾河太安街28号（太古地产高实用率）",
+    lng: 114.22465, lat: 22.28372, routeId: "EAST", stopName: "西湾河嘉亨湾·逸涛湾专站",
+    rooms: "2房", size: 561, age: 25, rent: 27800, busFee: 1445, schoolMins: 25,
+    schoolRank: 23, dualRank: 99, inDual: false, schoolTier: "E", dualTier: "B",
+    schoolBadge: "太古561呎大两房", dualBadge: "",
+    schoolDesc: "<strong>屋苑门口「西湾河嘉亨湾、逸涛湾」专站原地落车</strong>（$1,445/月 · 23–26分到校）· 太古管理口碑极佳",
+    wkMins: 38, wkDesc: "约38分到西九龙",
+    portal: "中原地产", agency: "中原实盘 DJC438", url: "https://hk.centanet.com/findproperty/detail/%E9%80%B8%E6%BF%A4%E7%81%A3_DJC438"
+  },
+  {
+    id: "28hse-4130350", name: "形荟 Lime Gala（1B座中层·新鸿基8年新）", zone: "北角/太古/西湾河", addr: "筲箕湾道393号（新鸿基8年半新双会所）",
+    lng: 114.22870, lat: 22.27720, routeId: "EAST", stopName: "筲箕湾峻峰花园/爱东商场",
+    rooms: "2房", size: 494, age: 8, rent: 25000, busFee: 1445, schoolMins: 28,
+    schoolRank: 24, dualRank: 99, inDual: false, schoolTier: "E", dualTier: "B",
+    schoolBadge: "新鸿基8年新仅$25k!", dualBadge: "",
+    schoolDesc: "<strong>校车：筲箕湾峻峰花园/爱东商场</strong>（平走3分·<strong>原地落车</strong>·$1,445/月）· 新鸿基8年楼494呎仅2.5万！（另有431呎$24.3k）",
+    wkMins: 40, wkDesc: "约40分到西九龙",
+    portal: "28Hse", agency: "世纪21Q动力", url: "https://www.28hse.com.cn/rent/apartment/property-4130350"
+  },
+  {
+    id: "centa-DRH859", name: "海德园 1期 3座（高层F室·太古1年全新！）", zone: "北角/太古/西湾河", addr: "柴湾常安街99号（太古地产1年全新大型屋苑）",
+    lng: 114.24395, lat: 22.26619, routeId: "EAST", stopName: "柴湾/小西湾富景",
+    rooms: "2房", size: 512, age: 1, rent: 25000, busFee: 1605, schoolMins: 34,
+    schoolRank: 25, dualRank: 99, inDual: false, schoolTier: "E", dualTier: "B",
+    schoolBadge: "太古1年新512呎$25k", dualBadge: "",
+    schoolDesc: "<strong>校车：柴湾/小西湾线</strong>（<strong>原地落车</strong>·$1,605/月·车程约32–36分）· 2.5万住太古全新512呎高层大两房！",
+    wkMins: 45, wkDesc: "约45分到西九龙",
+    portal: "中原地产", agency: "中原实盘 DRH859", url: "https://hk.centanet.com/findproperty/detail/%E6%B5%B7%E5%BE%B7%E5%9C%92_DRH859"
+  },
+  {
+    id: "centa-DAI096", name: "太古城 星辉台智星阁（中层C室 582呎）", zone: "北角/太古/西湾河", addr: "太古城道16号（港岛东龙头大盘·商场溜冰场）",
+    lng: 114.21836, lat: 22.28633, routeId: "EAST", stopName: "太古城汇丰银行/华山阁",
+    rooms: "2房", size: 582, age: 45, rent: 27000, busFee: 1445, schoolMins: 24,
+    schoolRank: 26, dualRank: 99, inDual: false, schoolTier: "E", dualTier: "B",
+    schoolBadge: "太古城6大专属校车站", dualBadge: "",
+    schoolDesc: "<strong>太古城内设6个专属校车站（楼下原地落车！）</strong> · $1,445/月 · 上东廊高速22–25分直达圣心！",
+    wkMins: 36, wkDesc: "约36分到西九龙",
+    portal: "中原地产", agency: "中原实盘 DAI096", url: "https://hk.centanet.com/findproperty/detail/%E5%A4%AA%E5%8F%A4%E5%9F%8E_DAI096"
+  },
+  {
+    id: "centa-DDY787", name: "康怡花园 D座高层（596呎大两房）", zone: "北角/太古/西湾河", addr: "太古站康盛街17-19号（校车直停屋苑各座）",
+    lng: 114.21523, lat: 22.28018, routeId: "EAST", stopName: "康怡花园B,D,G,K,Q座专站",
+    rooms: "2房", size: 596, age: 40, rent: 26000, busFee: 1445, schoolMins: 25,
+    schoolRank: 27, dualRank: 99, inDual: false, schoolTier: "E", dualTier: "B",
+    schoolBadge: "D座门口原地上下校车", dualBadge: "",
+    schoolDesc: "<strong>校车表专设「康怡花园B,D,H,G,K,Q座」站（D座楼下原地落车！）</strong> · $1,445/月 · 596呎巨厅两房",
+    wkMins: 36, wkDesc: "约36分到西九龙",
+    portal: "中原地产", agency: "中原实盘 DDY787", url: "https://hk.centanet.com/findproperty/detail/%E5%BA%B7%E6%80%A1%E8%8A%B1%E5%9C%92_DDY787"
+  },
+
+  // --- 上环 / 西半山近校成熟实用盘 & 南区高性价比新盘 ---
+  {
+    id: "28hse-4145184", name: "达隆名居（高层海景A）", zone: "上环/荷李活道", addr: "上环干诺道西38号",
+    lng: 114.14853, lat: 22.28781, routeId: "CW", stopName: "德辅道西修打兰街/伟利商场",
+    rooms: "2房", size: 483, age: 24, rent: 27800, busFee: 1120, schoolMins: 12,
+    schoolRank: 28, dualRank: 7, inDual: true, schoolTier: "A", dualTier: "A",
+    schoolBadge: "海景483呎+$1,120校车", dualBadge: "A+高层海景笋盘",
+    schoolDesc: "<strong>校车：修打兰街潮州会馆 / 伟利商场</strong>（走3分 · $1,120/月 · 车程9–12分钟）",
+    wkMins: 15, wkDesc: "<span class='commute-fast'>15分到西九龙(0换乘)</span>：下楼2分皇后街搭914零停站入西隧→柯士甸",
+    portal: "28Hse", agency: "风信地产", url: "https://www.28hse.com.cn/rent/apartment/property-4145184"
+  },
+  {
+    id: "28hse-4145142", name: "达隆名居（高层海景B）", zone: "上环/荷李活道", addr: "上环干诺道西38号",
+    lng: 114.14860, lat: 22.28775, routeId: "CW", stopName: "德辅道西修打兰街",
+    rooms: "2房", size: 483, age: 24, rent: 28000, busFee: 1120, schoolMins: 12,
+    schoolRank: 29, dualRank: 8, inDual: true, schoolTier: "A", dualTier: "A",
+    schoolBadge: "高层海景两房", dualBadge: "A+高层海景",
+    schoolDesc: "<strong>校车：修打兰街 / 伟利商场</strong>（走3分 · $1,120/月 · 车程9–12分钟）",
+    wkMins: 15, wkDesc: "<span class='commute-fast'>15分到西九龙(0换乘)</span>：皇后街914零停站入西隧",
+    portal: "28Hse", agency: "风信地产", url: "https://www.28hse.com.cn/rent/apartment/property-4145142"
+  },
+  {
+    id: "centa-LAI157", name: "Manhattan Avenue（低层1室）", zone: "上环/荷李活道", addr: "上环皇后大道中253-265号（信和）",
+    lng: 114.15115, lat: 22.28466, routeId: "CW", stopName: "大道中马百良/伟利商场",
+    rooms: "2房", size: 419, age: 22, rent: 25000, busFee: 1120, schoolMins: 10,
+    schoolRank: 30, dualRank: 9, inDual: true, schoolTier: "A", dualTier: "A",
+    schoolBadge: "楼下原地校车·$25k", dualBadge: "A+上环低总价",
+    schoolDesc: "<strong>校车：大道中马百良/伟利商场</strong>（楼下100米·<strong>原地落车</strong>·$1,120·车程8–10分）",
+    wkMins: 18, wkDesc: "<span class='commute-fast'>18分到西九龙(0换乘)</span>：文华里914或香港站东涌线",
+    portal: "中原地产", agency: "中原实盘 LAI157", url: "https://hk.centanet.com/findproperty/detail/Manhattan-Avenue_LAI157"
+  },
+  {
+    id: "centa-LCA733", name: "庄士明德轩（般咸道旁中层）", zone: "西半山/般咸道", addr: "西半山圣士提反里5号",
+    lng: 114.14175, lat: 22.28432, routeId: "WEST", stopName: "般咸道颖章大厦",
+    rooms: "2房", size: 414, age: 23, rent: 26000, busFee: 0, schoolMins: 8,
+    schoolRank: 31, dualRank: 10, inDual: true, schoolTier: "A", dualTier: "A",
+    schoolBadge: "般咸道5分钟到校", dualBadge: "A+般咸道旁",
+    schoolDesc: "<strong>门口1分钟般咸道</strong>：小巴/巴士5分钟直达校门（或颖章大厦校车$1,120·6分钟）",
+    wkMins: 16, wkDesc: "<span class='commute-fast'>16分到西九龙(0换乘)</span>：走4分搭970一站入西隧",
+    portal: "中原地产", agency: "中原实盘 LCA733", url: "https://hk.centanet.com/findproperty/detail/%E8%8E%8A%E5%A3%AB%E6%98%8E%E5%BE%B7%E8%BB%92_LCA733"
+  },
+  {
+    id: "centa-LAP804", name: "蔚晴轩（449呎·距校225米）", zone: "西半山/般咸道", addr: "西半山英辉台3号（坚道孙中山馆旁）",
+    lng: 114.15103, lat: 22.28141, routeId: "WALK", stopName: "纯平路步行免校车",
+    rooms: "2房", size: 449, age: 26, rent: 26000, busFee: 0, schoolMins: 4,
+    schoolRank: 32, dualRank: 26, inDual: true, schoolTier: "B", dualTier: "B",
+    schoolBadge: "平走4分钟省校车费", dualBadge: "近校225米449呎",
+    schoolDesc: "<strong>纯平路步行 4 分钟进校门（225米，立省每月$1,120校车费！）</strong>",
+    wkMins: 21, wkDesc: "21分到西九龙(0换乘)：顺下行扶梯→香港站→东涌线1站",
+    portal: "中原地产", agency: "中原实盘 LAP804", url: "https://hk.centanet.com/findproperty/detail/%E8%94%9A%E6%99%B4%E8%BB%92_LAP804"
+  },
+  {
+    id: "centa-LBB073", name: "蔚晴轩（C室 383呎）", zone: "西半山/般咸道", addr: "西半山英辉台3号",
+    lng: 114.15110, lat: 22.28135, routeId: "WALK", stopName: "纯平路步行免校车",
+    rooms: "2房", size: 383, age: 26, rent: 25000, busFee: 0, schoolMins: 4,
+    schoolRank: 33, dualRank: 28, inDual: true, schoolTier: "B", dualTier: "B",
+    schoolBadge: "2.5万走4分钟上学", dualBadge: "近校2.5万两房",
+    schoolDesc: "<strong>纯平路步行 4 分钟进校门（免校车费）</strong>",
+    wkMins: 21, wkDesc: "21分到西九龙(0换乘)：顺下行扶梯→香港站→东涌线1站",
+    portal: "中原地产", agency: "中原实盘 LBB073", url: "https://hk.centanet.com/findproperty/detail/%E8%94%9A%E6%99%B4%E8%BB%92_LBB073"
+  },
+  {
+    id: "centa-LAN411", name: "慧豪阁 2座（437呎扶梯口正2房）", zone: "西半山/般咸道", addr: "西半山干德道22号（自动扶梯口）",
+    lng: 114.15062, lat: 22.27942, routeId: "ML", stopName: "干德道沿途（或顺扶梯走5分）",
+    rooms: "2房", size: 437, age: 32, rent: 26000, busFee: 0, schoolMins: 5,
+    schoolRank: 34, dualRank: 29, inDual: true, schoolTier: "B", dualTier: "B",
+    schoolBadge: "早晚顺扶梯5分钟", dualBadge: "扶梯口经典2房",
+    schoolDesc: "<strong>早顺下行扶梯5分钟直达校门（下午顺上行扶梯回家，免校车费！）</strong>；亦有干德道校车",
+    wkMins: 22, wkDesc: "22分到西九龙(0换乘)：顺下行扶梯→香港站→1站九龙站",
+    portal: "中原地产", agency: "中原实盘 LAN411", url: "https://hk.centanet.com/findproperty/detail/%E6%85%A7%E8%B1%AA%E9%96%A3_LAN411"
+  },
+  {
+    id: "centa-LBD470", name: "丽豪阁 A座（中层3室）", zone: "西半山/般咸道", addr: "西半山干德道8号",
+    lng: 114.15196, lat: 22.27857, routeId: "ML", stopName: "干德道沿途（或顺扶梯5分）",
+    rooms: "2房", size: 388, age: 32, rent: 26000, busFee: 0, schoolMins: 5,
+    schoolRank: 35, dualRank: 30, inDual: true, schoolTier: "B", dualTier: "B",
+    schoolBadge: "顺扶梯5分钟到校", dualBadge: "扶梯口两房",
+    schoolDesc: "<strong>早顺下行扶梯5分钟直达校门（省校车费）</strong>",
+    wkMins: 22, wkDesc: "22分到西九龙(0换乘)：顺扶梯→香港站→1站九龙站",
+    portal: "中原地产", agency: "中原实盘 LBD470", url: "https://hk.centanet.com/findproperty/detail/%E9%BA%97%E8%B1%AA%E9%96%A3_LBD470"
+  },
+  {
+    id: "centa-TOH926", name: "澄天（高层D室·英皇2年全新楼！）", zone: "黄竹坑/南区", addr: "香港仔旧大街80号（2年全新入伙）",
+    lng: 114.15480, lat: 22.24840, routeId: "SOUTH", stopName: "香港仔中心利港中心",
+    rooms: "2房", size: 399, age: 2, rent: 24000, busFee: 1495, schoolMins: 26,
+    schoolRank: 36, dualRank: 99, inDual: false, schoolTier: "M", dualTier: "B",
+    schoolBadge: "2年全新楼仅$24,000!", dualBadge: "",
+    schoolDesc: "<strong>校车：香港仔中心利港中心/数码天地</strong>（平走2分钟·$1,495/月·穿香港仔隧道约25分钟）· 2.4万住2年全新高层2房！",
+    wkMins: 35, wkDesc: "约35分到西九龙",
+    portal: "中原地产", agency: "中原实盘 TOH926", url: "https://hk.centanet.com/findproperty/detail/%E6%BE%84%E5%A4%A9_TOH926"
+  },
+  {
+    id: "centa-TJI569", name: "深湾轩 1座（高层G室2房1套·新鸿基海景）", zone: "黄竹坑/南区", addr: "鸭脷洲径3号（新鸿基海景会所名盘·近海洋公园站）",
+    lng: 114.15842, lat: 22.24371, routeId: "SOUTH", stopName: "鸭脷洲深湾轩专站",
+    rooms: "2房1套", size: 482, age: 22, rent: 25500, busFee: 1540, schoolMins: 26,
+    schoolRank: 37, dualRank: 99, inDual: false, schoolTier: "M", dualTier: "B",
+    schoolBadge: "屋苑门口专站·新鸿基", dualBadge: "",
+    schoolDesc: "<strong>校车表专设「鸭脷洲 深湾轩」站（屋苑门口原地落车！）</strong> · $1,540/月 · 游艇会海景+新鸿基会所仅$25.5k！",
+    wkMins: 32, wkDesc: "约32分到西九龙",
+    portal: "中原地产", agency: "中原实盘 TJI569", url: "https://hk.centanet.com/findproperty/detail/%E6%B7%B1%E7%81%A3%E8%BB%92_TJI569"
+  },
+  {
+    id: "centa-TIG906", name: "海怡半岛 3期（581呎2房1套·海滨大城）", zone: "黄竹坑/南区", addr: "海怡路23A号（港铁站大型社区）",
+    lng: 114.14900, lat: 22.24209, routeId: "SOUTH", stopName: "海怡半岛屋苑内专站",
+    rooms: "2房1套", size: 581, age: 32, rent: 25000, busFee: 1540, schoolMins: 30,
+    schoolRank: 38, dualRank: 99, inDual: false, schoolTier: "B", dualTier: "B",
+    schoolBadge: "581呎大两房套$25k", dualBadge: "",
+    schoolDesc: "<strong>校车直入海怡半岛各座原地落车</strong>（$1,540/月·车程28–32分）· 另有632呎3房套仅$28,500！",
+    wkMins: 34, wkDesc: "约34分到西九龙",
+    portal: "中原地产", agency: "中原实盘 TIG906", url: "https://hk.centanet.com/findproperty/detail/%E6%B5%B7%E6%80%A1%E5%8D%8A%E5%B3%B6_TIG906"
+  },
+  {
+    id: "centa-LAE109", name: "翰林轩 2座（蒲飞路校车专站464呎）", zone: "西营盘/石塘咀", addr: "西环蒲飞路23号（近港大/士美菲路）",
+    lng: 114.13020, lat: 22.28158, routeId: "ML", stopName: "蒲飞路翰林轩专站",
+    rooms: "2房", size: 464, age: 30, rent: 27000, busFee: 1235, schoolMins: 14,
+    schoolRank: 39, dualRank: 99, inDual: false, schoolTier: "B", dualTier: "B",
+    schoolBadge: "屋苑门口专站原地落车", dualBadge: "",
+    schoolDesc: "<strong>校车表专设「蒲飞路 翰林轩」站（门口原地落车·$1,235）</strong>；门口亦有23/40M/103总站始发有座！",
+    wkMins: 22, wkDesc: "22分到西九龙（蒲飞路搭970直达柯士甸站）",
+    portal: "中原地产", agency: "中原实盘 LAE109", url: "https://hk.centanet.com/findproperty/detail/%E7%BF%B0%E6%9E%97%E8%BB%92_LAE109"
+  },
+  {
+    id: "centa-LJC404", name: "薄扶林道63号 Amber House（6年新）", zone: "西营盘/石塘咀", addr: "薄扶林道63号（西营盘邮局旁）",
+    lng: 114.13829, lat: 22.28544, routeId: "WEST", stopName: "圣安多尼堂/第三街广丰台",
+    rooms: "2房(紧凑)", size: 306, age: 6, rent: 24500, busFee: 1135, schoolMins: 12,
+    schoolRank: 40, dualRank: 25, inDual: true, schoolTier: "B", dualTier: "B",
+    schoolBadge: "6年新楼仅$24.5k", dualBadge: "6年新·迷你2房",
+    schoolDesc: "<strong>校车：第三街广丰台（走1分钟原地落车·$1,135）</strong> · 唯306呎面积较迷你",
+    wkMins: 14, wkDesc: "<span class='commute-fast'>14分到西九龙(0换乘)</span>：门口970一站入西隧",
+    portal: "中原地产", agency: "中原实盘 LJC404", url: "https://hk.centanet.com/findproperty/detail/%E8%96%84%E6%89%B6%E6%9E%97%E9%81%9363%E8%99%9F_LJC404"
+  },
+  {
+    id: "centa-LAG861", name: "采文轩（般咸道63号）", zone: "西半山/般咸道", addr: "西半山般咸道63号",
+    lng: 114.14079, lat: 22.28448, routeId: "WEST", stopName: "般咸道颖章大厦",
+    rooms: "2房", size: 384, age: 32, rent: 24500, busFee: 0, schoolMins: 7,
+    schoolRank: 41, dualRank: 31, inDual: true, schoolTier: "B", dualTier: "B",
+    schoolBadge: "般咸道正街$24.5k", dualBadge: "般咸道正街$24.5k",
+    schoolDesc: "<strong>门口般咸道小巴/40M仅5分钟到校门</strong>（或颖章大厦校车$1,120）",
+    wkMins: 15, wkDesc: "<span class='commute-fast'>15分到西九龙(0换乘)</span>：走3分搭970一站入西隧",
+    portal: "中原地产", agency: "中原实盘 LAG861", url: "https://hk.centanet.com/findproperty/detail/%E9%87%87%E6%96%87%E8%BB%92_LAG861"
+  },
+  {
+    id: "centa-LIP000", name: "俊景阁（低层B室·483呎正3房）", zone: "西营盘/石塘咀", addr: "西营盘第一街83号",
+    lng: 114.14164, lat: 22.28662, routeId: "CW", stopName: "德辅道西兆安大厦",
+    rooms: "3房", size: 483, age: 26, rent: 23800, busFee: 1120, schoolMins: 14,
+    schoolRank: 42, dualRank: 32, inDual: true, schoolTier: "B", dualTier: "B",
+    schoolBadge: "最低价483呎正3房", dualBadge: "超低价483呎3房",
+    schoolDesc: "<strong>校车：兆安大厦</strong>（走3分原地落车·$1,120·12分钟）",
+    wkMins: 16, wkDesc: "<span class='commute-fast'>16分到西九龙(0换乘)</span>：水街搭970",
+    portal: "中原地产", agency: "中原实盘 LIP000", url: "https://hk.centanet.com/findproperty/detail/%E4%BF%8A%E6%99%AF%E9%96%A3_LIP000"
+  },
+
+  // --- 附：仅超 $1k–$3k 可砍进 3万内的 4 套王炸新盘 ---
+  {
+    id: "centa-LJE752", name: "尚珑 The Queen's（中层A室·4年全新）", zone: "西营盘/石塘咀", addr: "西营盘皇后大道西160号",
+    lng: 114.14500, lat: 22.28677, routeId: "CW", stopName: "大道西荷李活道口(日日鮮)",
+    rooms: "2房", size: 431, age: 4, rent: 32000, busFee: 1120, schoolMins: 11,
+    schoolRank: 43, dualRank: 36, inDual: true, schoolTier: "N", dualTier: "N",
+    schoolBadge: "4年新·楼下校车·试砍3万", dualBadge: "砍价冲3万全新",
+    schoolDesc: "<strong>校车：大道西荷李活道口(日日鮮)</strong>（楼下100米·<strong>原地落车</strong>·$1,120·车程10分钟）",
+    wkMins: 18, wkDesc: "<span class='commute-fast'>18分到西九龙(0换乘)</span>：皇后街914零停站入西隧",
+    portal: "中原地产", agency: "中原 LJE752（可试砍$30k）", url: "https://hk.centanet.com/findproperty/detail/%E5%B0%9A%E7%93%8F_LJE752"
+  },
+  {
+    id: "centa-LHP905", name: "艺里坊·1号（低层A室·7年新）", zone: "西营盘/石塘咀", addr: "西营盘忠正街8号",
+    lng: 114.14106, lat: 22.28749, routeId: "CW", stopName: "德辅道西兆安大厦",
+    rooms: "2房", size: 422, age: 7, rent: 32000, busFee: 1120, schoolMins: 12,
+    schoolRank: 44, dualRank: 35, inDual: true, schoolTier: "N", dualTier: "N",
+    schoolBadge: "7年新·试砍3万", dualBadge: "砍价冲3万王牌",
+    schoolDesc: "<strong>校车：德辅道西兆安大厦</strong>（平走95米·<strong>原地落车</strong>·$1,120·车程11分钟）",
+    wkMins: 16, wkDesc: "<span class='commute-fast'>16分到西九龙(0换乘)</span>：水街970/971零停站过海",
+    portal: "中原地产", agency: "中原 LHP905（可试砍$30k）", url: "https://hk.centanet.com/findproperty/detail/%E8%97%9D%E9%87%8C%E5%9D%8A%EF%BC%8E1%E8%99%9F_LHP905"
+  },
+  {
+    id: "centa-LHO280", name: "瑧璈 The Morgan（中层A室·488呎）", zone: "西营盘/石塘咀", addr: "西营盘德辅道西321号（9年新世界名盘）",
+    lng: 114.13906, lat: 22.28773, routeId: "CW", stopName: "德辅道西朝光街口/均益二期",
+    rooms: "2房", size: 488, age: 9, rent: 33000, busFee: 1120, schoolMins: 12,
+    schoolRank: 45, dualRank: 37, inDual: true, schoolTier: "N", dualTier: "N",
+    schoolBadge: "488呎大2房·试砍价", dualBadge: "封神大两房试砍价",
+    schoolDesc: "<strong>校车：朝光街口/均益二期</strong>（大堂外50米·<strong>原地落车</strong>·$1,120·车程11分钟）",
+    wkMins: 14, wkDesc: "<span class='commute-fast'>14分到西九龙(0换乘第1)</span>：58米水街搭970零停站过海",
+    portal: "中原地产", agency: "中原 LHO280（年付试砍$30.8k）", url: "https://hk.centanet.com/findproperty/detail/%E7%91%A7%E7%92%88_LHO280"
+  },
+  {
+    id: "centa-海嵎", name: "海嵎（高层E室·0年全新海景盘）", zone: "西营盘/石塘咀", addr: "坚尼地城爹核士街1D号（0年全新）",
+    lng: 114.12678, lat: 22.28338, routeId: "WEST", stopName: "吉席街泓都",
+    rooms: "2房", size: 412, age: 0, rent: 31000, busFee: 1135, schoolMins: 19,
+    schoolRank: 46, dualRank: 38, inDual: true, schoolTier: "N", dualTier: "N",
+    schoolBadge: "0年新海旁·差1千进3万", dualBadge: "0年新坚尼地城",
+    schoolDesc: "<strong>校车：吉席街泓都</strong>（平走230米·<strong>原地落车</strong>·$1,135·车程18–20分钟）",
+    wkMins: 26, wkDesc: "26分到西九龙（搭971经西环7站入西隧）",
+    portal: "中原地产", agency: "中原实盘（试还价$29,800！）", url: "https://hk.centanet.com/findproperty/list/rent"
+  }
+];
+
+// ==================== 3B. 方案三专属：≤HK$33,000 带菲佣房 / 正3房 / 大梗厨 30套真盘库 ====================
+const HELPER_LISTINGS = [
+  // --- S级：原生「2房 + 独立工人房 / 储物房」（楼龄新、主雇分区最体面！） ---
+  {
+    id: "hlp-LAM199", name: "福泽花园 B座中层3室（近校721呎正3房！）", zone: "西半山/中上环", addr: "西半山西摩道11号（距圣心仅244米！）",
+    lng: 114.15075, lat: 22.28123, routeId: "WALK", stopName: "纯平路步行4分钟免校车",
+    rooms: "正3房+大梗厨", helperType: "独立第3房住菲佣（有窗合规）", size: 721, age: 38, rent: 31500, busFee: 0, schoolMins: 4,
+    helperRank: 1, helperTier: "B3", helperBadge: "近校4分钟·721呎3房",
+    schoolDesc: "<strong>坚道平路步行 4 分钟进校门（立省$1,120校车费！）</strong> · 721呎三房让父母、女儿、菲佣各有独立房间！",
+    portal: "中原地产", agency: "中原实盘 LAM199", url: "https://hk.centanet.com/findproperty/detail/%E7%A6%8F%E6%BE%A4%E8%8A%B1%E5%9C%92_LAM199"
+  },
+  {
+    id: "hlp-TOD500", name: "港岛南岸2期 扬海 1B座高层E室（4年新）", zone: "黄竹坑/南区", addr: "黄竹坑站上盖（嘉里豪宅·原生工作间则王）",
+    lng: 114.16695, lat: 22.24607, routeId: "SOUTH", stopName: "黄竹坑晋环对面",
+    rooms: "2房+梗厨+储物/工人房", helperType: "原生独立储物/工人房（无需改装）", size: 524, age: 4, rent: 32000, busFee: 1605, schoolMins: 24,
+    helperRank: 2, helperTier: "S", helperBadge: "4年新·原生2房+工人房",
+    schoolDesc: "<strong>校车：黄竹坑晋环对面（门口原地落车！）</strong> · $1,605/月 · 524呎专设独立梗厨+工人房，不牺牲新楼品质！",
+    portal: "中原地产", agency: "中原实盘 TOD500（另有28Hse同则$32k）", url: "https://hk.centanet.com/findproperty/detail/%E6%B8%AF%E5%B3%B6%E5%8D%97%E5%B2%B8_TOD500"
+  },
+  {
+    id: "hlp-4103540", name: "港岛南岸4B期 海盈山 1B座中层C室", zone: "黄竹坑/南区", addr: "黄竹坑站上盖（1年全新·梗厨+储物室）",
+    lng: 114.16930, lat: 22.24660, routeId: "SOUTH", stopName: "黄竹坑晋环对面",
+    rooms: "2房+梗厨+储物/工人房", helperType: "原生独立储物/工人房（1年全新）", size: 546, age: 1, rent: 33000, busFee: 1605, schoolMins: 24,
+    helperRank: 3, helperTier: "S", helperBadge: "1年全新·2房梗厨+工人室",
+    schoolDesc: "<strong>校车：黄竹坑晋环对面（门口原地落车）</strong> · $1,605/月 · 546呎全新豪宅会所，直接与业主倾价！",
+    portal: "28Hse", agency: "尚臻物业（直接业主倾价）", url: "https://www.28hse.com.cn/rent/apartment/property-4103540"
+  },
+  {
+    id: "hlp-TOD683", name: "港岛南岸2期 扬海 2B座（545呎连露台）", zone: "黄竹坑/南区", addr: "黄竹坑站上盖香叶道11号",
+    lng: 114.16723, lat: 22.24612, routeId: "SOUTH", stopName: "黄竹坑晋环对面",
+    rooms: "2房+梗厨+工人房", helperType: "原生独立工作间/工人房", size: 545, age: 4, rent: 33000, busFee: 1605, schoolMins: 24,
+    helperRank: 4, helperTier: "S", helperBadge: "4年新·545呎带工人房",
+    schoolDesc: "<strong>校车：黄竹坑晋环对面（门口原地落车）</strong> · $1,605/月 · 穿香港仔隧道22–25分钟直达圣心",
+    portal: "中原地产", agency: "中原实盘 TOD683", url: "https://hk.centanet.com/findproperty/detail/%E6%B8%AF%E5%B3%B6%E5%8D%97%E5%B2%B8_TOD683"
+  },
+  {
+    id: "hlp-DKB500", name: "嘉亨湾 2座高层D室（临海五座会所名盘）", zone: "北角/太古/西湾河", addr: "西湾河太康街38号（恒基21年海滨大盘）",
+    lng: 114.22432, lat: 22.28521, routeId: "EAST", stopName: "西湾河嘉亨湾专站",
+    rooms: "2房+独立工人房(标3房)", helperType: "厨房后原生独立工人房", size: 496, age: 21, rent: 27000, busFee: 1445, schoolMins: 25,
+    helperRank: 5, helperTier: "S", helperBadge: "2.7万2房+工人房神则！",
+    schoolDesc: "<strong>屋苑门口「西湾河嘉亨湾」专站原地落车！</strong> · $1,445/月 · 东廊高速23–26分钟到校，仅$27,000！",
+    portal: "中原地产", agency: "中原实盘 DKB500", url: "https://hk.centanet.com/findproperty/detail/%E5%98%89%E4%BA%A8%E7%81%A3_DKB500"
+  },
+  {
+    id: "hlp-4138957", name: "嘉亨湾 2座低层D室（明确标注2房连工人房）", zone: "北角/太古/西湾河", addr: "西湾河太康街38号",
+    lng: 114.22440, lat: 22.28515, routeId: "EAST", stopName: "西湾河嘉亨湾专站",
+    rooms: "2房+独立工人房", helperType: "原生独立工人房（主雇分明）", size: 496, age: 21, rent: 30000, busFee: 1445, schoolMins: 25,
+    helperRank: 6, helperTier: "S", helperBadge: "官方标注2房连工人房",
+    schoolDesc: "<strong>屋苑门口「嘉亨湾」专站原地落车</strong> · $1,445/月 · 海景会所配套齐全",
+    portal: "28Hse", agency: "美源物业顾问", url: "https://www.28hse.com.cn/rent/apartment/property-4138957"
+  },
+  {
+    id: "hlp-ZAL463", name: "形荟 Lime Gala 2座高层C室（新鸿基8年新）", zone: "北角/太古/西湾河", addr: "筲箕湾道393号（新鸿基半新双会所）",
+    lng: 114.22855, lat: 22.27712, routeId: "EAST", stopName: "筲箕湾峻峰花园/爱东商场",
+    rooms: "2房+储物/工人房", helperType: "原生独立储物/工人房（8年新）", size: 565, age: 8, rent: 32000, busFee: 1445, schoolMins: 28,
+    helperRank: 7, helperTier: "S", helperBadge: "新鸿基8年新·565呎",
+    schoolDesc: "<strong>校车：峻峰花园/爱东商场</strong>（走3分原地落车·$1,445/月）· 新鸿基8年楼565呎带储物工人室！",
+    portal: "中原地产", agency: "中原实盘 ZAL463", url: "https://hk.centanet.com/findproperty/detail/%E5%BD%A2%E8%96%88_ZAL463"
+  },
+  {
+    id: "hlp-4137717", name: "太古城 高山台恒山阁高层（2房+1工人房新装）", zone: "北角/太古/西湾河", addr: "太古城道19号（太古城核心区）",
+    lng: 114.21935, lat: 22.28559, routeId: "EAST", stopName: "太古城华山阁/汇丰专站",
+    rooms: "2房+1工人房", helperType: "原生独立工人房（全屋新装砖地）", size: 593, age: 45, rent: 27000, busFee: 1445, schoolMins: 24,
+    helperRank: 8, helperTier: "S", helperBadge: "新装2房+工人房仅$27k",
+    schoolDesc: "<strong>太古城楼下6个专属校车站原地落车！</strong> · $1,445/月 · 东廊高速22–25分到校，593呎实用率极高！",
+    portal: "28Hse", agency: "南坊物业（钥匙盘）", url: "https://www.28hse.com.cn/rent/apartment/property-4137717"
+  },
+
+  // --- B3级：直接租「正 3 房 / 3房1套 / 4房」（第3房给菲佣住·空间与隐私最佳！） ---
+  {
+    id: "hlp-LIN000", name: "学士台 1座高层（新鸿基649呎3房1套）", zone: "西营盘/石塘咀", addr: "薄扶林道101号（港大站旁·校车点名专站）",
+    lng: 114.13197, lat: 22.28239, routeId: "ML", stopName: "蒲飞路学士台路口专站",
+    rooms: "3房1套", helperType: "独立第3房住菲佣（带泳池屋苑）", size: 649, age: 37, rent: 33000, busFee: 1235, schoolMins: 14,
+    helperRank: 9, helperTier: "B3", helperBadge: "新鸿基屋苑·门口校车专站",
+    schoolDesc: "<strong>校车表专设「蒲飞路 学士台路口」原地落车站</strong>（$1,235/月·车程12–15分）；另有531呎大梗厨2房仅$25k！",
+    portal: "中原地产", agency: "中原实盘 LIN000", url: "https://hk.centanet.com/findproperty/detail/%E5%AD%B8%E5%A3%AB%E8%87%BA_LIN000"
+  },
+  {
+    id: "hlp-TKX156", name: "倚南 H·Bonaire 中层D室（恒基10年新正3房！）", zone: "黄竹坑/南区", addr: "鸭脷洲大街68号（近利东地铁站·恒基半新豪宅）",
+    lng: 114.15563, lat: 22.24425, routeId: "SOUTH", stopName: "鸭脷洲大街金发大厦",
+    rooms: "正3房(带露台)", helperType: "10年半新楼罕有第3房住菲佣！", size: 566, age: 10, rent: 27000, busFee: 1540, schoolMins: 27,
+    helperRank: 10, helperTier: "B3", helperBadge: "10年半新正3房仅$27k！",
+    schoolDesc: "<strong>校车：鸭脷洲大街金发大厦</strong>（走1分钟·<strong>原地落车</strong>·$1,540/月·穿香港仔隧道25–28分）· 10年楼龄正3房全港最低价！",
+    portal: "中原地产", agency: "中原实盘 TKX156", url: "https://hk.centanet.com/findproperty/detail/%E5%80%9A%E5%8D%97_TKX156"
+  },
+  {
+    id: "hlp-DOT518", name: "港运城 1座 Island Place（太古746呎3房套）", zone: "北角/太古/西湾河", addr: "北角丹拿道51号（太古地产商场会所大屋苑）",
+    lng: 114.20201, lat: 22.29082, routeId: "NP", stopName: "丹拿道港运城对面专站",
+    rooms: "3房1套+大梗厨", helperType: "746呎巨型3房套（第3房或梗厨皆宽敞）", size: 746, age: 30, rent: 31000, busFee: 1375, schoolMins: 22,
+    helperRank: 11, helperTier: "B3", helperBadge: "太古746呎巨则·门口专站",
+    schoolDesc: "<strong>校车表专设「丹拿道港运城对面」原地落车站！</strong> · $1,375/月 · 3.1万住太古746呎三房套！",
+    portal: "中原地产", agency: "中原实盘 DOT518", url: "https://hk.centanet.com/findproperty/detail/%E6%B8%AF%E9%81%8B%E5%9F%8E_DOT518"
+  },
+  {
+    id: "hlp-DLD514", name: "庄苑 D室（大坑名校区3房1套）", zone: "湾仔/大坑/跑马地", addr: "铜锣湾道162号（34年传统豪宅街区）",
+    lng: 114.19231, lat: 22.28154, routeId: "WC", stopName: "铜锣湾道精工书局/浣纱街",
+    rooms: "3房1套", helperType: "独立第3房住菲佣", size: 518, age: 34, rent: 30000, busFee: 1335, schoolMins: 18,
+    helperRank: 12, helperTier: "B3", helperBadge: "大坑3房套$29k–30k",
+    schoolDesc: "<strong>校车：铜锣湾道浣纱街口/精工书局</strong>（走2分·<strong>原地落车</strong>·$1,335/月·车程16–20分）· 另有同则$29,000盘",
+    portal: "中原地产", agency: "中原实盘 DLD514", url: "https://hk.centanet.com/findproperty/detail/%E8%8E%8A%E8%8B%91_DLD514"
+  },
+  {
+    id: "hlp-TAJ751", name: "慧莉苑 中层（跑马地617呎3房套连车位！）", zone: "湾仔/大坑/跑马地", addr: "跑马地山村道17号（31年清静中产区）",
+    lng: 114.18394, lat: 22.26773, routeId: "WC", stopName: "湾仔宝灵顿道/跑马地巴士",
+    rooms: "3房1套(连车位)", helperType: "独立第3房住菲佣", size: 617, age: 31, rent: 33000, busFee: 1225, schoolMins: 20,
+    helperRank: 13, helperTier: "B3", helperBadge: "跑马地3房套包车位",
+    schoolDesc: "跑马地传统名校区，617呎三房套包车位，经坚尼地道18–20分钟到圣心",
+    portal: "中原地产", agency: "中原实盘 TAJ751", url: "https://hk.centanet.com/findproperty/detail/%E6%85%A7%E8%8E%89%E8%8B%91_TAJ751"
+  },
+  {
+    id: "hlp-4130125", name: "富泽花园 富达阁高层（3房+工人房豪装包家俬）", zone: "北角/太古/西湾河", addr: "炮台山道32号（北角半山名牌屋苑）",
+    lng: 114.19416, lat: 22.28726, routeId: "WC", stopName: "炮台山道富泽花园专站",
+    rooms: "3房+独立工人房(标4房)", helperType: "已改好第4间菲佣房·包全屋家俬", size: 652, age: 45, rent: 29800, busFee: 1495, schoolMins: 21,
+    helperRank: 14, helperTier: "B3", helperBadge: "门口校车专站·豪装4房",
+    schoolDesc: "<strong>校车表专设「炮台山道富泽花园」门口落车站！</strong> · $1,495/月 · 另有中原富邦阁652呎3房套仅$26,000！",
+    portal: "28Hse", agency: "铂森物业（豪华装修）", url: "https://www.28hse.com.cn/rent/apartment/property-4130125"
+  },
+  {
+    id: "hlp-DOC452", name: "丹拿花园 3座中层E室（658呎3房1套）", zone: "北角/太古/西湾河", addr: "北角丹拿道18号（35年大型屋苑）",
+    lng: 114.20211, lat: 22.28970, routeId: "NP", stopName: "七姊妹道/丹拿道校车站",
+    rooms: "3房1套", helperType: "独立第3房住菲佣", size: 658, age: 35, rent: 29000, busFee: 1375, schoolMins: 22,
+    helperRank: 15, helperTier: "B3", helperBadge: "658呎3房套仅$29k",
+    schoolDesc: "<strong>校车：七姊妹道/丹拿道</strong>（下楼1分钟·<strong>原地落车</strong>·$1,375/月·东廊直达22分）",
+    portal: "中原地产", agency: "中原实盘 DOC452", url: "https://hk.centanet.com/findproperty/detail/%E4%B8%B9%E6%8B%BF%E8%8A%B1%E5%9C%92_DOC452"
+  },
+  {
+    id: "hlp-DDU134", name: "康怡花园 J座（835呎巨无霸3房套+工人房！）", zone: "北角/太古/西湾河", addr: "太古站康愉街31-33号（39年龙头大屋苑）",
+    lng: 114.21672, lat: 22.28293, routeId: "EAST", stopName: "康怡花园专站",
+    rooms: "3房1套+独立工人房", helperType: "原生独立工人房+3大卧室（835呎！）", size: 835, age: 39, rent: 31000, busFee: 1445, schoolMins: 25,
+    helperRank: 16, helperTier: "S", helperBadge: "835呎3房套+工人房仅$31k",
+    schoolDesc: "<strong>康怡花园专属校车站原地落车！</strong> · $1,445/月 · 835呎巨厅三房套连工人房（另有B座668呎3房套仅$26,000！）",
+    portal: "中原地产", agency: "中原实盘 DDU134", url: "https://hk.centanet.com/findproperty/detail/%E5%BA%B7%E6%80%A1%E8%8A%B1%E5%9C%92_DDU134"
+  },
+  {
+    id: "hlp-DDN062", name: "康怡花园 B座（668呎3房1套·门口校车）", zone: "北角/太古/西湾河", addr: "太古站康盛街25-27号",
+    lng: 114.21434, lat: 22.27982, routeId: "EAST", stopName: "康怡花园B,D,G,K座专站",
+    rooms: "3房1套", helperType: "独立第3房住菲佣（668呎）", size: 668, age: 41, rent: 26000, busFee: 1445, schoolMins: 25,
+    helperRank: 17, helperTier: "B3", helperBadge: "B座楼下校车·668呎$26k",
+    schoolDesc: "<strong>校车表点名「康怡花园B座」原地落车！</strong> · $1,445/月 · 仅$26,000租668呎三房套！",
+    portal: "中原地产", agency: "中原实盘 DDN062", url: "https://hk.centanet.com/findproperty/detail/%E5%BA%B7%E6%80%A1%E8%8A%B1%E5%9C%92_DDN062"
+  },
+  {
+    id: "hlp-DAO362", name: "太古城 星辉台低层F室（666呎3房1套）", zone: "北角/太古/西湾河", addr: "太古城太荣路3号（另海星阁580呎3房$26k）",
+    lng: 114.21906, lat: 22.28665, routeId: "EAST", stopName: "太古城专属校车站",
+    rooms: "3房1套", helperType: "独立第3房住菲佣", size: 666, age: 45, rent: 30000, busFee: 1445, schoolMins: 24,
+    helperRank: 18, helperTier: "B3", helperBadge: "太古城666呎3房套",
+    schoolDesc: "<strong>太古城6大校车站楼下原地落车</strong> · $1,445/月 · 东廊高速22–25分钟直达圣心",
+    portal: "中原地产", agency: "中原实盘 DAO362", url: "https://hk.centanet.com/findproperty/detail/%E5%A4%AA%E5%8F%A4%E5%9F%8E_DAO362"
+  },
+  {
+    id: "hlp-DJH734", name: "蓝湾半岛 5座低层E室（25年信和海景3房套）", zone: "北角/太古/西湾河", addr: "小西湾道28号（信和25年大型海滨商场会所盘）",
+    lng: 114.25149, lat: 22.26576, routeId: "EAST", stopName: "小西湾蓝湾半島外专站",
+    rooms: "3房1套", helperType: "独立第3房住菲佣", size: 567, age: 25, rent: 25000, busFee: 1605, schoolMins: 35,
+    helperRank: 19, helperTier: "B3", helperBadge: "25年大屋苑3房套仅$25k",
+    schoolDesc: "<strong>门口「蓝湾半岛外」校车始发有座·原地落车</strong>（$1,605/月·车程约35分）· 会所与海景极佳",
+    portal: "中原地产", agency: "中原实盘 DJH734", url: "https://hk.centanet.com/findproperty/detail/%E8%97%8D%E7%81%A3%E5%8D%8A%E5%B3%B6_DJH734"
+  },
+  {
+    id: "hlp-TIT570", name: "海怡半岛 2期怡雅阁9座（742呎4房1套！）", zone: "黄竹坑/南区", addr: "海怡路9号（港铁站大型海滨社区）",
+    lng: 114.14474, lat: 22.24403, routeId: "SOUTH", stopName: "海怡半岛屋苑内专站",
+    rooms: "3房1套+独立工人房(标4房)", helperType: "原生钻石厅3大房+独立带窗工人房！", size: 742, age: 34, rent: 28000, busFee: 1540, schoolMins: 30,
+    helperRank: 20, helperTier: "S", helperBadge: "742呎3房套+工人房仅$28k！",
+    schoolDesc: "<strong>校车直入海怡半岛原地落车</strong>（$1,540/月·车程28–32分）· 2.8万住742呎四房套，全家+菲佣空间奢华！",
+    portal: "中原地产", agency: "中原实盘 TIT570", url: "https://hk.centanet.com/findproperty/detail/%E6%B5%B7%E6%80%A1%E5%8D%8A%E5%B3%B6_TIT570"
+  },
+  {
+    id: "hlp-TIY227", name: "置富花园 富泽苑（588呎正3房·近校南区线）", zone: "黄竹坑/南区", addr: "薄扶林置富道18号（香港置地大型纯住宅区）",
+    lng: 114.13750, lat: 22.25861, routeId: "SOUTH", stopName: "置富花园1,8,9,15座专站",
+    rooms: "正3房", helperType: "独立第3房住菲佣", size: 588, age: 45, rent: 22000, busFee: 1445, schoolMins: 20,
+    helperRank: 21, helperTier: "B3", helperBadge: "588呎正3房仅$22,000！",
+    schoolDesc: "<strong>置富花园设4个专属校车站原地落车</strong>（$1,445/月·经薄扶林道仅18–22分钟到圣心！）· 月租仅2.2万！",
+    portal: "中原地产", agency: "中原实盘 TIY227", url: "https://hk.centanet.com/findproperty/detail/%E7%BD%AE%E5%AF%8C%E8%8A%B1%E5%9C%92_TIY227"
+  },
+  {
+    id: "hlp-4115112", name: "中亚大楼 高层（60万全新装修550呎正3房）", zone: "西营盘/石塘咀", addr: "石塘咀皇后大道西（近港大站与市政大厦校车）",
+    lng: 114.13550, lat: 22.28560, routeId: "WEST", stopName: "石塘咀市政大厦",
+    rooms: "正3房", helperType: "独立第3房住菲佣（全屋60万新装）", size: 550, age: 38, rent: 24800, busFee: 1135, schoolMins: 14,
+    helperRank: 22, helperTier: "B3", helperBadge: "全新装修550呎3房$24.8k",
+    schoolDesc: "<strong>校车：石塘咀市政大厦（走1分钟原地落车·$1,135·车程13–15分）</strong> · 室内全新装修免翻新烦恼",
+    portal: "28Hse", agency: "栢联物业独家盘", url: "https://www.28hse.com.cn/rent/apartment/property-4115112"
+  },
+  {
+    id: "hlp-LIP000", name: "俊景阁 低层B室（西营盘26年正3房）", zone: "西营盘/石塘咀", addr: "西营盘第一街83号（楼龄仅26年）",
+    lng: 114.14164, lat: 22.28662, routeId: "CW", stopName: "德辅道西兆安大厦",
+    rooms: "正3房", helperType: "独立第3房住菲佣", size: 483, age: 26, rent: 23800, busFee: 1120, schoolMins: 13,
+    helperRank: 23, helperTier: "B3", helperBadge: "26年正3房最低价$23.8k",
+    schoolDesc: "<strong>校车：德辅道西兆安大厦（走3分钟原地落车·$1,120·车程11分钟）</strong>",
+    portal: "中原地产", agency: "中原实盘 LIP000", url: "https://hk.centanet.com/findproperty/detail/%E4%BF%8A%E6%99%AF%E9%96%A3_LIP000"
+  },
+
+  // --- C级：520–842呎「传统大梗厨 / 巨厅两房」（带工作间或大梗厨可合规隔菲佣房） ---
+  {
+    id: "hlp-LAR099", name: "罗便臣道44号 中层（842呎半山巨型两房！）", zone: "西半山/中上环", addr: "西半山罗便臣道44号（紧贴自动扶梯·距校203米！）",
+    lng: 114.15130, lat: 22.27954, routeId: "WALK", stopName: "早顺下行扶梯4分钟进校门",
+    rooms: "巨型2房+大梗厨工作间", helperType: "842呎传统豪宅大梗厨后带工作/工人间", size: 842, age: 36, rent: 32000, busFee: 0, schoolMins: 4,
+    helperRank: 24, helperTier: "C", helperBadge: "距校203米·842呎巨则",
+    schoolDesc: "<strong>早顺下行扶梯4分钟直达校门（下午顺上行扶梯回家，免校车费！）</strong> · 842呎面积堪比新楼三房半！",
+    portal: "中原地产", agency: "中原实盘 LAR099", url: "https://hk.centanet.com/findproperty/detail/%E7%BE%85%E4%BE%BF%E8%87%A3%E9%81%9344%E8%99%9F_LAR099"
+  },
+  {
+    id: "hlp-LIN985", name: "荷李活华庭 B座中层G室（616呎大梗厨两房）", zone: "西半山/中上环", addr: "上环皇后大道中268号（27年大屋苑·校车总站名）",
+    lng: 114.15092, lat: 22.28413, routeId: "CW", stopName: "荷李活华庭楼下专站",
+    rooms: "大2房+独立大梗厨", helperType: "616呎宽敞梗厨/餐厅位可设独立工人阁间", size: 616, age: 27, rent: 31000, busFee: 1120, schoolMins: 7,
+    helperRank: 25, helperTier: "C", helperBadge: "楼下即校车专站·616呎",
+    schoolDesc: "<strong>楼下即校车表点名「荷李活华庭」专站（$1,120·车程6–8分）</strong>；晴天步行8–10分钟到校！",
+    portal: "中原地产", agency: "中原实盘 LIN985", url: "https://hk.centanet.com/findproperty/detail/%E8%8D%B7%E6%9D%8E%E6%B4%BB%E8%8F%AF%E5%BA%AD_LIN985?fromagent=47147"
+  },
+  {
+    id: "hlp-DRH828", name: "海德园 1期 3座H室（太古1年全新573呎2房套）", zone: "北角/太古/西湾河", addr: "柴湾常安街99号（太古地产1年全新大型屋苑）",
+    lng: 114.24395, lat: 22.26619, routeId: "EAST", stopName: "柴湾/小西湾校车站",
+    rooms: "2房1套+宽敞梗厨", helperType: "573呎太古大2房套（比普通新盘大130呎）", size: 573, age: 1, rent: 29000, busFee: 1605, schoolMins: 34,
+    helperRank: 26, helperTier: "C", helperBadge: "太古1年全新·573呎$29k",
+    schoolDesc: "<strong>柴湾校车原地落车</strong>（$1,605/月）· 1年全新太古豪宅573呎大两房套仅$29,000！",
+    portal: "中原地产", agency: "中原实盘 DRH828", url: "https://hk.centanet.com/findproperty/detail/%E6%B5%B7%E5%BE%B7%E5%9C%92_DRH828"
+  },
+  {
+    id: "hlp-DJH042", name: "逸涛湾 夏池轩2座中层（太古564呎大梗厨2房）", zone: "北角/太古/西湾河", addr: "西湾河太安街28号（25年太古临海名盘）",
+    lng: 114.22465, lat: 22.28372, routeId: "EAST", stopName: "西湾河嘉亨湾·逸涛湾专站",
+    rooms: "大2房+长型大梗厨", helperType: "太古传统大梗厨（很多住户于厨房尾段隔工人位）", size: 564, age: 25, rent: 30000, busFee: 1445, schoolMins: 25,
+    helperRank: 27, helperTier: "C", helperBadge: "门口校车专站·太古25年",
+    schoolDesc: "<strong>屋苑门口「嘉亨湾、逸涛湾」专站原地落车</strong>（$1,445/月·东廊高速23–26分到校）；另有低层561呎$27.8k",
+    portal: "中原地产", agency: "中原实盘 DJH042", url: "https://hk.centanet.com/findproperty/detail/%E9%80%B8%E6%BF%A4%E7%81%A3_DJH042"
+  },
+  {
+    id: "hlp-LBA257", name: "骏豪阁 F室 / 承德山庄（干德道豪宅大2房）", zone: "西半山/中上环", addr: "西半山干德道52号/33号（33–35年扶梯圈）",
+    lng: 114.14878, lat: 22.28077, routeId: "ML", stopName: "干德道沿途（或顺扶梯走7分）",
+    rooms: "大2房+传统大梗厨", helperType: "521–539呎传统大梗厨可设工人位", size: 521, age: 33, rent: 31000, busFee: 0, schoolMins: 7,
+    helperRank: 28, helperTier: "C", helperBadge: "干德道步行7分钟免校车",
+    schoolDesc: "<strong>步行/顺扶梯 7 分钟直达圣心（省$1,120校车费）</strong>；承德山庄539呎$32,000、百丽花园511呎$32,000同级可选",
+    portal: "中原地产", agency: "中原实盘 LBA257", url: "https://hk.centanet.com/findproperty/detail/%E9%A7%BF%E8%B1%AA%E9%96%A3_LBA257"
+  },
+
+  // --- N级：附 2 套叫价 $35,000（免校车费后净成本≈3.38万，可砍进3.3万）近校极品正3房 ---
+  {
+    id: "hlp-LIQ490", name: "恒龙阁 低层（圣心正隔壁40米·570呎3房1套！）", zone: "西半山/中上环", addr: "西半山坚道28号（就在坚道34号校门隔壁两栋！）",
+    lng: 114.15328, lat: 22.28026, routeId: "WALK", stopName: "下楼1分钟进校门（省$1,120校车费）",
+    rooms: "3房1套", helperType: "独立第3房住菲佣（省校车费后等价$33.8k！）", size: 570, age: 30, rent: 35000, busFee: 0, schoolMins: 1,
+    helperRank: 29, helperTier: "N", helperBadge: "校门隔壁40米·试砍$33k",
+    schoolDesc: "<strong>下楼平走 1 分钟进圣心校门！省下每月$1,120校车费，还价5%至$33,000即完美命中预算！</strong>",
+    portal: "中原地产", agency: "中原实盘 LIQ490（强烈建议试砍$33k）", url: "https://hk.centanet.com/findproperty/detail/%E6%81%86%E9%BE%8D%E9%96%A3_LIQ490"
+  },
+  {
+    id: "hlp-LIM027", name: "学林雅轩 中层B室（般咸道正街25年659呎3房套）", zone: "西半山/中上环", addr: "西半山般咸道63G号（港大东闸旁般咸道平路）",
+    lng: 114.13947, lat: 22.28446, routeId: "WEST", stopName: "般咸道颖章大厦",
+    rooms: "3房1套", helperType: "659呎宽敞正3房套（楼龄仅25年！）", size: 659, age: 25, rent: 35000, busFee: 0, schoolMins: 6,
+    helperRank: 30, helperTier: "N", helperBadge: "25年659呎3房·试砍$33k",
+    schoolDesc: "<strong>门口般咸道小巴/校车 5 分钟直达校门（平路走15分）</strong> · 试还价至$33,000即拿25年659呎大三房！",
+    portal: "中原地产", agency: "中原实盘 LIM027（可试还价$33k）", url: "https://hk.centanet.com/findproperty/detail/%E5%AD%B8%E6%9E%97%E9%9B%85%E8%BB%92_LIM027"
+  }
+];
+
+// ==================== 3C. 方案四专属：≤HK$33,000「菲佣空间 + 女儿上圣心 + 爸爸深圳通勤」三核严选18套 ====================
+const HELPER_DUAL_LISTINGS = [
+  {
+    id: "hd-LAM199", name: "福泽花园 B座中层3室（三核总冠军！）", zone: "西半山/中上环", addr: "西半山西摩道11号（距圣心仅244米！）",
+    lng: 114.15075, lat: 22.28123, routeId: "WALK", stopName: "纯平路步行4分钟免校车",
+    rooms: "正3房+大梗厨", helperType: "独立有窗第3房住菲佣", size: 721, age: 38, rent: 31500, busFee: 0, schoolMins: 4,
+    hdRank: 1, hdTier: "B3", hdBadge: "三核总冠军·721呎3房",
+    schoolDesc: "<strong>纯平路步行4分钟进校门（立省$1,120校车费！）</strong>",
+    wkMins: 20, wkDesc: "<span class='commute-fast'>20分到西九龙(0换乘)</span>：早顺下行扶梯滑进<strong>香港站→东涌线1站九龙站</strong>（晚归顺上行扶梯回家；到平安中心60分）",
+    portal: "中原地产", agency: "中原实盘 LAM199", url: "https://hk.centanet.com/findproperty/detail/%E7%A6%8F%E6%BE%A4%E8%8A%B1%E5%9C%92_LAM199"
+  },
+  {
+    id: "hd-4115112", name: "中亚大楼 高层（60万全新装修550呎正3房）", zone: "西营盘/石塘咀", addr: "石塘咀市政大厦旁（近港大站与970X站）",
+    lng: 114.13550, lat: 22.28560, routeId: "WEST", stopName: "石塘咀市政大厦",
+    rooms: "正3房(全新装)", helperType: "独立第3房住菲佣（全屋60万新装）", size: 550, age: 38, rent: 24800, busFee: 1135, schoolMins: 14,
+    hdRank: 2, hdTier: "B3", hdBadge: "西隧0换乘+新装3房$24.8k",
+    schoolDesc: "<strong>石塘咀市政大厦校车</strong>（走1分原地落车·$1,135·14分钟）",
+    wkMins: 16, wkDesc: "<span class='commute-fast'>16分到西九龙(0换乘极快！)</span>：走3分搭 <strong>970X零停站飞天桥入西隧→柯士甸站</strong>（到平安中心56分）",
+    portal: "28Hse", agency: "栢联物业独家盘", url: "https://www.28hse.com.cn/rent/apartment/property-4115112"
+  },
+  {
+    id: "hd-LIP000", name: "俊景阁 低层B室（西营盘26年正3房）", zone: "西营盘/石塘咀", addr: "西营盘第一街83号（楼龄仅26年）",
+    lng: 114.14164, lat: 22.28662, routeId: "CW", stopName: "德辅道西兆安大厦",
+    rooms: "正3房", helperType: "独立第3房住菲佣", size: 483, age: 26, rent: 23800, busFee: 1120, schoolMins: 12,
+    hdRank: 3, hdTier: "B3", hdBadge: "水街970+26年3房$23.8k",
+    schoolDesc: "<strong>兆安大厦校车</strong>（走3分原地落车·$1,120·11分钟）",
+    wkMins: 16, wkDesc: "<span class='commute-fast'>16分到西九龙(0换乘！)</span>：平走4分「水街」搭 <strong>970/971零停站6分过海→柯士甸站</strong>（到平安中心56分）",
+    portal: "中原地产", agency: "中原实盘 LIP000", url: "https://hk.centanet.com/findproperty/detail/%E4%BF%8A%E6%99%AF%E9%96%A3_LIP000"
+  },
+  {
+    id: "hd-LIN985", name: "荷李活华庭 B座中层G室（27年大屋苑616呎）", zone: "西半山/中上环", addr: "上环皇后大道中268号（校车专站大屋苑）",
+    lng: 114.15092, lat: 22.28413, routeId: "CW", stopName: "荷李活华庭楼下专站",
+    rooms: "大2房+独立大梗厨", helperType: "616呎宽敞梗厨/工作位可设工人阁间", size: 616, age: 27, rent: 31000, busFee: 1120, schoolMins: 7,
+    hdRank: 4, hdTier: "C", hdBadge: "27年名盘·双0换乘极顺",
+    schoolDesc: "<strong>楼下即「荷李活华庭」校车专站</strong>（$1,120·7分）或步行8分到校",
+    wkMins: 18, wkDesc: "<span class='commute-fast'>18分到西九龙(双0换乘)</span>：走4分文华里搭 <strong>914一站入西隧至柯士甸</strong>，或走10分香港站1站九龙站",
+    portal: "中原地产", agency: "中原实盘 LIN985", url: "https://hk.centanet.com/findproperty/detail/%E8%8D%B7%E6%9D%8E%E6%B4%BB%E8%8F%AF%E5%BA%AD_LIN985?fromagent=47147"
+  },
+  {
+    id: "hd-LIN000", name: "学士台 1座高层（新鸿基649呎3房1套）", zone: "西营盘/石塘咀", addr: "薄扶林道101号（港大站旁泳池大屋苑）",
+    lng: 114.13197, lat: 22.28239, routeId: "ML", stopName: "蒲飞路学士台路口专站",
+    rooms: "3房1套", helperType: "独立第3房住菲佣（新鸿基屋苑）", size: 649, age: 37, rent: 33000, busFee: 1235, schoolMins: 14,
+    hdRank: 5, hdTier: "B3", hdBadge: "新鸿基3房套+门口970",
+    schoolDesc: "<strong>门口「蒲飞路学士台路口」专站原地落车</strong>（$1,235·13分）",
+    wkMins: 18, wkDesc: "<span class='commute-fast'>18分到西九龙(0换乘)</span>：门口薄扶林道搭 <strong>970/970X两站直入西隧→柯士甸站</strong>（到平安中心58分）",
+    portal: "中原地产", agency: "中原实盘 LIN000", url: "https://hk.centanet.com/findproperty/detail/%E5%AD%B8%E5%A3%AB%E8%87%BA_LIN000"
+  },
+  {
+    id: "hd-TOD500", name: "港岛南岸2期 扬海 1B座高层E室（4年新！）", zone: "黄竹坑上盖", addr: "黄竹坑站上盖（嘉里豪宅·原生工人室则王）",
+    lng: 114.16695, lat: 22.24607, routeId: "SOUTH", stopName: "黄竹坑晋环对面",
+    rooms: "2房+梗厨+储物/工人房", helperType: "原生独立储物/工人房（不妥协新楼品质！）", size: 524, age: 4, rent: 32000, busFee: 1605, schoolMins: 24,
+    hdRank: 6, hdTier: "S", hdBadge: "唯一4年新·原生2房+工人房",
+    schoolDesc: "<strong>大门口「黄竹坑晋环对面」校车原地落车</strong>（$1,605·24分）",
+    wkMins: 27, wkDesc: "<strong>27分到西九龙（地铁换乘）</strong>：黄竹坑2站6分到金钟→红磡→柯士甸（每天多花9分钟换4年全新豪宅！）",
+    portal: "中原地产", agency: "中原实盘 TOD500", url: "https://hk.centanet.com/findproperty/detail/%E6%B8%AF%E5%B3%B6%E5%8D%97%E5%B2%B8_TOD500"
+  },
+  {
+    id: "hd-4103540", name: "港岛南岸4B期 海盈山 1B座中层C室（1年新！）", zone: "黄竹坑上盖", addr: "黄竹坑站上盖（1年全新·2房梗厨+储物室）",
+    lng: 114.16930, lat: 22.24660, routeId: "SOUTH", stopName: "黄竹坑晋环对面",
+    rooms: "2房+梗厨+储物/工人房", helperType: "原生独立储物/工人房（1年全新）", size: 546, age: 1, rent: 33000, busFee: 1605, schoolMins: 24,
+    hdRank: 7, hdTier: "S", hdBadge: "1年全新·原生工人室",
+    schoolDesc: "<strong>大门口「黄竹坑晋环对面」校车原地落车</strong>（$1,605·24分）",
+    wkMins: 27, wkDesc: "<strong>27分到西九龙（地铁换乘）</strong>：黄竹坑→金钟→红磡→柯士甸（到平安中心67分）",
+    portal: "28Hse", agency: "尚臻物业（直接业主倾价）", url: "https://www.28hse.com.cn/rent/apartment/property-4103540"
+  },
+  {
+    id: "hd-LAR099", name: "罗便臣道44号 中层（842呎半山巨型2房！）", zone: "西半山/中上环", addr: "西半山罗便臣道44号（紧贴扶梯·距校203米）",
+    lng: 114.15130, lat: 22.27954, routeId: "WALK", stopName: "早顺下行扶梯4分钟进校门",
+    rooms: "巨型2房+大梗厨工作间", helperType: "842呎传统豪宅大梗厨后带工作/工人间", size: 842, age: 36, rent: 32000, busFee: 0, schoolMins: 4,
+    hdRank: 8, hdTier: "C", hdBadge: "842呎巨则+顺扶梯香港站",
+    schoolDesc: "<strong>早顺下行扶梯4分钟进校门（免校车费）</strong>",
+    wkMins: 21, wkDesc: "<span class='commute-fast'>21分到西九龙(0换乘)</span>：顺下行扶梯滑进香港站→东涌线1站九龙站（晚归顺上行扶梯回家）",
+    portal: "中原地产", agency: "中原实盘 LAR099", url: "https://hk.centanet.com/findproperty/detail/%E7%BE%85%E4%BE%BF%E8%87%A3%E9%81%9344%E8%99%9F_LAR099"
+  },
+  {
+    id: "hd-LAD945", name: "学士台 3座中层（新鸿基531呎大梗厨2房）", zone: "西营盘/石塘咀", addr: "薄扶林道101号（另有2座$28k带泳池）",
+    lng: 114.13142, lat: 22.28212, routeId: "ML", stopName: "蒲飞路学士台路口专站",
+    rooms: "大2房+传统梗厨", helperType: "531呎传统大梗厨可设工人位", size: 531, age: 37, rent: 25000, busFee: 1235, schoolMins: 14,
+    hdRank: 9, hdTier: "C", hdBadge: "2.5万新鸿基屋苑+门口970",
+    schoolDesc: "<strong>门口学士台路口校车原地落车</strong>（$1,235·13分）",
+    wkMins: 18, wkDesc: "<span class='commute-fast'>18分到西九龙(0换乘)</span>：门口薄扶林道搭 <strong>970/970X两站直入西隧→柯士甸站</strong>",
+    portal: "中原地产", agency: "中原实盘 LAD945", url: "https://hk.centanet.com/findproperty/detail/%E5%AD%B8%E5%A3%AB%E8%87%BA_LAD945"
+  },
+  {
+    id: "hd-LAY031", name: "兆景阁 / 百丽花园（距校175米·亚毕诺道）", zone: "西半山/中上环", addr: "中环半山亚毕诺道4-8号/15号（明爱中心旁）",
+    lng: 114.15461, lat: 22.28010, routeId: "WALK", stopName: "纯平路步行3分钟进校门",
+    rooms: "大2房+梗厨", helperType: "511–526呎传统梗厨可设工人位", size: 526, age: 39, rent: 24000, busFee: 0, schoolMins: 3,
+    hdRank: 10, hdTier: "C", hdBadge: "距校175米·仅$24,000！",
+    schoolDesc: "<strong>步行3分钟进校门（免校车费）</strong>；隔壁33年百丽花园511呎$32k",
+    wkMins: 19, wkDesc: "<span class='commute-fast'>19分到西九龙(0换乘)</span>：下坡走8分进中环/香港站→东涌线1站九龙站",
+    portal: "中原地产", agency: "中原实盘 LAY031", url: "https://hk.centanet.com/findproperty/detail/%E5%85%86%E6%99%AF%E9%96%A3_LAY031?fromagent=49643"
+  },
+  {
+    id: "hd-LBA257", name: "骏豪阁 F室 / 承德山庄（干德道扶梯圈大2房）", zone: "西半山/中上环", addr: "西半山干德道52号/33号（33–35年）",
+    lng: 114.14878, lat: 22.28077, routeId: "ML", stopName: "顺扶梯步行7分钟免校车",
+    rooms: "大2房+传统大梗厨", helperType: "521–539呎传统大梗厨可设工人位", size: 521, age: 33, rent: 31000, busFee: 0, schoolMins: 7,
+    hdRank: 11, hdTier: "C", hdBadge: "干德道顺扶梯双通",
+    schoolDesc: "<strong>顺扶梯7分钟直达圣心（免校车费）</strong>",
+    wkMins: 22, wkDesc: "22分到西九龙(0换乘)：早顺下行扶梯滑进香港站→东涌线1站九龙站",
+    portal: "中原地产", agency: "中原实盘 LBA257", url: "https://hk.centanet.com/findproperty/detail/%E9%A7%BF%E8%B1%AA%E9%96%A3_LBA257"
+  },
+  {
+    id: "hd-TDU211", name: "尚翘峰 1期 2座（湾仔20年504呎大2房）", zone: "湾仔", addr: "湾仔皇后大道东258号（平地三座大屋苑）",
+    lng: 114.17383, lat: 22.27471, routeId: "WC", stopName: "湾仔中旅社/夏巴油站",
+    rooms: "大2房+梗厨", helperType: "504呎梗厨两房（紧凑工人阁位）", size: 504, age: 20, rent: 30000, busFee: 1135, schoolMins: 15,
+    hdRank: 12, hdTier: "C", hdBadge: "20年湾仔平地大屋苑",
+    schoolDesc: "<strong>湾仔校车($1,135·14分)</strong> 或 楼下23/40直达校门",
+    wkMins: 24, wkDesc: "24分到西九龙（会展1站过海到红磡换柯士甸；兼备东铁44分直达福田口岸）",
+    portal: "中原地产", agency: "中原实盘 TDU211", url: "https://hk.centanet.com/findproperty/detail/%E5%B0%9A%E7%BF%B9%E5%B3%B0_TDU211"
+  },
+  {
+    id: "hd-LDF571", name: "坚城中心 低层D室（558呎正3房）", zone: "坚尼地城", addr: "坚弥地城海旁38号（32年海旁屋苑）",
+    lng: 114.13043, lat: 22.28418, routeId: "WEST", stopName: "卑路乍街再辉大厦",
+    rooms: "正3房", helperType: "独立第3房住菲佣", size: 558, age: 32, rent: 32000, busFee: 1135, schoolMins: 17,
+    hdRank: 13, hdTier: "B3", hdBadge: "海旁558呎正3房",
+    schoolDesc: "<strong>再辉大厦校车（走2分原地落车·$1,135·17分钟）</strong>",
+    wkMins: 23, wkDesc: "23分到西九龙(0换乘)：门口海旁搭 <strong>971（仅停3站即入西隧→柯士甸站）</strong>",
+    portal: "中原地产", agency: "中原实盘 LDF571", url: "https://hk.centanet.com/findproperty/detail/%E5%A0%85%E5%9F%8E%E4%B8%AD%E5%BF%83_LDF571"
+  },
+  {
+    id: "hd-4146822", name: "美晖大厦 低层B室（坚尼地城地铁口靓装3房）", zone: "坚尼地城", addr: "坚尼地城地铁出口旁（包全屋家电）",
+    lng: 114.12880, lat: 22.28250, routeId: "WEST", stopName: "卑路乍街日本城/再辉大厦",
+    rooms: "正3房(靓装)", helperType: "独立第3房住菲佣（包全屋家电）", size: 524, age: 36, rent: 30000, busFee: 1135, schoolMins: 18,
+    hdRank: 14, hdTier: "B3", hdBadge: "靓装3房包家电$30k",
+    schoolDesc: "<strong>卑路乍街校车（走1分原地落车·$1,135·18分钟）</strong>",
+    wkMins: 25, wkDesc: "25分到西九龙(0换乘)：吉席街搭 <strong>971直达柯士甸站</strong>",
+    portal: "28Hse", agency: "金河地产", url: "https://www.28hse.com.cn/rent/apartment/property-4146822"
+  },
+  {
+    id: "hd-LEJ924", name: "益丰花园 A座低层（海旁33年正3房$27k）", zone: "坚尼地城", addr: "坚弥地城海旁20号（更近西隧口）",
+    lng: 114.13198, lat: 22.28564, routeId: "WEST", stopName: "卑路乍街再辉/石塘咀市政",
+    rooms: "正3房", helperType: "独立第3房住菲佣", size: 467, age: 33, rent: 27000, busFee: 1135, schoolMins: 16,
+    hdRank: 15, hdTier: "B3", hdBadge: "2.7万正3房+近西隧",
+    schoolDesc: "<strong>海旁/市政大厦校车原地落车</strong>（$1,135·16分）",
+    wkMins: 20, wkDesc: "<span class='commute-fast'>20分到西九龙(0换乘)</span>：门口搭 <strong>971/904两站即入西隧</strong>",
+    portal: "中原地产", agency: "中原实盘 LEJ924", url: "https://hk.centanet.com/findproperty/detail/%E7%9B%8A%E8%B1%90%E8%8A%B1%E5%9C%92_LEJ924"
+  },
+
+  // --- N级：附 3 套叫价 $35k–$35.5k（可试砍进3.3万）的三核天花板神盘！ ---
+  {
+    id: "hd-LIM027", name: "学林雅轩 中层B室（若砍进3.3万即全场无敌！）", zone: "西半山/中上环", addr: "般咸道63G号（仅25年楼龄·港大东闸旁平路）",
+    lng: 114.13947, lat: 22.28446, routeId: "WEST", stopName: "般咸道颖章大厦",
+    rooms: "3房1套", helperType: "659呎宽敞正3房套（独立第3房住菲佣）", size: 659, age: 25, rent: 35000, busFee: 0, schoolMins: 6,
+    hdRank: 16, hdTier: "N", hdBadge: "强烈建议试砍$33k！",
+    schoolDesc: "<strong>门口般咸道5分钟到校（省$1,120校车费后等价$33.8k！）</strong>",
+    wkMins: 15, wkDesc: "<span class='commute-fast'>15分到西九龙(0换乘！)</span>：下坡走3分西营盘邮局搭 <strong>970一站入西隧→柯士甸站</strong>（到平安中心55分！）",
+    portal: "中原地产", agency: "中原 LIM027（强烈建议还价$33k）", url: "https://hk.centanet.com/findproperty/detail/%E5%AD%B8%E6%9E%97%E9%9B%85%E8%BB%92_LIM027"
+  },
+  {
+    id: "hd-LIQ490", name: "恒龙阁 低层（圣心隔壁40米·570呎3房1套！）", zone: "西半山/中上环", addr: "坚道28号（就在坚道34号校门隔壁两栋！）",
+    lng: 114.15328, lat: 22.28026, routeId: "WALK", stopName: "下楼1分钟进校门（省校车费）",
+    rooms: "3房1套", helperType: "独立第3房住菲佣（省校车费后净成本$33.8k）", size: 570, age: 30, rent: 35000, busFee: 0, schoolMins: 1,
+    hdRank: 17, hdTier: "N", hdBadge: "校门隔壁40米·试砍$33k",
+    schoolDesc: "<strong>下楼平走1分钟进校门！免校车费！</strong>",
+    wkMins: 19, wkDesc: "<span class='commute-fast'>19分到西九龙(0换乘)</span>：校门旁顺下行扶梯滑进<strong>香港站→东涌线1站九龙站</strong>",
+    portal: "中原地产", agency: "中原 LIQ490（试还价$33k）", url: "https://hk.centanet.com/findproperty/detail/%E6%81%86%E9%BE%8D%E9%96%A3_LIQ490"
+  },
+  {
+    id: "hd-LHO326", name: "瑧璈 高层G室（9年半新523呎大两房梗厨）", zone: "西营盘/石塘咀", addr: "西营盘德辅道西321号（水街口新世界名盘）",
+    lng: 114.13906, lat: 22.28773, routeId: "CW", stopName: "朝光街口/均益二期",
+    rooms: "大2房+独立梗厨", helperType: "523呎大两房梗厨（比488呎则多出工作空间）", size: 523, age: 9, rent: 35500, busFee: 1120, schoolMins: 12,
+    hdRank: 18, hdTier: "N", hdBadge: "9年新+14分到西九龙",
+    schoolDesc: "<strong>大堂外50米校车原地落车</strong>（$1,120·11分）",
+    wkMins: 14, wkDesc: "<span class='commute-fast'>14分到西九龙(全港0换乘第1！)</span>：58米水街搭 <strong>970/971零停站6分过海→柯士甸</strong>",
+    portal: "中原地产", agency: "中原 LHO326（试还价$33k）", url: "https://hk.centanet.com/findproperty/detail/%E7%91%A7%E7%92%88_LHO326"
+  }
+];
+
+// ==================== 3D. 方案五专属：奥运站地铁圈「带菲佣住家 + 离地铁近 + 东涌线5分香港站接校车」18套高性价比真盘 ====================
+const OLYMPIC_LISTINGS = [
+  {
+    id: "oly-SWE300", name: "港湾豪庭 2期 9座（511呎正3房连露台·钥匙盘）", zone: "港湾豪庭(性价比3房)", addr: "大角咀福利街8号（恒基10座超级商场双会所屋苑）",
+    lng: 114.16125, lat: 22.32429, routeId: "CW", stopName: "奥运站→香港站接$1,120校车", mtrWalk: 8,
+    rooms: "正3房(露台)", helperType: "独立有窗第3房住菲佣（全场最低价3房！）", size: 511, age: 23, rent: 23000, busFee: 1120, schoolMins: 24,
+    olyRank: 4, olyTier: "B3", olyBadge: "2.3万住23年会所正3房！",
+    schoolDesc: "<strong>步行8分(或楼下小巴3分)进奥运站→东涌线2站5分直达香港站→无缝接7:18「机铁香港站」校车($1,120·8分上坚道)</strong>",
+    wkMins: 13, wkDesc: "<span class='commute-fast'>13分到西九龙站</span>：奥运/南昌站1站直达九龙/柯士甸站（到平安中心53分）",
+    portal: "中原地产", agency: "中原钥匙盘 SWE300", url: "https://hk.centanet.com/findproperty/detail/%E6%B8%AF%E7%81%A3%E8%B1%AA%E5%BA%AD_SWE300"
+  },
+  {
+    id: "oly-SVU361", name: "港湾豪庭 1期 6座低层F室（24年会所正3房）", zone: "港湾豪庭(性价比3房)", addr: "大角咀福利街8号（自设商场超市·中产家庭大城）",
+    lng: 114.16025, lat: 22.32427, routeId: "CW", stopName: "奥运站→香港站接$1,120校车", mtrWalk: 8,
+    rooms: "正3房", helperType: "独立有窗第3房住菲佣", size: 467, age: 24, rent: 25000, busFee: 1120, schoolMins: 24,
+    olyRank: 6, olyTier: "B3", olyBadge: "2.5万紧凑实用正3房",
+    schoolDesc: "<strong>步行8分进奥运站→东涌线5分到香港站→接$1,120官方校车</strong>（菲佣早晚香港站交接极省心）",
+    wkMins: 13, wkDesc: "<span class='commute-fast'>13分到西九龙站</span>：东涌/屯马线1站直达九龙/柯士甸站",
+    portal: "中原地产", agency: "中原实盘 SVU361", url: "https://hk.centanet.com/findproperty/detail/%E6%B8%AF%E7%81%A3%E8%B1%AA%E5%BA%AD_SVU361"
+  },
+  {
+    id: "oly-SVQ247", name: "港湾豪庭 1期 3座低层G室（534呎3房1套·钥匙盘）", zone: "港湾豪庭(性价比3房)", addr: "大角咀福利街8号（罕有双卫3房1套！）",
+    lng: 114.16000, lat: 22.32466, routeId: "CW", stopName: "奥运站→香港站接$1,120校车", mtrWalk: 8,
+    rooms: "3房1套(双卫)", helperType: "独立第3房住菲佣 + 主卧独立套卫（主雇分卫！）", size: 534, age: 24, rent: 28500, busFee: 1120, schoolMins: 24,
+    olyRank: 3, olyTier: "B3", olyBadge: "2.85万双卫3房1套！",
+    schoolDesc: "<strong>奥运站东涌线2站5分直达香港站→接$1,120机铁站校车</strong>（比港岛同级3房套省近1万/月！）",
+    wkMins: 13, wkDesc: "<span class='commute-fast'>13分到西九龙站</span>：1站地铁直达九龙/柯士甸站（打车6分）",
+    portal: "中原地产", agency: "中原钥匙盘 SVQ247", url: "https://hk.centanet.com/findproperty/detail/%E6%B8%AF%E7%81%A3%E8%B1%AA%E5%BA%AD_SVQ247"
+  },
+  {
+    id: "oly-SUD158", name: "维港湾 5座（595呎3房1套·奥运三宝首选王牌！）", zone: "奥运站天桥直连(1-6分)", addr: "奥运海辉道11号（全冷气天桥5分直通奥运站B口/奥海城一期）",
+    lng: 114.15719, lat: 22.31880, routeId: "CW", stopName: "奥运站→香港站接$1,120校车", mtrWalk: 5,
+    rooms: "3房1套+梗厨", helperType: "独立有窗第3房住菲佣 + 双卫3房1套", size: 595, age: 26, rent: 31800, busFee: 1120, schoolMins: 21,
+    olyRank: 1, olyTier: "B3", olyBadge: "奥运总冠军·天桥5分3房套",
+    schoolDesc: "<strong>冷气天桥零淋雨5分进奥运站→东涌线5分到香港站→接7:18官方校车($1,120·8分上坚道，全程21分！)</strong>",
+    wkMins: 11, wkDesc: "<span class='commute-fast'>11分到西九龙站(封神！)</span>：奥运站东涌线1站2分到九龙站（打车仅4分/$29；到平安中心51分）",
+    portal: "中原地产", agency: "中原实盘 SUD158", url: "https://hk.centanet.com/findproperty/detail/%E7%B6%AD%E6%B8%AF%E7%81%A3_SUD158"
+  },
+  {
+    id: "oly-SUT326", name: "维港湾 5座低层E室（595呎3房1套·同则优选）", zone: "奥运站天桥直连(1-6分)", addr: "奥运海辉道11号（信和旗舰大型海滨会所屋苑）",
+    lng: 114.15725, lat: 22.31875, routeId: "CW", stopName: "奥运站→香港站接$1,120校车", mtrWalk: 5,
+    rooms: "3房1套+梗厨", helperType: "独立有窗第3房住菲佣 + 双卫", size: 595, age: 26, rent: 32000, busFee: 1120, schoolMins: 21,
+    olyRank: 2, olyTier: "B3", olyBadge: "奥运三宝·595呎3房套",
+    schoolDesc: "<strong>冷气天桥5分进奥运站→东涌线5分到香港站→接$1,120机铁站校车</strong>",
+    wkMins: 11, wkDesc: "<span class='commute-fast'>11分到西九龙站</span>：奥运站1站2分到九龙站连廊进高铁站",
+    portal: "中原地产", agency: "中原实盘 SUT326", url: "https://hk.centanet.com/findproperty/detail/%E7%B6%AD%E6%B8%AF%E7%81%A3_SUT326"
+  },
+  {
+    id: "oly-SWJ061", name: "君汇港 5座低层C室（新鸿基20年541呎正3房·钥匙盘）", zone: "奥运站天桥直连(1-6分)", addr: "奥运深旺道8号（新鸿基五星级双会所·天桥连奥运站B口）",
+    lng: 114.15930, lat: 22.32228, routeId: "CW", stopName: "奥运站→香港站接$1,120校车", mtrWalk: 6,
+    rooms: "正3房(露台)", helperType: "独立有窗第3房住菲佣（新鸿基20年品质）", size: 541, age: 20, rent: 32500, busFee: 1120, schoolMins: 22,
+    olyRank: 5, olyTier: "B3", olyBadge: "新鸿基20年正3房·天桥6分",
+    schoolDesc: "<strong>有盖天桥6分进奥运站→东涌线5分到香港站→接$1,120官方校车</strong>",
+    wkMins: 12, wkDesc: "<span class='commute-fast'>12分到西九龙站</span>：奥运站东涌线1站2分到九龙站",
+    portal: "中原地产", agency: "中原钥匙盘 SWJ061", url: "https://hk.centanet.com/findproperty/detail/%E5%90%9B%E5%8C%AF%E6%B8%AF_SWJ061"
+  },
+  {
+    id: "oly-SYF892", name: "海桃湾 1座 D室（距奥运站C口仅1分钟！18年505呎·钥匙盘）", zone: "奥运站上盖零距离(1-5分)", addr: "奥运樱桃街38号（紧贴奥运站C口与奥海城二期·零距离冠军！）",
+    lng: 114.16136, lat: 22.31829, routeId: "CW", stopName: "奥运站→香港站接$1,120校车", mtrWalk: 1,
+    rooms: "大2房+梗厨(露台)", helperType: "505呎高楼底梗厨2房（子母床或看厨房位）", size: 505, age: 18, rent: 27000, busFee: 1120, schoolMins: 18,
+    olyRank: 7, olyTier: "C", olyBadge: "奥运站1分钟！18年半新",
+    schoolDesc: "<strong>下楼1分钟即进奥运站C口！5分到香港站→接$1,120机铁站校车（门到校仅约18分钟！）</strong>",
+    wkMins: 9, wkDesc: "<span class='commute-fast'>9分到西九龙站(全场最快！)</span>：下楼1分进奥运站→1站2分九龙站（到平安中心49分！）",
+    portal: "中原地产", agency: "中原钥匙盘 SYF892", url: "https://hk.centanet.com/findproperty/detail/%E6%B5%B7%E6%A1%83%E7%81%A3_SYF892"
+  },
+  {
+    id: "oly-UAA991", name: "帝峰·皇殿 7座 F室（奥海城三期上盖·16年531呎高楼底豪宅）", zone: "奥运站上盖零距离(1-5分)", addr: "奥运海泓道1号（信和欧式宫廷会所·全天桥5分进奥运站）",
+    lng: 114.16402, lat: 22.31771, routeId: "CW", stopName: "奥运站→香港站接$1,120校车", mtrWalk: 5,
+    rooms: "大2房+梗厨(露台)", helperType: "531呎特高楼底（极适合做精致高架阁楼床位）", size: 531, age: 16, rent: 30000, busFee: 1120, schoolMins: 21,
+    olyRank: 8, olyTier: "C", olyBadge: "16年宫廷会所·步行5分",
+    schoolDesc: "<strong>奥海城三期全冷气天桥5分进奥运站→5分香港站→接$1,120官方校车</strong>",
+    wkMins: 11, wkDesc: "<span class='commute-fast'>11分到西九龙站</span>：奥运站1站2分九龙站（打车去西九龙仅4分钟！）",
+    portal: "中原地产", agency: "中原实盘 UAA991", url: "https://hk.centanet.com/findproperty/detail/%E5%B8%9D%E5%B3%B0%EF%BC%8E%E7%9A%87%E6%AE%BF_UAA991"
+  },
+  {
+    id: "oly-UAE993", name: "奥柏·御峯 2座（信和14年半新·533呎2房1套·钥匙盘）", zone: "奥运站天桥直连(1-6分)", addr: "大角咀榉树街88号（冷气天桥直通奥海城二期与奥运站）",
+    lng: 114.16337, lat: 22.32092, routeId: "CW", stopName: "奥运站→香港站接$1,120校车", mtrWalk: 7,
+    rooms: "2房1套(露台)", helperType: "533呎大2房1套（14年新·仅@$48/呎极抵）", size: 533, age: 14, rent: 25800, busFee: 1120, schoolMins: 22,
+    olyRank: 9, olyTier: "C", olyBadge: "14年半新533呎仅$25.8k",
+    schoolDesc: "<strong>冷气天桥7分进奥运站→东涌线5分香港站→接$1,120机铁站校车</strong>",
+    wkMins: 12, wkDesc: "<span class='commute-fast'>12分到西九龙站</span>：奥运站1站2分直达九龙站",
+    portal: "中原地产", agency: "中原钥匙盘 UAE993", url: "https://hk.centanet.com/findproperty/detail/%E5%A5%A7%E6%9F%8F%EF%BC%8E%E5%BE%A1%E5%B3%AF_UAE993"
+  },
+  {
+    id: "oly-SYA959", name: "浪澄湾 6座 E室（恒隆22年海景·547呎大2房长梗厨·钥匙盘）", zone: "奥运海滨(穿梭巴+步8分)", addr: "奥运海辉道8号（临海大型会所·自设穿梭巴去奥海城/奥运站）",
+    lng: 114.15618, lat: 22.31939, routeId: "CW", stopName: "奥运站→香港站接$1,120校车", mtrWalk: 8,
+    rooms: "大2房+长梗厨", helperType: "547呎阔绰两房+长梗厨（比标准2房大80呎！）", size: 547, age: 22, rent: 27000, busFee: 1120, schoolMins: 23,
+    olyRank: 10, olyTier: "C", olyBadge: "547呎海景大2房仅$27k",
+    schoolDesc: "<strong>步行8分(或屋苑穿梭巴3分)进奥运站→东涌线5分香港站→接$1,120官方校车</strong>（另有6座D室549呎$28k）",
+    wkMins: 13, wkDesc: "<span class='commute-fast'>13分到西九龙站</span>：奥运站1站九龙站（打车走西九龙公路5分钟直达）",
+    portal: "中原地产", agency: "中原钥匙盘 SYA959", url: "https://hk.centanet.com/findproperty/detail/%E6%B5%AA%E6%BE%84%E7%81%A3_SYA959"
+  },
+  {
+    id: "oly-SYB218", name: "浪澄湾 3座高层D室（549呎高层海景大2房·钥匙盘）", zone: "奥运海滨(穿梭巴+步8分)", addr: "奥运海辉道8号（另有7座556呎$29.8k可选）",
+    lng: 114.15584, lat: 22.31900, routeId: "CW", stopName: "奥运站→香港站接$1,120校车", mtrWalk: 8,
+    rooms: "大2房+长梗厨", helperType: "549呎阔绰两房+长梗厨", size: 549, age: 22, rent: 28500, busFee: 1120, schoolMins: 23,
+    olyRank: 11, olyTier: "C", olyBadge: "高层海景549呎钥匙盘",
+    schoolDesc: "<strong>步行8分/穿梭巴进奥运站→东涌线5分香港站→接$1,120官方校车</strong>",
+    wkMins: 13, wkDesc: "<span class='commute-fast'>13分到西九龙站</span>：奥运站1站九龙站",
+    portal: "中原地产", agency: "中原钥匙盘 SYB218", url: "https://hk.centanet.com/findproperty/detail/%E6%B5%AA%E6%BE%84%E7%81%A3_SYB218"
+  },
+  {
+    id: "oly-SVQ314", name: "帝柏海湾 3座低层G室（奥海城二期正上盖！走4分钟进地铁）", zone: "奥运站上盖零距离(1-5分)", addr: "奥运海庭道18号（电梯直落奥海城二期与奥运站D口！）",
+    lng: 114.16266, lat: 22.31705, routeId: "CW", stopName: "奥运站→香港站接$1,120校车", mtrWalk: 4,
+    rooms: "标准2房", helperType: "469呎紧凑2房（菲佣需与孩子子母床·上盖标杆）", size: 469, age: 25, rent: 26500, busFee: 1120, schoolMins: 19,
+    olyRank: 12, olyTier: "A", olyBadge: "奥海城二期正上盖·4分地铁",
+    schoolDesc: "<strong>下电梯即奥海城二期与奥运站D口(4分)→东涌线5分香港站→接$1,120校车；楼下亦有914过海巴总站</strong>",
+    wkMins: 10, wkDesc: "<span class='commute-fast'>10分到西九龙站</span>：下楼奥运站1站2分九龙站（打车走海庭道仅3–4分钟！）",
+    portal: "中原地产", agency: "中原实盘 SVQ314", url: "https://hk.centanet.com/findproperty/detail/%E6%9F%8F%E6%99%AF%E7%81%A3_SVQ314"
+  },
+  {
+    id: "oly-SVR715", name: "柏景湾 1期 9座 G室（奥运三宝上盖·$25,000钥匙盘！）", zone: "奥运站天桥直连(1-6分)", addr: "奥运海庭道18号（商场内全冷气5–6分进奥运站D口·另有10座高层同价）",
+    lng: 114.16343, lat: 22.31572, routeId: "CW", stopName: "奥运站→香港站接$1,120校车", mtrWalk: 6,
+    rooms: "标准2房", helperType: "466呎紧凑2房（子母床方案·上盖低门槛）", size: 466, age: 25, rent: 25000, busFee: 1120, schoolMins: 20,
+    olyRank: 13, olyTier: "A", olyBadge: "2.5万住柏景湾上盖！",
+    schoolDesc: "<strong>商场冷气直通奥运站(6分)→5分香港站→接$1,120校车；基座即柏景湾914过海巴总站</strong>",
+    wkMins: 10, wkDesc: "<span class='commute-fast'>10分到西九龙站</span>：距九龙站/西九龙最近（打车仅3分钟！地铁1站2分）",
+    portal: "中原地产", agency: "中原钥匙盘 SVR715", url: "https://hk.centanet.com/findproperty/detail/%E6%9F%8F%E6%99%AF%E7%81%A3_SVR715"
+  },
+  {
+    id: "oly-SWI772", name: "君汇港 5座（新鸿基20年会所·474呎2房露台·$24.5k钥匙盘）", zone: "奥运站天桥直连(1-6分)", addr: "奥运深旺道8号（另有28Hse高层包家私$26.8k）",
+    lng: 114.15930, lat: 22.32228, routeId: "CW", stopName: "奥运站→香港站接$1,120校车", mtrWalk: 6,
+    rooms: "标准2房(露台)", helperType: "474呎标准2房（子母床方案）", size: 474, age: 20, rent: 24500, busFee: 1120, schoolMins: 21,
+    olyRank: 14, olyTier: "A", olyBadge: "2.45万新鸿基20年会所盘",
+    schoolDesc: "<strong>有盖天桥6–7分进奥运站B口→东涌线5分香港站→接$1,120校车</strong>",
+    wkMins: 12, wkDesc: "<span class='commute-fast'>12分到西九龙站</span>：奥运站1站2分九龙站",
+    portal: "中原地产", agency: "中原独家钥匙盘 SWI772", url: "https://hk.centanet.com/findproperty/detail/%E5%90%9B%E5%8C%AF%E6%B8%AF_SWI772"
+  },
+  {
+    id: "oly-SVU143", name: "凯帆轩 3座（长实临海2房·仅$23,000！）", zone: "奥运海滨(穿梭巴+步8分)", addr: "奥运海帆道11号（海滨天桥7分进奥运站A口·另有包家私$25k）",
+    lng: 114.15548, lat: 22.32071, routeId: "CW", stopName: "奥运站→香港站接$1,120校车", mtrWalk: 7,
+    rooms: "标准2房(露台)", helperType: "469呎海景2房（子母床方案·极低门槛）", size: 469, age: 23, rent: 23000, busFee: 1120, schoolMins: 22,
+    olyRank: 15, olyTier: "A", olyBadge: "2.3万奥运海景会所2房",
+    schoolDesc: "<strong>天桥7分进奥运站A口→东涌线5分香港站→接$1,120校车</strong>",
+    wkMins: 12, wkDesc: "<span class='commute-fast'>12分到西九龙站</span>：奥运站1站九龙站",
+    portal: "中原地产", agency: "中原实盘 SVU143", url: "https://hk.centanet.com/findproperty/detail/%E5%87%B1%E5%B8%86%E8%BB%92_SVU143"
+  },
+  {
+    id: "oly-SVX209", name: "维港湾 7座低层E室（710呎「3房1套+原生独立工人房」钥匙盘！）", zone: "奥运站天桥直连(1-6分)", addr: "奥运海辉道11号（冷气天桥6分进奥运站B口·28Hse同步挂牌）",
+    lng: 114.15721, lat: 22.31802, routeId: "CW", stopName: "奥运站→香港站接$1,120校车", mtrWalk: 6,
+    rooms: "3房1套+独立工人房", helperType: "原生独立工人房 + 3间大睡房（710呎一步到位神则！）", size: 710, age: 26, rent: 36000, busFee: 1120, schoolMins: 21,
+    olyRank: 16, olyTier: "N", olyBadge: "710呎3房套+工人房·试砍$34k",
+    schoolDesc: "<strong>冷气天桥6分进奥运站→东涌线5分香港站→接$1,120校车</strong>（港岛同级710呎上盖要$48k+，试砍至$34k超值！）",
+    wkMins: 11, wkDesc: "<span class='commute-fast'>11分到西九龙站</span>：奥运站1站2分九龙站（打车4分钟）",
+    portal: "中原地产", agency: "中原钥匙盘 SVX209（试砍$34k）", url: "https://hk.centanet.com/findproperty/detail/%E7%B6%AD%E6%B8%AF%E7%81%A3_SVX209"
+  },
+  {
+    id: "oly-SVA138", name: "维港湾 5座H室 / 1座高层D室（638–651呎阔绰3房1套·钥匙盘）", zone: "奥运站天桥直连(1-6分)", addr: "奥运海辉道11号（另有1座高层651呎SUM307同叫$35k）",
+    lng: 114.15712, lat: 22.31994, routeId: "CW", stopName: "奥运站→香港站接$1,120校车", mtrWalk: 6,
+    rooms: "3房1套+大梗厨", helperType: "638–651呎大3房1套（独立有窗第3房住菲佣）", size: 638, age: 26, rent: 35000, busFee: 1120, schoolMins: 21,
+    olyRank: 17, olyTier: "N", olyBadge: "638呎大3房套·试砍$33k！",
+    schoolDesc: "<strong>冷气天桥6分进奥运站→5分香港站→接$1,120校车</strong>（还价5%即入3.3万预算！）",
+    wkMins: 11, wkDesc: "<span class='commute-fast'>11分到西九龙站</span>：奥运站1站2分九龙站",
+    portal: "中原地产", agency: "中原钥匙盘 SVA138（试砍$33k）", url: "https://hk.centanet.com/findproperty/detail/%E7%B6%AD%E6%B8%AF%E7%81%A3_SVA138"
+  },
+  {
+    id: "oly-SWA675", name: "帝柏海湾 5座 E室（奥海城二期正上盖！走4分钟地铁·592呎3房1套）", zone: "奥运站上盖零距离(1-5分)", addr: "奥运海庭道18号（下电梯即奥海城二期与奥运站D口！）",
+    lng: 114.16309, lat: 22.31721, routeId: "CW", stopName: "奥运站→香港站接$1,120校车", mtrWalk: 4,
+    rooms: "3房1套+梗厨", helperType: "独立第3房住菲佣（离奥运站最近的上盖3房套！）", size: 592, age: 25, rent: 36500, busFee: 1120, schoolMins: 19,
+    olyRank: 18, olyTier: "N", olyBadge: "奥海城正上盖3房套·试砍$34k",
+    schoolDesc: "<strong>下电梯4分进奥运站D口→5分香港站→接$1,120校车（门到校19分钟！）</strong>",
+    wkMins: 10, wkDesc: "<span class='commute-fast'>10分到西九龙站</span>：奥运站1站九龙站（打车仅3–4分钟）",
+    portal: "中原地产", agency: "中原实盘 SWA675（试砍$34k）", url: "https://hk.centanet.com/findproperty/detail/%E6%9F%8F%E6%99%AF%E7%81%A3_SWA675"
+  }
+];
+
+function getActivePool() {
+  if (state.mode === "olympic") return OLYMPIC_LISTINGS;
+  if (state.mode === "helperDual") return HELPER_DUAL_LISTINGS;
+  if (state.mode === "helper") return HELPER_LISTINGS;
+  return LISTINGS;
+}
+
+// ==================== 4. 状态管理 + Supabase 多人实时云协同引擎（支持免SQL直连现有项目） ====================
+const APP_ID = "shcsps-rent";
+const SHARED_NS_PREFIX = "shcsps_rent::";
+const SCHEMA_VER = 12;
+const CLOUD_PASS_KEY = `collab_pass_${APP_ID}_v1`;
+const CLOUD_VIEW_KEY = `collab_view_${APP_ID}_v1`;
+const CLOUD_ROWS_CACHE_KEY = `collab_rows_cache_${APP_ID}_v1`;
+
+const STATUS_CYCLE = ["", "ask", "viewed", "top", "pass"];
+const STATUS_META = {
+  "": { label: "+状态", cls: "" },
+  "ask": { label: "📞待约看", cls: "st-ask" },
+  "viewed": { label: "👀已看房", cls: "st-viewed" },
+  "top": { label: "❤️重点谈", cls: "st-top" },
+  "pass": { label: "❌淘汰", cls: "st-pass" }
+};
+
+let CLOUD_PASSCODE = "";
+let LAST_CLOUD_CURSOR = null;
+let POLL_TIMER = null;
+const COLLAB_MAP = {}; // itemKey -> { starred: bool, status: string, note: string }
+const PENDING_TIMERS = {}; // `${itemKey}::${field}` -> timeoutId
+const PENDING_FIELD_VALS = {}; // `${itemKey}::${field}` -> val
+
+function getStarKey(it) {
+  if (!it) return "";
+  if (it.url && !it.url.endsWith("/list/rent")) {
+    return it.url.split("?")[0].trim().toLowerCase();
+  }
+  return it.id.replace(/^(centa|28hse|hlp|hd|oly)-/, "");
+}
+
+function getCollabEntry(itemKey) {
+  if (!COLLAB_MAP[itemKey]) {
+    COLLAB_MAP[itemKey] = { starred: false, status: "", note: "" };
+  }
+  return COLLAB_MAP[itemKey];
+}
+
+// Seed local legacy stars as initial fallback before cloud connects
+(function migrateLegacyLocalStars() {
+  try {
+    const raw = JSON.parse(window.localStorage.getItem("shcsps_v2_stars") || "{}") || {};
+    [...LISTINGS, ...HELPER_LISTINGS, ...HELPER_DUAL_LISTINGS, ...OLYMPIC_LISTINGS].forEach(it => {
+      const sk = getStarKey(it);
+      if (raw[it.id] || raw[sk]) {
+        getCollabEntry(sk).starred = true;
+      }
+    });
+  } catch (e) {}
+})();
+
+function isItemStarred(it) {
+  return !!getCollabEntry(getStarKey(it)).starred;
+}
+
+function getItemStatus(it) {
+  return getCollabEntry(getStarKey(it)).status || "";
+}
+
+function getItemNote(it) {
+  return getCollabEntry(getStarKey(it)).note || "";
+}
+
+function loadPersonalViewPrefs() {
+  try {
+    const raw = JSON.parse(window.localStorage.getItem(CLOUD_VIEW_KEY) || "{}");
+    if (raw && raw.schemaVer === SCHEMA_VER) return raw;
+  } catch (e) {}
+  return {};
+}
+
+function savePersonalViewPrefs() {
+  try {
+    window.localStorage.setItem(CLOUD_VIEW_KEY, JSON.stringify({
+      schemaVer: SCHEMA_VER,
+      mode: state.mode,
+      sort: state.sort,
+      leftPaneW: document.getElementById("leftMapPane")?.style.width || "",
+      mapH: document.getElementById("canvasWrap")?.style.height || ""
+    }));
+  } catch (e) {}
+}
+
+const savedView = loadPersonalViewPrefs();
+
+let state = {
+  mode: savedView.mode || "olympic", // 'olympic' | 'helperDual' | 'helper' | 'schoolOnly' | 'dual'
+  tier: "ALL_MAIN",
+  zone: "ALL",
+  maxAge: 99,
+  q: "",
+  sort: savedView.sort || "total_asc",
+  activeRoute: null,
+  selectedId: "oly-SWE300",
+  mapCardMinimized: false,
+  mapCardClosed: false
+};
+
+function setCloudDotState(kind, txt) {
+  const dot = document.getElementById("cloudDot");
+  const label = document.getElementById("cloudStatusText");
+  if (dot) dot.className = "cloud-dot" + (kind ? " " + kind : "");
+  if (label && txt) label.textContent = txt;
+}
+
+async function supabaseRpc(rpcName, params, customUrl, customKey, keepalive = false) {
+  const cfg = window.__SUPABASE_CONFIG__ || {};
+  const baseUrl = (customUrl || cfg.url || "").trim().replace(/\/+$/, "");
+  const apiKey = (customKey || cfg.anonKey || "").trim();
+  if (!baseUrl || !apiKey) throw new Error("NO_SUPABASE_CONFIG");
+
+  const headers = { "Content-Type": "application/json", "apikey": apiKey };
+  if (apiKey.startsWith("eyJ")) headers["Authorization"] = "Bearer " + apiKey;
+
+  const maxAttempts = keepalive ? 1 : 3;
+  let lastErr = null;
+  for (let attempt = 1; attempt <= maxAttempts; attempt++) {
+    try {
+      const resp = await fetch(`${baseUrl}/rest/v1/rpc/${rpcName}`, {
+        method: "POST",
+        mode: "cors",
+        cache: "no-store",
+        headers,
+        body: JSON.stringify(params || {}),
+        keepalive
+      });
+      if (!resp.ok) {
+        const errTxt = await resp.text();
+        if (errTxt.includes("INVALID_PASSCODE")) throw new Error("INVALID_PASSCODE");
+        if (errTxt.includes("APP_NOT_CONFIGURED")) throw new Error("APP_NOT_CONFIGURED");
+        throw new Error(errTxt || `HTTP_${resp.status}`);
+      }
+      const txt = await resp.text();
+      return txt ? JSON.parse(txt) : null;
+    } catch (err) {
+      lastErr = err;
+      const msg = String(err && err.message ? err.message : err);
+      if (msg.includes("INVALID_PASSCODE") || msg.includes("APP_NOT_CONFIGURED") || msg.includes("HTTP_4") || attempt >= maxAttempts) throw err;
+      await new Promise(res => setTimeout(res, attempt * 450));
+    }
+  }
+  throw lastErr;
+}
+
+// Auto-detects standalone collab_get_items RPC OR seamlessly reuses existing live hk_get_edits RPC on same Supabase project!
+let CLOUD_RPC_MODE = "";
+try { CLOUD_RPC_MODE = window.sessionStorage.getItem("shcsps_rpc_mode") || ""; } catch (e) {}
+
+async function cloudFetchItems(passcode, since, customUrl, customKey) {
+  if (CLOUD_RPC_MODE !== "hk_shared") {
+    try {
+      const rows = await supabaseRpc("collab_get_items", {
+        p_app_id: APP_ID,
+        p_passcode: passcode,
+        p_since: since
+      }, customUrl, customKey);
+      CLOUD_RPC_MODE = "collab";
+      try { window.sessionStorage.setItem("shcsps_rpc_mode", "collab"); } catch (e) {}
+      return rows || [];
+    } catch (err) {
+      const em = String(err && err.message ? err.message : err);
+      if (em.includes("PGRST202") || em.includes("collab_get_items") || em.includes("APP_NOT_CONFIGURED")) {
+        CLOUD_RPC_MODE = "hk_shared";
+        try { window.sessionStorage.setItem("shcsps_rpc_mode", "hk_shared"); } catch (e) {}
+      } else {
+        throw err;
+      }
+    }
+  }
+  const sharedRows = await supabaseRpc("hk_get_edits", {
+    p_passcode: passcode,
+    p_since: since
+  }, customUrl, customKey);
+  return (sharedRows || [])
+    .filter(r => r && r.school_name && r.school_name.startsWith(SHARED_NS_PREFIX))
+    .map(r => ({
+      item_key: r.school_name.slice(SHARED_NS_PREFIX.length),
+      fields: {
+        starred: r.mark === "starred",
+        status: r.exam_time || "",
+        note: r.user_note || ""
+      },
+      updated_at: r.updated_at
+    }));
+}
+
+async function cloudSetField(passcode, itemKey, field, val, customUrl, customKey, keepalive = false) {
+  if (CLOUD_RPC_MODE === "collab") {
+    return await supabaseRpc("collab_set_field", {
+      p_app_id: APP_ID,
+      p_passcode: passcode,
+      p_item_key: itemKey,
+      p_field: field,
+      p_val: val
+    }, customUrl, customKey, keepalive);
+  }
+  const colMap = { starred: "mark", status: "exam_time", note: "user_note" };
+  const strVal = field === "starred" ? (val ? "starred" : "") : String(val || "");
+  return await supabaseRpc("hk_set_field", {
+    p_passcode: passcode,
+    p_school: SHARED_NS_PREFIX + itemKey,
+    p_field: colMap[field] || "user_note",
+    p_val: strVal
+  }, customUrl, customKey, keepalive);
+}
+
+async function cloudSeedBulk(passcode, seedItems, customUrl, customKey) {
+  if (!seedItems || !seedItems.length) return;
+  if (CLOUD_RPC_MODE === "collab") {
+    return await supabaseRpc("collab_seed_bulk", {
+      p_app_id: APP_ID,
+      p_passcode: passcode,
+      p_items: seedItems
+    }, customUrl, customKey);
+  }
+  return await supabaseRpc("hk_seed_bulk", {
+    p_passcode: passcode,
+    p_items: seedItems.map(x => ({
+      school_name: SHARED_NS_PREFIX + x.item_key,
+      mark: x.fields.starred ? "starred" : "",
+      exam_time: x.fields.status || "",
+      apply_deadline: "",
+      user_note: x.fields.note || ""
+    }))
+  }, customUrl, customKey);
+}
+
+function persistLocalRowsCache() {
+  try {
+    const arr = Object.keys(COLLAB_MAP).map(k => ({
+      item_key: k,
+      fields: COLLAB_MAP[k],
+      updated_at: LAST_CLOUD_CURSOR || new Date().toISOString()
+    }));
+    window.localStorage.setItem(CLOUD_ROWS_CACHE_KEY, JSON.stringify(arr));
+  } catch (e) {}
+}
+
+async function pushCloudFieldNow(itemKey, field, val, keepalive = false) {
+  const pKey = `${itemKey}::${field}`;
+  if (PENDING_TIMERS[pKey]) {
+    clearTimeout(PENDING_TIMERS[pKey]);
+    delete PENDING_TIMERS[pKey];
+  }
+  PENDING_FIELD_VALS[pKey] = val;
+  persistLocalRowsCache();
+  if (!CLOUD_PASSCODE) return;
+
+  setCloudDotState("syncing", "正在同步...");
+  try {
+    const srvTs = await cloudSetField(CLOUD_PASSCODE, itemKey, field, val, null, null, keepalive);
+    if (srvTs && (!LAST_CLOUD_CURSOR || srvTs > LAST_CLOUD_CURSOR)) {
+      LAST_CLOUD_CURSOR = srvTs;
+    }
+    if (PENDING_FIELD_VALS[pKey] === val) {
+      delete PENDING_FIELD_VALS[pKey];
+    }
+    setCloudDotState("", "多人实时同步中");
+  } catch (err) {
+    setCloudDotState("err", "离线暂存·待重连同步");
+  }
+}
+
+function scheduleDebouncedCloudField(itemKey, field, val) {
+  const pKey = `${itemKey}::${field}`;
+  PENDING_FIELD_VALS[pKey] = val;
+  if (PENDING_TIMERS[pKey]) clearTimeout(PENDING_TIMERS[pKey]);
+  PENDING_TIMERS[pKey] = setTimeout(() => {
+    delete PENDING_TIMERS[pKey];
+    pushCloudFieldNow(itemKey, field, val, false);
+  }, 360);
+}
+
+function flushAllPendingCloudEdits() {
+  Object.keys(PENDING_TIMERS).forEach(pKey => {
+    clearTimeout(PENDING_TIMERS[pKey]);
+    delete PENDING_TIMERS[pKey];
+  });
+  Object.keys(PENDING_FIELD_VALS).forEach(pKey => {
+    const idx = pKey.lastIndexOf("::");
+    if (idx > 0) {
+      const itemKey = pKey.slice(0, idx);
+      const field = pKey.slice(idx + 2);
+      pushCloudFieldNow(itemKey, field, PENDING_FIELD_VALS[pKey], true);
+    }
+  });
+}
+
+window.addEventListener("visibilitychange", () => {
+  if (document.visibilityState === "hidden") flushAllPendingCloudEdits();
+});
+window.addEventListener("pagehide", flushAllPendingCloudEdits);
+window.addEventListener("beforeunload", flushAllPendingCloudEdits);
+
+function applyCloudRowsToMemoryAndDOM(rows, isFullLoad = false) {
+  if (!Array.isArray(rows)) return;
+  let needFilterRefresh = false;
+
+  rows.forEach(r => {
+    if (!r || !r.item_key) return;
+    if (r.updated_at && (!LAST_CLOUD_CURSOR || r.updated_at > LAST_CLOUD_CURSOR)) {
+      LAST_CLOUD_CURSOR = r.updated_at;
+    }
+    const f = r.fields || {};
+    const entry = getCollabEntry(r.item_key);
+
+    if ("starred" in f && !(`${r.item_key}::starred` in PENDING_FIELD_VALS)) {
+      const nv = !!f.starred;
+      if (entry.starred !== nv) {
+        entry.starred = nv;
+        if (state.tier === "STAR") needFilterRefresh = true;
+      }
+    }
+    if ("status" in f && !(`${r.item_key}::status` in PENDING_FIELD_VALS)) {
+      const ns = String(f.status || "");
+      if (entry.status !== ns) {
+        entry.status = ns;
+        if (state.tier === "FOLLOW") needFilterRefresh = true;
+      }
+    }
+    if ("note" in f && !(`${r.item_key}::note` in PENDING_FIELD_VALS)) {
+      entry.note = String(f.note || "");
+    }
+
+    if (!isFullLoad) {
+      // Surgical DOM patch without interrupting active typing!
+      document.querySelectorAll(`.star-chk[data-starkey="${CSS.escape(r.item_key)}"]`).forEach(chk => {
+        chk.checked = !!entry.starred;
+      });
+      document.querySelectorAll(`.status-pill[data-starkey="${CSS.escape(r.item_key)}"]`).forEach(btn => {
+        const meta = STATUS_META[entry.status] || STATUS_META[""];
+        btn.className = "status-pill" + (meta.cls ? " " + meta.cls : "");
+        btn.textContent = meta.label;
+        const tr = btn.closest("tr");
+        if (tr) tr.classList.toggle("row-pass", entry.status === "pass");
+      });
+      document.querySelectorAll(`.collab-note-inp[data-starkey="${CSS.escape(r.item_key)}"]`).forEach(inp => {
+        if (document.activeElement !== inp) {
+          inp.value = entry.note;
+          inp.classList.toggle("has-note", !!entry.note.trim());
+        }
+      });
+    }
+  });
+
+  persistLocalRowsCache();
+  updateStarPillCount();
+
+  if (isFullLoad) {
+    renderAll();
+  } else if (needFilterRefresh && (!document.activeElement || !document.activeElement.classList.contains("collab-note-inp"))) {
+    renderAll();
+  }
+}
+
+async function pollCloudDeltas() {
+  if (!CLOUD_PASSCODE) return;
+  try {
+    const rows = await cloudFetchItems(CLOUD_PASSCODE, LAST_CLOUD_CURSOR, null, null);
+    if (Array.isArray(rows) && rows.length > 0) {
+      applyCloudRowsToMemoryAndDOM(rows, false);
+    }
+    setCloudDotState("", "多人实时同步中");
+  } catch (err) {
+    const em = String(err && err.message ? err.message : err);
+    if (em.includes("INVALID_PASSCODE")) {
+      lockCloudSession();
+    } else {
+      setCloudDotState("err", "网络波动·自动重连中");
+    }
+  }
+}
+
+function startLiveSyncLoop() {
+  if (POLL_TIMER) clearInterval(POLL_TIMER);
+  POLL_TIMER = setInterval(pollCloudDeltas, 3500);
+}
+
+function buildInitialSeedItems() {
+  const items = [];
+  Object.keys(COLLAB_MAP).forEach(k => {
+    const e = COLLAB_MAP[k];
+    if (e && (e.starred || e.status || e.note)) {
+      items.push({ item_key: k, fields: e });
+    }
+  });
+  return items;
+}
+
+async function unlockWithPasscode(passcode) {
+  const rows = await cloudFetchItems(passcode, null, null, null);
+  CLOUD_PASSCODE = passcode;
+  try { window.localStorage.setItem(CLOUD_PASS_KEY, passcode); } catch (e) {}
+
+  if (Array.isArray(rows) && rows.length === 0) {
+    const seedItems = buildInitialSeedItems();
+    if (seedItems.length > 0) {
+      await cloudSeedBulk(passcode, seedItems, null, null);
+      const seeded = await cloudFetchItems(passcode, null, null, null);
+      applyCloudRowsToMemoryAndDOM(seeded || [], true);
+    } else {
+      applyCloudRowsToMemoryAndDOM([], true);
+    }
+  } else {
+    applyCloudRowsToMemoryAndDOM(rows || [], true);
+  }
+
+  document.getElementById("passcodeModal").style.display = "none";
+  setCloudDotState("", "多人实时同步中");
+  startLiveSyncLoop();
+}
+
+async function submitPasscodeLogin() {
+  const inp = document.getElementById("passInput");
+  const btn = document.getElementById("passSubmitBtn");
+  const msg = document.getElementById("passMsg");
+  const pass = (inp?.value || "").trim();
+  if (!pass) return;
+  btn.disabled = true;
+  btn.textContent = "正在验证口令并连接云端...";
+  msg.style.display = "none";
+  try {
+    await unlockWithPasscode(pass);
+  } catch (err) {
+    msg.style.display = "block";
+    msg.style.background = "#fef2f2";
+    msg.style.color = "#b91c1c";
+    const em = String(err && err.message ? err.message : err);
+    if (em.includes("INVALID_PASSCODE")) {
+      msg.textContent = "❌ 访问口令不正确，请核对后重试。";
+    } else if (em.includes("APP_NOT_CONFIGURED") || em.includes("PGRST202") || em.includes("collab_get_items")) {
+      msg.textContent = "⚠️ 尚未初始化本应用云表：请打开 Supabase -> SQL Editor -> New query，粘贴同目录下的 supabase_setup.sql 点击右下角 Run 即可生效！";
+    } else if (em.includes("Load failed") || em.includes("Failed to fetch") || em.includes("NetworkError")) {
+      msg.textContent = "❌ 无法连接云数据库（Load failed）：当前网络拦截了 *.supabase.co（Cloudflare海外节点）。请开启科学上网/VPN，或将 supabase.co 加入代理规则后重试。";
+    } else {
+      msg.textContent = "❌ 连接云数据库失败：" + em;
+    }
+  } finally {
+    btn.disabled = false;
+    btn.textContent = "进入协同选房系统";
+  }
+}
+
+function lockCloudSession() {
+  flushAllPendingCloudEdits();
+  CLOUD_PASSCODE = "";
+  if (POLL_TIMER) clearInterval(POLL_TIMER);
+  try { window.localStorage.removeItem(CLOUD_PASS_KEY); } catch (e) {}
+  document.getElementById("passInput").value = "";
+  document.getElementById("passMsg").style.display = "none";
+  document.getElementById("passcodeModal").style.display = "flex";
+  setCloudDotState("syncing", "已锁定·等待口令");
+}
+
+function openSetupWizard() {
+  const cfg = window.__SUPABASE_CONFIG__ || {};
+  document.getElementById("cfgUrlInput").value = cfg.url || "";
+  document.getElementById("cfgKeyInput").value = cfg.anonKey || "";
+  document.getElementById("cfgMsg").style.display = "none";
+  document.getElementById("setupModal").style.display = "flex";
+}
+
+async function runOneClickCloudSetup() {
+  const urlVal = (document.getElementById("cfgUrlInput")?.value || "").trim().replace(/\/+$/, "");
+  const keyVal = (document.getElementById("cfgKeyInput")?.value || "").trim();
+  const passVal = (document.getElementById("cfgPassInput")?.value || "").trim();
+  const btn = document.getElementById("cfgBuildBtn");
+  const msg = document.getElementById("cfgMsg");
+
+  msg.style.display = "block";
+  if (!urlVal.startsWith("https://") || !keyVal || !passVal) {
+    msg.style.background = "#fef2f2";
+    msg.style.color = "#b91c1c";
+    msg.textContent = "请完整填写 Supabase Project URL（https://开头）、Key 和访问口令。";
+    return;
+  }
+  btn.disabled = true;
+  btn.textContent = "⏳ 正在测试连接并生成最终 index.html...";
+  try {
+    const existing = await cloudFetchItems(passVal, null, urlVal, keyVal);
+    if (Array.isArray(existing) && existing.length === 0) {
+      const seedItems = buildInitialSeedItems();
+      if (seedItems.length > 0) {
+        await cloudSeedBulk(passVal, seedItems, urlVal, keyVal);
+      }
+    }
+    window.__SUPABASE_CONFIG__ = { url: urlVal, anonKey: keyVal };
+
+    const clone = document.documentElement.cloneNode(true);
+    ["#listingBody", "#tableHead", "#routeLegendList", "#passMsg", "#cfgMsg"].forEach(sel => {
+      const el = clone.querySelector(sel);
+      if (el) el.innerHTML = "";
+    });
+    const sm = clone.querySelector("#setupModal");
+    if (sm) sm.style.display = "none";
+    const pm = clone.querySelector("#passcodeModal");
+    if (pm) pm.style.display = "flex";
+    ["#cfgUrlInput", "#cfgKeyInput", "#cfgPassInput", "#passInput", "#searchInput"].forEach(sel => {
+      const el = clone.querySelector(sel);
+      if (el) { el.value = ""; el.removeAttribute("value"); }
+    });
+    const cfgScript = clone.querySelector("#cloudConfigTag");
+    cfgScript.textContent = "\nwindow.__SUPABASE_CONFIG__ = " + JSON.stringify({ url: urlVal, anonKey: keyVal }, null, 2) + ";\n";
+
+    const blob = new Blob(["<!DOCTYPE html>\n" + clone.outerHTML], { type: "text/html;charset=utf-8" });
+    const a = document.createElement("a");
+    a.href = URL.createObjectURL(blob);
+    a.download = "index.html";
+    a.click();
+
+    msg.style.background = "#ecfdf5";
+    msg.style.color = "#065f46";
+    msg.innerHTML = "✅ <strong>连接成功！</strong>已下载绑定好的最终版 <code>index.html</code>（源码不含口令），直接上传至私人 GitHub Pages 即可多人共享使用！";
+  } catch (err) {
+    msg.style.background = "#fef2f2";
+    msg.style.color = "#b91c1c";
+    const em = String(err && err.message ? err.message : err);
+    msg.textContent = em.includes("INVALID_PASSCODE")
+      ? "❌ 口令校验未通过：请确认与 supabase_setup.sql 中设定的口令一致。"
+      : ("❌ 连接失败（请确认已在 Supabase SQL Editor 执行了 supabase_setup.sql）：" + em);
+  } finally {
+    btn.disabled = false;
+    btn.textContent = "🚀 测试连接并导出 index.html";
+  }
+}
+
+async function initCloudApp() {
+  const cfg = window.__SUPABASE_CONFIG__ || {};
+  if (!cfg.url || !cfg.anonKey) {
+    document.getElementById("passcodeModal").style.display = "none";
+    openSetupWizard();
+    return;
+  }
+  let savedPass = "";
+  try { savedPass = window.localStorage.getItem(CLOUD_PASS_KEY) || ""; } catch (e) {}
+  if (savedPass) {
+    try {
+      await unlockWithPasscode(savedPass);
+      return;
+    } catch (err) {
+      const em = String(err && err.message ? err.message : err);
+      if (em.includes("INVALID_PASSCODE") || em.includes("APP_NOT_CONFIGURED") || em.includes("PGRST202")) {
+        if (em.includes("INVALID_PASSCODE")) {
+          try { window.localStorage.removeItem(CLOUD_PASS_KEY); } catch (e) {}
+        }
+        document.getElementById("passcodeModal").style.display = "flex";
+        return;
+      }
+      // Offline / Cloudflare 'Load failed' fallback for already-authenticated device!
+      CLOUD_PASSCODE = savedPass;
+      try {
+        const cached = JSON.parse(window.localStorage.getItem(CLOUD_ROWS_CACHE_KEY) || "[]");
+        applyCloudRowsToMemoryAndDOM(cached, true);
+      } catch (e) {}
+      document.getElementById("passcodeModal").style.display = "none";
+      setCloudDotState("err", "网络连不上 supabase.co，先展示最近同步缓存，恢复后自动重连");
+      startLiveSyncLoop();
+      return;
+    }
+  }
+  document.getElementById("passcodeModal").style.display = "flex";
+}
+
+// ==================== 5. Canvas 矢量高清地图引擎 ====================
+const canvas = document.getElementById("hkMap");
+const ctx = canvas.getContext("2d");
+
+let cam = {
+  centerLng: 114.172,
+  centerLat: 22.272,
+  scale: 4600, // pixels per degree latitude
+  dragging: false,
+  lastX: 0,
+  lastY: 0
+};
+
+let visibleRows = [];
+
+function resizeCanvas() {
+  const wrap = document.getElementById("canvasWrap");
+  const dpr = window.devicePixelRatio || 2;
+  canvas.width = wrap.clientWidth * dpr;
+  canvas.height = wrap.clientHeight * dpr;
+  ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+  drawMap();
+}
+
+function project(lng, lat) {
+  const w = canvas.clientWidth;
+  const h = canvas.clientHeight;
+  const cosLat = Math.cos(22.28 * Math.PI / 180);
+  const x = w / 2 + (lng - cam.centerLng) * cam.scale * cosLat;
+  const y = h / 2 - (lat - cam.centerLat) * cam.scale;
+  return { x, y };
+}
+
+function unproject(x, y) {
+  const w = canvas.clientWidth;
+  const h = canvas.clientHeight;
+  const cosLat = Math.cos(22.28 * Math.PI / 180);
+  const lng = cam.centerLng + (x - w / 2) / (cam.scale * cosLat);
+  const lat = cam.centerLat - (y - h / 2) / cam.scale;
+  return { lng, lat };
+}
+
+function drawPoly(coords, fill, stroke, lineWidth = 1) {
+  if (!coords.length) return;
+  ctx.beginPath();
+  coords.forEach(([lng, lat], idx) => {
+    const p = project(lng, lat);
+    if (idx === 0) ctx.moveTo(p.x, p.y);
+    else ctx.lineTo(p.x, p.y);
+  });
+  ctx.closePath();
+  if (fill) { ctx.fillStyle = fill; ctx.fill(); }
+  if (stroke) { ctx.strokeStyle = stroke; ctx.lineWidth = lineWidth; ctx.stroke(); }
+}
+
+function drawMap() {
+  const w = canvas.clientWidth;
+  const h = canvas.clientHeight;
+  if (!w || !h) return;
+
+  // Sea gradient
+  const seaGrad = ctx.createLinearGradient(0, 0, 0, h);
+  seaGrad.addColorStop(0, "#cfe4fc");
+  seaGrad.addColorStop(1, "#dbeafe");
+  ctx.fillStyle = seaGrad;
+  ctx.fillRect(0, 0, w, h);
+
+  // Landmasses
+  drawPoly(KOWLOON_POLY, "#eef2f6", "#94a3b8", 1.2);
+  drawPoly(HK_ISLAND_POLY, "#f8fafc", "#64748b", 1.5);
+  drawPoly(AP_LEI_CHAU_POLY, "#f8fafc", "#64748b", 1.2);
+
+  // Subtle Victoria Peak / Country Park green tint on HK Island center
+  const peakCenter = project(114.165, 22.266);
+  const rPeak = cam.scale * 0.022;
+  const pkGrad = ctx.createRadialGradient(peakCenter.x, peakCenter.y, rPeak * 0.1, peakCenter.x, peakCenter.y, rPeak * 1.4);
+  pkGrad.addColorStop(0, "rgba(187, 247, 208, 0.45)");
+  pkGrad.addColorStop(1, "rgba(187, 247, 208, 0)");
+  ctx.fillStyle = pkGrad;
+  ctx.beginPath();
+  ctx.arc(peakCenter.x, peakCenter.y, rPeak * 1.4, 0, Math.PI * 2);
+  ctx.fill();
+
+  // District watermark labels
+  const labels = [
+    ["坚尼地城", 114.128, 22.281], ["石塘咀/港大", 114.135, 22.284], ["西营盘", 114.141, 22.287],
+    ["上环", 114.150, 22.286], ["西半山", 114.147, 22.280], ["中环", 114.159, 22.282],
+    ["湾仔", 114.173, 22.276], ["铜锣湾/大坑", 114.188, 22.278], ["北角/炮台山", 114.197, 22.290],
+    ["太古城/康怡", 114.216, 22.285], ["西湾河/筲箕湾", 114.226, 22.282], ["柴湾/小西湾", 114.246, 22.266],
+    ["黄竹坑(港岛南岸)", 114.169, 22.248], ["香港仔", 114.154, 22.249], ["海怡半岛", 114.148, 22.243],
+    ["薄扶林/置富", 114.138, 22.257], ["维多利亚港", 114.172, 22.290],
+    ["奥运站(奥海城)", 114.160, 22.320], ["大角咀", 114.162, 22.325]
+  ];
+  ctx.font = "600 11px -apple-system, 'PingFang SC', sans-serif";
+  ctx.textAlign = "center";
+  labels.forEach(([txt, lng, lat]) => {
+    const p = project(lng, lat);
+    ctx.fillStyle = txt === "维多利亚港" ? "#3b82f6" : "rgba(71, 85, 105, 0.72)";
+    ctx.fillText(txt, p.x, p.y);
+  });
+
+  const selectedItem = getActivePool().find(x => x.id === state.selectedId);
+  const highlightRouteId = state.activeRoute || (selectedItem ? selectedItem.routeId : null);
+
+  // Draw Tung Chung Line Express Corridor when in Olympic / Dual / HelperDual Mode
+  if (state.mode === "olympic" || state.mode === "dual" || state.mode === "helperDual") {
+    const pWK = project(WEST_KLN_COORD.lng, WEST_KLN_COORD.lat);
+    const pOly = project(OLYMPIC_MTR_COORD.lng, OLYMPIC_MTR_COORD.lat);
+    const pHKSt = project(114.1580, 22.2849);
+
+    if (state.mode === "olympic") {
+      ctx.save();
+      ctx.setLineDash([6, 4]);
+      ctx.strokeStyle = "#ea580c";
+      ctx.lineWidth = 3;
+      ctx.beginPath();
+      ctx.moveTo(pOly.x, pOly.y);
+      ctx.lineTo(pWK.x, pWK.y);
+      ctx.lineTo(pHKSt.x, pHKSt.y);
+      ctx.stroke();
+      ctx.restore();
+
+      ctx.save();
+      ctx.fillStyle = "#ea580c";
+      ctx.strokeStyle = "#ffffff";
+      ctx.lineWidth = 2;
+      ctx.beginPath();
+      ctx.arc(pOly.x, pOly.y, 7, 0, Math.PI * 2);
+      ctx.fill();
+      ctx.stroke();
+      ctx.fillStyle = "#9a3412";
+      ctx.font = "800 11.5px -apple-system, 'PingFang SC', sans-serif";
+      ctx.fillText("港铁奥运站(东涌线5分到香港站)", pOly.x, pOly.y - 11);
+      ctx.restore();
+    } else {
+      ctx.save();
+      ctx.setLineDash([5, 4]);
+      ctx.strokeStyle = "rgba(109, 40, 217, 0.65)";
+      ctx.lineWidth = 2.2;
+      const pWater = project(114.1386, 22.2878);
+      ctx.beginPath();
+      ctx.moveTo(pWater.x, pWater.y);
+      ctx.lineTo(pWK.x, pWK.y);
+      ctx.moveTo(pHKSt.x, pHKSt.y);
+      ctx.lineTo(pWK.x, pWK.y);
+      ctx.stroke();
+      ctx.restore();
+    }
+
+    // West Kowloon Station marker
+    ctx.save();
+    ctx.fillStyle = "#6d28d9";
+    ctx.strokeStyle = "#ffffff";
+    ctx.lineWidth = 2;
+    ctx.beginPath();
+    ctx.rect(pWK.x - 6, pWK.y - 6, 12, 12);
+    ctx.fill();
+    ctx.stroke();
+    ctx.fillStyle = "#4c1d95";
+    ctx.font = "700 11.5px -apple-system, 'PingFang SC', sans-serif";
+    ctx.fillText("香港西九龙高铁站", pWK.x, pWK.y - 10);
+    ctx.restore();
+  }
+
+  // Draw 7 Official School Bus Routes
+  Object.values(BUS_ROUTES).forEach(rt => {
+    if (rt.id === "WALK") return;
+    const isHi = highlightRouteId === rt.id;
+    const isDim = highlightRouteId && highlightRouteId !== "WALK" && !isHi;
+
+    ctx.save();
+    ctx.strokeStyle = rt.color;
+    ctx.globalAlpha = isDim ? 0.22 : (isHi ? 0.98 : 0.78);
+    ctx.lineWidth = isHi ? 4.2 : 2.5;
+    ctx.lineCap = "round";
+    ctx.lineJoin = "round";
+
+    ctx.beginPath();
+    rt.stops.forEach((st, idx) => {
+      const p = project(st.lng, st.lat);
+      if (idx === 0) ctx.moveTo(p.x, p.y);
+      else ctx.lineTo(p.x, p.y);
+    });
+    ctx.stroke();
+
+    // Draw stop dots along route
+    rt.stops.forEach((st, idx) => {
+      if (idx === rt.stops.length - 1) return;
+      const p = project(st.lng, st.lat);
+      ctx.fillStyle = "#ffffff";
+      ctx.strokeStyle = rt.color;
+      ctx.lineWidth = isHi ? 2.2 : 1.5;
+      ctx.beginPath();
+      ctx.arc(p.x, p.y, isHi ? 4.2 : 3, 0, Math.PI * 2);
+      ctx.fill();
+      ctx.stroke();
+      if (isHi && cam.scale > 5500) {
+        ctx.fillStyle = "#0f172a";
+        ctx.font = "600 10.5px -apple-system, 'PingFang SC', sans-serif";
+        ctx.fillText(st.name, p.x, p.y - 7);
+      }
+    });
+    ctx.restore();
+  });
+
+  // Draw Property Pins for current visible rows
+  visibleRows.forEach(it => {
+    const isSel = it.id === state.selectedId;
+    if (isSel) return; // draw selected on top last
+    const p = project(it.lng, it.lat);
+    const rtColor = (BUS_ROUTES[it.routeId] || BUS_ROUTES.CW).color;
+    ctx.save();
+    ctx.fillStyle = rtColor;
+    ctx.strokeStyle = "#ffffff";
+    ctx.lineWidth = 1.8;
+    ctx.beginPath();
+    ctx.arc(p.x, p.y, 5.5, 0, Math.PI * 2);
+    ctx.fill();
+    ctx.stroke();
+    ctx.restore();
+  });
+
+  // Draw School Star Marker (34 Caine Rd)
+  const pSch = project(SCHOOL_COORD.lng, SCHOOL_COORD.lat);
+  ctx.save();
+  ctx.fillStyle = "#dc2626";
+  ctx.strokeStyle = "#fef08a";
+  ctx.lineWidth = 2.5;
+  ctx.beginPath();
+  ctx.arc(pSch.x, pSch.y, 9, 0, Math.PI * 2);
+  ctx.fill();
+  ctx.stroke();
+  ctx.fillStyle = "#ffffff";
+  ctx.font = "800 11px sans-serif";
+  ctx.textAlign = "center";
+  ctx.textBaseline = "middle";
+  ctx.fillText("校", pSch.x, pSch.y + 0.5);
+  ctx.textBaseline = "alphabetic";
+  ctx.fillStyle = "#991b1b";
+  ctx.font = "800 12px -apple-system, 'PingFang SC', sans-serif";
+  ctx.fillText("嘉诺撒圣心(坚道34号)", pSch.x, pSch.y + 21);
+  ctx.restore();
+
+  // Draw Selected Property Highlight + Connector
+  if (selectedItem) {
+    const pSel = project(selectedItem.lng, selectedItem.lat);
+    const rt = BUS_ROUTES[selectedItem.routeId] || BUS_ROUTES.CW;
+
+    // Dashed connector from selected property to School (if walk) or nearest stop on route
+    let nearestStop = SCHOOL_COORD;
+    let bestD = 999;
+    if (rt.id !== "WALK") {
+      rt.stops.slice(0, -1).forEach(st => {
+        const d = Math.hypot(st.lng - selectedItem.lng, st.lat - selectedItem.lat);
+        if (d < bestD) { bestD = d; nearestStop = st; }
+      });
+    }
+    const pStop = project(nearestStop.lng, nearestStop.lat);
+    ctx.save();
+    ctx.setLineDash([4, 3]);
+    ctx.strokeStyle = "#dc2626";
+    ctx.lineWidth = 2;
+    ctx.beginPath();
+    ctx.moveTo(pSel.x, pSel.y);
+    ctx.lineTo(pStop.x, pStop.y);
+    ctx.stroke();
+    ctx.restore();
+
+    // Outer halo
+    ctx.save();
+    ctx.fillStyle = "rgba(37, 99, 235, 0.22)";
+    ctx.beginPath();
+    ctx.arc(pSel.x, pSel.y, 16, 0, Math.PI * 2);
+    ctx.fill();
+
+    ctx.fillStyle = "#1d4ed8";
+    ctx.strokeStyle = "#fde047";
+    ctx.lineWidth = 2.8;
+    ctx.beginPath();
+    ctx.arc(pSel.x, pSel.y, 8, 0, Math.PI * 2);
+    ctx.fill();
+    ctx.stroke();
+
+    // Pin label with Rent on canvas (clean, no floating black box!)
+    ctx.fillStyle = "rgba(15, 23, 42, 0.88)";
+    const labelTxt = `${selectedItem.name.split("（")[0]} ($${(selectedItem.rent/1000).toFixed(1)}k)`;
+    ctx.font = "800 11.5px -apple-system, 'PingFang SC', sans-serif";
+    const tw = ctx.measureText(labelTxt).width + 12;
+    ctx.beginPath();
+    ctx.roundRect ? ctx.roundRect(pSel.x - tw / 2, pSel.y - 30, tw, 19, 5) : ctx.rect(pSel.x - tw / 2, pSel.y - 30, tw, 19);
+    ctx.fill();
+    ctx.fillStyle = "#fde047";
+    ctx.textAlign = "center";
+    ctx.fillText(labelTxt, pSel.x, pSel.y - 16.5);
+    ctx.restore();
+  }
+}
+
+function focusItemOnMap(it) {
+  if (!it) return;
+  const wFactor = Math.min(1, Math.max(0.62, (canvas.clientWidth || 300) / 430));
+  const midLng = (it.lng * 0.62 + SCHOOL_COORD.lng * 0.38);
+  const midLat = (it.lat * 0.62 + SCHOOL_COORD.lat * 0.38);
+  const span = Math.max(Math.abs(it.lng - SCHOOL_COORD.lng), Math.abs(it.lat - SCHOOL_COORD.lat));
+  cam.centerLng = midLng;
+  cam.centerLat = midLat;
+  const baseScale = span < 0.018 ? 11500 : (span < 0.045 ? 7200 : 4500);
+  cam.scale = baseScale * wFactor;
+  drawMap();
+}
+
+function zoomPreset(type) {
+  const wFactor = Math.min(1, Math.max(0.58, (canvas.clientWidth || 300) / 430));
+  if (type === "olympic") {
+    cam.centerLng = 114.158;
+    cam.centerLat = 22.303;
+    cam.scale = 5400 * wFactor;
+  } else if (type === "core") {
+    cam.centerLng = 114.152;
+    cam.centerLat = 22.283;
+    cam.scale = 9800 * wFactor;
+  } else {
+    cam.centerLng = 114.185;
+    cam.centerLat = 22.268;
+    cam.scale = 3650 * wFactor;
+  }
+  drawMap();
+}
+
+function zoomBy(factor) {
+  cam.scale = Math.max(2200, Math.min(26000, cam.scale * factor));
+  drawMap();
+}
+
+function clearRouteFilter() {
+  state.activeRoute = null;
+  renderLegend();
+  drawMap();
+}
+
+function toggleInsight() {
+  const wrap = document.getElementById("insightWrap");
+  const collapsed = wrap.classList.toggle("is-collapsed");
+  document.getElementById("insightBtnLabel").textContent = collapsed ? "展开介绍" : "隐藏介绍";
+  document.getElementById("insightHintText").textContent = collapsed ? "（已收起 · 点击展开）" : "（点击右侧按钮可收起以腾出屏幕高度）";
+}
+
+function toggleFilters() {
+  const wrap = document.getElementById("controlsWrap");
+  const collapsed = wrap.classList.toggle("is-collapsed");
+  document.getElementById("filterBtnLabel").textContent = collapsed ? "展开筛选" : "隐藏筛选";
+}
+
+function toggleMapSection() {
+  const sec = document.getElementById("mapSection");
+  const collapsed = sec.classList.toggle("is-collapsed");
+  document.getElementById("mapBtnLabel").textContent = collapsed ? "展开地图" : "隐藏地图";
+  if (!collapsed) setTimeout(resizeCanvas, 50);
+}
+
+function toggleLegendPanel() {
+  const lp = document.getElementById("legendPanel");
+  const collapsed = lp.classList.toggle("is-collapsed");
+  document.getElementById("legendBtnLabel").textContent = collapsed ? "展开路线" : "隐藏路线";
+}
+
+function resetMapWindow() {
+  const leftPane = document.getElementById("leftMapPane");
+  const sec = document.getElementById("mapSection");
+  const cw = document.getElementById("canvasWrap");
+  sec.classList.remove("is-collapsed");
+  document.getElementById("mapBtnLabel").textContent = "隐藏地图";
+  leftPane.style.width = "26%";
+  cw.style.height = "310px";
+  document.getElementById("mapDimHint").textContent = "（拖动竖条调占比）";
+  savePersonalViewPrefs();
+  resizeCanvas();
+}
+
+// Interactive Left-Right Split Resizer & Map Height Resizer
+(function initSplitAndMapResizers() {
+  let dragMode = null; // 'split' | 'height'
+  let startX = 0, startY = 0, startLeftW = 0, startH = 310;
+
+  const mainSplit = document.getElementById("mainSplit");
+  const leftPane = document.getElementById("leftMapPane");
+  const splitBar = document.getElementById("splitResizer");
+  const cw = document.getElementById("canvasWrap");
+  const hint = document.getElementById("mapDimHint");
+
+  splitBar.addEventListener("mousedown", e => {
+    e.preventDefault();
+    dragMode = "split";
+    startX = e.clientX;
+    startLeftW = leftPane.getBoundingClientRect().width;
+    splitBar.classList.add("dragging");
+    document.body.style.cursor = "ew-resize";
+  });
+
+  splitBar.addEventListener("dblclick", () => {
+    resetMapWindow();
+  });
+
+  document.getElementById("mapResizeBar").addEventListener("mousedown", e => {
+    e.preventDefault();
+    dragMode = "height";
+    startY = e.clientY;
+    startH = cw.clientHeight;
+    document.body.style.cursor = "ns-resize";
+  });
+
+  window.addEventListener("mousemove", e => {
+    if (!dragMode) return;
+    if (dragMode === "split") {
+      const totalW = mainSplit.getBoundingClientRect().width;
+      const newLeftPx = Math.max(195, Math.min(totalW * 0.65, startLeftW + (e.clientX - startX)));
+      const pct = Math.round((newLeftPx / totalW) * 100);
+      leftPane.style.width = newLeftPx + "px";
+      hint.textContent = `（左 ${pct}% : 右 ${100 - pct}%）`;
+      resizeCanvas();
+    } else if (dragMode === "height") {
+      const newH = Math.max(160, Math.min(680, startH + (e.clientY - startY)));
+      cw.style.height = newH + "px";
+      hint.textContent = `（地图高 ${Math.round(newH)}px）`;
+      resizeCanvas();
+    }
+  });
+
+  window.addEventListener("mouseup", () => {
+    if (dragMode) {
+      dragMode = null;
+      splitBar.classList.remove("dragging");
+      document.body.style.cursor = "";
+      savePersonalViewPrefs();
+    }
+  });
+})();
+
+// Canvas mouse interactions (drag, wheel zoom, click pin)
+canvas.addEventListener("mousedown", e => {
+  cam.dragging = true;
+  cam.moved = false;
+  cam.lastX = e.clientX;
+  cam.lastY = e.clientY;
+});
+
+window.addEventListener("mousemove", e => {
+  if (!cam.dragging) return;
+  const dx = e.clientX - cam.lastX;
+  const dy = e.clientY - cam.lastY;
+  if (Math.abs(dx) > 2 || Math.abs(dy) > 2) cam.moved = true;
+  const cosLat = Math.cos(22.28 * Math.PI / 180);
+  cam.centerLng -= dx / (cam.scale * cosLat);
+  cam.centerLat += dy / cam.scale;
+  cam.lastX = e.clientX;
+  cam.lastY = e.clientY;
+  drawMap();
+});
+
+window.addEventListener("mouseup", e => {
+  if (cam.dragging && !cam.moved && e.target === canvas) {
+    const rect = canvas.getBoundingClientRect();
+    const mx = e.clientX - rect.left;
+    const my = e.clientY - rect.top;
+    let hit = null;
+    let bestPx = 14;
+    visibleRows.forEach(it => {
+      const p = project(it.lng, it.lat);
+      const d = Math.hypot(p.x - mx, p.y - my);
+      if (d < bestPx) { bestPx = d; hit = it; }
+    });
+    if (hit) {
+      state.selectedId = hit.id;
+      renderLegend();
+      renderTableOnly();
+      drawMap();
+      const rowEl = document.getElementById("row-" + hit.id);
+      if (rowEl) rowEl.scrollIntoView({ behavior: "smooth", block: "nearest" });
+    }
+  }
+  cam.dragging = false;
+});
+
+canvas.addEventListener("wheel", e => {
+  if (e.ctrlKey) return; // Preserve Mac trackpad two-finger pinch-to-zoom!
+  e.preventDefault();
+  const rect = canvas.getBoundingClientRect();
+  const mx = e.clientX - rect.left;
+  const my = e.clientY - rect.top;
+  const before = unproject(mx, my);
+  const factor = e.deltaY < 0 ? 1.18 : 0.85;
+  cam.scale = Math.max(2200, Math.min(26000, cam.scale * factor));
+  const after = unproject(mx, my);
+  cam.centerLng += before.lng - after.lng;
+  cam.centerLat += before.lat - after.lat;
+  drawMap();
+}, { passive: false });
+
+// ==================== 6. 渲染图例、双方案筛选器与表格 ====================
+function renderLegend() {
+  const box = document.getElementById("routeLegendList");
+  const selectedItem = getActivePool().find(x => x.id === state.selectedId);
+  const hi = state.activeRoute || (selectedItem ? selectedItem.routeId : null);
+
+  box.innerHTML = Object.values(BUS_ROUTES).filter(r => r.id !== "WALK").map(rt => {
+    const cls = hi ? (hi === rt.id ? "active-route" : "dimmed") : "";
+    return `
+      <div class="route-item ${cls}" onclick="toggleRoute('${rt.id}')">
+        <span class="route-swatch" style="background:${rt.color};"></span>
+        <div class="route-info">
+          <strong>${rt.name}</strong>
+          <span>${rt.feeText}</span>
+        </div>
+      </div>
+    `;
+  }).join("");
+
+  document.getElementById("wkLegendLine").style.display = (state.mode === "olympic" || state.mode === "dual" || state.mode === "helperDual") ? "block" : "none";
+}
+
+function toggleRoute(rid) {
+  state.activeRoute = (state.activeRoute === rid) ? null : rid;
+  renderLegend();
+  drawMap();
+}
+
+function switchMode(mode) {
+  state.mode = mode;
+  state.tier = "ALL_MAIN";
+  state.zone = "ALL";
+  state.activeRoute = null;
+  state.mapCardClosed = false;
+  document.getElementById("tabOlympic").classList.toggle("active", mode === "olympic");
+  document.getElementById("tabHelperDual").classList.toggle("active", mode === "helperDual");
+  document.getElementById("tabHelper").classList.toggle("active", mode === "helper");
+  document.getElementById("tabSchoolOnly").classList.toggle("active", mode === "schoolOnly");
+  document.getElementById("tabDual").classList.toggle("active", mode === "dual");
+
+  buildModeControls();
+  const firstRow = getFilteredRows()[0];
+  if (firstRow) state.selectedId = firstRow.id;
+
+  if (mode === "olympic") {
+    zoomPreset("olympic");
+  } else if (mode === "helperDual" || mode === "dual") {
+    zoomPreset("core");
+  } else {
+    zoomPreset("all");
+  }
+  savePersonalViewPrefs();
+  renderAll();
+}
+
+function buildModeControls() {
+  const insight = document.getElementById("modeInsight");
+  const tierBox = document.getElementById("tierFilters");
+  const zoneBox = document.getElementById("zoneFilters");
+  const sortSel = document.getElementById("sortSelect");
+
+  if (state.mode === "olympic") {
+    insight.innerHTML = `<strong>【方案五：奥运站地铁圈 · 带菲佣高性价比专版】深度实测结论：</strong>朋友推荐奥运站非常精准——① <strong>居住性价比吊打港岛</strong>：奥运站千禧大型旗舰屋苑（维港湾/柏景湾/帝柏海湾/君汇港/海桃湾/帝峰皇殿/港湾豪庭）全冷气天桥直通<strong>奥海城商场与港铁奥运站</strong>，<strong>$23k–$32.5k 就能租到 20–26 年会所大盘「正3房 / 3房1套」</strong>（如<strong>【维港湾 595呎3房1套 $31.8k】</strong>天桥5分钟进奥运站、<strong>【君汇港 20年541呎正3房 $32.5k】</strong>、<strong>【港湾豪庭 511呎正3房 $23k / 534呎3房1套 $28.5k】</strong>）；② <strong>爸爸深圳通勤全港第1快（9–13分钟到西九龙高铁站）</strong>：奥运站东涌线<strong>仅1站2分钟到九龙站</strong>（打车仅4分钟/$29）；③ <strong>女儿上圣心怎么走？</strong>圣心校车不过海，但<strong>第1条校车线（$1,120/月）专设「中环机铁香港站」站（7:18发车·8分钟上坚道）</strong>！由菲佣早晚陪女儿坐<strong>东涌线仅2站5分钟直达终点香港站</strong>交接校车（全程门到校仅18–24分钟，零淋雨！）。<em>注：奥运466–474呎标准2房厨房较小无法隔菲佣房，带菲佣强烈优先选下方「正3房/3房套」或议价上710呎「3房套+原生工人房」！</em>`;
+
+    tierBox.innerHTML = `
+      <span class="filter-label">菲佣户型：</span>
+      <button class="pill-btn active" onclick="setTier('ALL_MAIN', this)">全部 ≤$33,000 奥运严选真盘 (15套)</button>
+      <button class="pill-btn" onclick="setTier('B3', this)">★ 正3房 / 3房1套（6套·独立第3房住菲佣·最推荐！）</button>
+      <button class="pill-btn" onclick="setTier('C', this)">离地铁1–8分 505–556呎大2房+梗厨 (5套·14–22年半新)</button>
+      <button class="pill-btn" onclick="setTier('A', this)">奥海城上盖 466–474呎低价2房 (4套·$23k起·子母床)</button>
+      <button class="pill-btn" onclick="setTier('N', this)">必试砍价：$35k–$36.5k 上盖大3房套/710呎带工人房 (3套)</button>
+      <button class="pill-btn" onclick="setTier('STAR', this)">已收藏房源</button>
+      <button class="pill-btn" onclick="setTier('FOLLOW', this)">待约看/重点谈</button>
+    `;
+
+    zoneBox.innerHTML = `
+      <span class="filter-label">距奥运站：</span>
+      <button class="pill-btn active" onclick="setZone('ALL', this)">奥运圈全部屋苑</button>
+      <button class="pill-btn" onclick="setZone('奥运站上盖零距离(1-5分)', this)">上盖零距离 1–5分钟（海桃湾/帝柏海湾/帝峰皇殿）</button>
+      <button class="pill-btn" onclick="setZone('奥运站天桥直连(1-6分)', this)">冷气天桥直连 5–7分钟（维港湾/柏景湾/君汇港/奥柏）</button>
+      <button class="pill-btn" onclick="setZone('奥运海滨(穿梭巴+步8分)', this)">临海会所 7–8分钟（浪澄湾/凯帆轩）</button>
+      <button class="pill-btn" onclick="setZone('港湾豪庭(性价比3房)', this)">港湾豪庭 8–9分钟（$23k–$28.5k正3房性价比王）</button>
+    `;
+
+    sortSel.innerHTML = `
+      <option value="total_asc">排序：房租+校车总费用（从低到高·默认）</option>
+      <option value="mtr_asc">排序：离奥运地铁站步行最近（1→9分钟）</option>
+      <option value="rank">排序：带菲佣综合推荐度（3房套置顶）</option>
+      <option value="rent_asc">排序：挂牌月租（从低到高）</option>
+      <option value="age_asc">排序：楼龄（从新到旧）</option>
+      <option value="size_desc">排序：实用面积（从大到小）</option>
+    `;
+
+    document.getElementById("tableHead").innerHTML = `
+      <tr>
+        <th class="star-col">藏</th>
+        <th style="width:18%;">奥运屋苑 / 距地铁时间</th>
+        <th style="width:12%;">户型·面积·楼龄</th>
+        <th style="width:11%;">月租 / 总账</th>
+        <th style="width:13%;">菲佣居住安置</th>
+        <th style="width:17%;">女儿去圣心(东涌线+校车)</th>
+        <th style="width:14%;">爸爸去西九龙→深圳</th>
+        <th style="width:11%;">中介与链接</th>
+      </tr>
+    `;
+  } else if (state.mode === "helperDual") {
+    insight.innerHTML = `<strong>【方案四：带菲佣空间 + 女儿上圣心 + 爸爸每日深圳通勤（≤3.3万 · 三核终极推荐）】核心结论：</strong>同时叠加「菲佣房/正3房」与「西九龙站快速过海」后，港岛东（太古/北角/嘉亨湾）因去西九龙需38–45分钟被果断剔除，全场收敛出 <strong>4 组黄金真选</strong>：① <strong>半山近校+扶梯香港站0换乘总冠军：【福泽花园 721呎正3房 $31.5k】</strong>（走4分钟上学省$1,120校车费 + 顺扶梯香港站1站九龙站）与<strong>【罗便臣道44号 842呎 $32k】</strong>；② <strong>西隧970/970X零停站过海+低价正3房：【石塘咀中亚大楼 550呎60万新装3房 $24.8k】</strong>、<strong>【西营盘俊景阁 26年483呎3房 $23.8k】</strong>、<strong>【薄扶林道学士台 新鸿基649呎3房套 $33k】</strong>；③ <strong>上环名盘双0换乘：【荷李活华庭 27年616呎大梗厨 $31k】</strong>；④ <strong>唯一不牺牲新楼品质：【黄竹坑扬海 524呎 / 海盈山 546呎 原生2房+工人房 $32k–$33k】</strong>（仅爸爸多花9分钟换乘地铁）；此外<strong>强烈建议去砍价【般咸道学林雅轩 25年659呎3房套 叫$35k】与【校门隔壁恒龙阁 570呎3房套 叫$35k】</strong>，砍到3.3万即全场封神！`;
+
+    tierBox.innerHTML = `
+      <span class="filter-label">菲佣方案：</span>
+      <button class="pill-btn active" onclick="setTier('ALL_MAIN', this)">全部 ≤$33,000 三核严选真盘 (15套)</button>
+      <button class="pill-btn" onclick="setTier('B3', this)">正3房/3房套（7套·独立第3房给菲佣·最推荐）</button>
+      <button class="pill-btn" onclick="setTier('S', this)">1–4年全新楼原生「2房+独立工人房」(2套·港岛南岸)</button>
+      <button class="pill-btn" onclick="setTier('C', this)">504–842呎大梗厨两房(6套·近校/西隧口)</button>
+      <button class="pill-btn" onclick="setTier('N', this)">必试砍价：$35k极品三房/半新大两房(3套·试砍$33k)</button>
+      <button class="pill-btn" onclick="setTier('STAR', this)">已收藏房源</button>
+      <button class="pill-btn" onclick="setTier('FOLLOW', this)">待约看/重点谈</button>
+    `;
+
+    zoneBox.innerHTML = `
+      <span class="filter-label">通勤走廊：</span>
+      <button class="pill-btn active" onclick="setZone('ALL', this)">全部快速过海区</button>
+      <button class="pill-btn" onclick="setZone('西半山/中上环', this)">西半山 / 上环（步行到校 + 香港站1站/914）</button>
+      <button class="pill-btn" onclick="setZone('西营盘/石塘咀', this)">西营盘 / 石塘咀 / 港大（校车 + 970/970X零停站）</button>
+      <button class="pill-btn" onclick="setZone('黄竹坑上盖', this)">黄竹坑港岛南岸（1–4年新楼 + 门口校车）</button>
+      <button class="pill-btn" onclick="setZone('湾仔', this)">湾仔大道东</button>
+      <button class="pill-btn" onclick="setZone('坚尼地城', this)">坚尼地城海旁（971直达）</button>
+    `;
+
+    sortSel.innerHTML = `
+      <option value="total_asc">排序：房租+校车总费用（从低到高·默认）</option>
+      <option value="rent_asc">排序：挂牌月租（从低到高）</option>
+      <option value="rank">排序：三核综合推荐度（首选置顶）</option>
+      <option value="wk_asc">排序：爸爸去西九龙站最快</option>
+      <option value="school_asc">排序：女儿到校最快</option>
+      <option value="age_asc">排序：楼龄（从新到旧）</option>
+      <option value="size_desc">排序：实用面积（从大到小）</option>
+    `;
+
+    document.getElementById("tableHead").innerHTML = `
+      <tr>
+        <th class="star-col">藏</th>
+        <th style="width:18%;">屋苑 / 地址</th>
+        <th style="width:12%;">户型·面积·楼龄</th>
+        <th style="width:11%;">月租 / 总账</th>
+        <th style="width:13%;">菲佣安置</th>
+        <th style="width:15%;">女儿去圣心</th>
+        <th style="width:16%;">爸爸去西九龙→深圳</th>
+        <th style="width:11%;">中介与链接</th>
+      </tr>
+    `;
+  } else if (state.mode === "helper") {
+    insight.innerHTML = `<strong>【方案三：2房 + 菲佣房 / 正3房方案（≤3.3万 · 放宽楼龄至30–45年）】专业建议：</strong>香港外佣合约规定必须给菲佣独立私隐空间（严禁睡客厅或无隔断煮食厨房，而近年380–450呎半新盘多为开放式厨房无法隔间）。预算 <strong>≤3.3万</strong> 有三大黄金解法：① <strong>不想牺牲楼龄 → 选原生「2房+独立储物/工人房」新盘</strong>（如黄竹坑<strong>【扬海 524呎 $32k / 海盈山 546呎 $33k】</strong>、新鸿基8年<strong>【形荟 565呎 $32k】</strong>、21年临海<strong>【嘉亨湾 496呎2房+工人房 $27k】</strong>）；② <strong>最宽敞省心 → 选30–40年名盘「正3房/4房」</strong>（如距圣心4分钟<strong>【福泽花园 721呎正3房 $31.5k】</strong>、太古<strong>【港运城 746呎3房套 $31k】</strong>、<strong>【康怡J座 835呎3房套+工人房 $31k】</strong>、10年半新<strong>【倚南 566呎3房 $27k】</strong>）；③ <strong>大梗厨两房隔间</strong>（如距校203米<strong>【罗便臣道44号 842呎 $32k】</strong>、<strong>【荷李活华庭 616呎 $31k】</strong>）。`;
+
+    tierBox.innerHTML = `
+      <span class="filter-label">菲佣方案：</span>
+      <button class="pill-btn active" onclick="setTier('ALL_MAIN', this)">全部 ≤$33,000 菲佣适配真盘 (28套)</button>
+      <button class="pill-btn" onclick="setTier('S', this)">① 原生「2房+独立工人房/储物室」(9套·含1-8年新楼)</button>
+      <button class="pill-btn" onclick="setTier('B3', this)">② 直接租「正3房/3房套」(14套·独立第3房给菲佣)</button>
+      <button class="pill-btn" onclick="setTier('C', this)">③ 520–842呎大梗厨两房(5套·带工作间/可隔间)</button>
+      <button class="pill-btn" onclick="setTier('N', this)">附：校门隔壁$35k正3房(2套·免校车费试砍$33k)</button>
+      <button class="pill-btn" onclick="setTier('STAR', this)">已收藏房源</button>
+      <button class="pill-btn" onclick="setTier('FOLLOW', this)">待约看/重点谈</button>
+    `;
+
+    zoneBox.innerHTML = `
+      <span class="filter-label">校车片区：</span>
+      <button class="pill-btn active" onclick="setZone('ALL', this)">全港岛全部片区</button>
+      <button class="pill-btn" onclick="setZone('西半山/中上环', this)">西半山 / 中上环（步行4–8分钟免校车）</button>
+      <button class="pill-btn" onclick="setZone('西营盘/石塘咀', this)">西营盘 / 石塘咀 / 港大（校车12–15分）</button>
+      <button class="pill-btn" onclick="setZone('湾仔/大坑/跑马地', this)">湾仔 / 大坑 / 跑马地（校车16–20分）</button>
+      <button class="pill-btn" onclick="setZone('北角/太古/西湾河', this)">北角 / 太古城 / 康怡 / 嘉亨湾（屋苑专站）</button>
+      <button class="pill-btn" onclick="setZone('黄竹坑/南区', this)">黄竹坑上盖 / 倚南 / 海怡 / 置富</button>
+    `;
+
+    sortSel.innerHTML = `
+      <option value="total_asc">排序：房租+校车总费用（从低到高·默认）</option>
+      <option value="rent_asc">排序：挂牌月租（从低到高）</option>
+      <option value="rank">排序：菲佣方案综合推荐度</option>
+      <option value="school_asc">排序：女儿到校耗时（从短到长）</option>
+      <option value="age_asc">排序：楼龄（从新到旧）</option>
+      <option value="size_desc">排序：实用面积（从大到小）</option>
+    `;
+
+    document.getElementById("tableHead").innerHTML = `
+      <tr>
+        <th class="star-col">藏</th>
+        <th style="width:20%;">屋苑 / 地址</th>
+        <th style="width:13%;">户型·面积·楼龄</th>
+        <th style="width:12%;">月租 / 总账</th>
+        <th style="width:17%;">菲佣居住安置</th>
+        <th style="width:22%;">女儿去圣心（校车/步行）</th>
+        <th style="width:12%;">中介与链接</th>
+      </tr>
+    `;
+  } else if (state.mode === "schoolOnly") {
+    insight.innerHTML = `<strong>【方案二：标准2房 · 只看女儿上学便捷 + 校车便利与费用（≤3万）】核心发现：</strong>全港岛 3 万内三大亮点：① <strong>般咸道【The MVP】（0年全新 454呎 $30k）</strong>平路走10分钟零爬坡到校；② <strong>黄竹坑站上盖【港岛南岸 Blue Coast II / 晋环 / 扬海】（1–4年全新豪宅 474–493呎 $26.8k–$29k）</strong>大门口即校车原地落车；③ <strong>北角/大坑/西湾河半新及临海名盘（101 Kings Rd 1年新$27.5k、君誉峰 6年新$25k、形荟 8年新鸿基$25k、嘉亨湾海滨大盘$24k起）</strong>拥有专属原地落车校车站！`;
+
+    tierBox.innerHTML = `
+      <span class="filter-label">推荐梯队：</span>
+      <button class="pill-btn active" onclick="setTier('ALL_MAIN', this)">全部 ≤$30,000 合适真盘 (42套)</button>
+      <button class="pill-btn" onclick="setTier('S', this)">S级：近校步行 / $1,120短途校车半新盘 (6套)</button>
+      <button class="pill-btn" onclick="setTier('M', this)">南区1–4年全新铁路上盖/海景校车盘 (8套)</button>
+      <button class="pill-btn" onclick="setTier('A', this)">湾仔/大坑/北角0–20年半新校车盘 (11套)</button>
+      <button class="pill-btn" onclick="setTier('E', this)">太古/嘉亨湾/形荟 东廊校车专站大盘 (7套)</button>
+      <button class="pill-btn" onclick="setTier('B', this)">2.38万–2.7万 近校省钱实用派 (10套)</button>
+      <button class="pill-btn" onclick="setTier('N', this)">附：$31k–33k 可砍进3万新盘 (4套)</button>
+      <button class="pill-btn" onclick="setTier('STAR', this)">已收藏房源</button>
+      <button class="pill-btn" onclick="setTier('FOLLOW', this)">待约看/重点谈</button>
+    `;
+
+    zoneBox.innerHTML = `
+      <span class="filter-label">校车片区：</span>
+      <button class="pill-btn active" onclick="setZone('ALL', this)">全港岛全部校车区</button>
+      <button class="pill-btn" onclick="setZone('西半山/般咸道', this)">西半山 / 般咸道（步行或5分校车）</button>
+      <button class="pill-btn" onclick="setZone('西营盘/石塘咀', this)">西营盘 / 石塘咀（$1,120–1,135原地落车）</button>
+      <button class="pill-btn" onclick="setZone('上环/荷李活道', this)">上环 / 荷李活道（$1,120近校线）</button>
+      <button class="pill-btn" onclick="setZone('湾仔/大坑/天后', this)">湾仔 / 大坑 / 天后（$1,135–1,375）</button>
+      <button class="pill-btn" onclick="setZone('北角/太古/西湾河', this)">北角 / 太古城 / 嘉亨湾（东廊直达）</button>
+      <button class="pill-btn" onclick="setZone('黄竹坑上盖', this)">黄竹坑港岛南岸上盖（$1,605门口站）</button>
+      <button class="pill-btn" onclick="setZone('黄竹坑/南区', this)">香港仔 / 深湾轩 / 海怡</button>
+    `;
+
+    sortSel.innerHTML = `
+      <option value="total_asc">排序：房租+校车总费用（从低到高·默认）</option>
+      <option value="rent_asc">排序：挂牌月租（从低到高）</option>
+      <option value="rank">排序：女儿上学综合推荐度</option>
+      <option value="school_asc">排序：女儿到校耗时（从短到长）</option>
+      <option value="age_asc">排序：楼龄（从新到旧）</option>
+      <option value="size_desc">排序：实用面积（从大到小）</option>
+    `;
+
+    document.getElementById("tableHead").innerHTML = `
+      <tr>
+        <th class="star-col">藏</th>
+        <th style="width:20%;">屋苑 / 地址</th>
+        <th style="width:13%;">户型·面积·楼龄</th>
+        <th style="width:12%;">月租 / 总账</th>
+        <th style="width:15%;">对应校车线 &amp; 费用</th>
+        <th style="width:24%;">女儿上学便捷详情</th>
+        <th style="width:12%;">中介与链接</th>
+      </tr>
+    `;
+  } else {
+    insight.innerHTML = `<strong>【方案一：兼顾女儿上学 + 爸爸每日深圳平安中心】核心发现：</strong>叠加「爸爸去西九龙站优先 0 换乘」后，<strong>西营盘水街—正街走廊（尚逸 0年新$29.8k、艺里坊·2号 $28.8k、晓誉 481呎$29k）</strong>与<strong>上环/荷李活道（聚贤居 $28k、达隆名居海景 $27.8k）</strong>凭借「楼下1分钟$1,120原地校车 + 水街/皇后街 970/970X/914 零停站穿西隧直达柯士甸站」成为双核最优解！`;
+
+    tierBox.innerHTML = `
+      <span class="filter-label">推荐梯队：</span>
+      <button class="pill-btn active" onclick="setTier('ALL_MAIN', this)">全部 ≤$30,000 双优真盘 (26套)</button>
+      <button class="pill-btn" onclick="setTier('S', this)">S级首选：0–12年半新 + 双顺通勤 (4套)</button>
+      <button class="pill-btn" onclick="setTier('A', this)">A+级：名牌屋苑 + 0换乘去西九龙 (8套)</button>
+      <button class="pill-btn" onclick="setTier('M', this)">港岛南岸：1–4年全新地铁上盖 (6套)</button>
+      <button class="pill-btn" onclick="setTier('B', this)">近校步行4分钟 / 实用省钱派 (8套)</button>
+      <button class="pill-btn" onclick="setTier('N', this)">附：$31k–33k 可砍进3万新盘 (4套)</button>
+      <button class="pill-btn" onclick="setTier('STAR', this)">已收藏房源</button>
+      <button class="pill-btn" onclick="setTier('FOLLOW', this)">待约看/重点谈</button>
+    `;
+
+    zoneBox.innerHTML = `
+      <span class="filter-label">所属片区：</span>
+      <button class="pill-btn active" onclick="setZone('ALL', this)">全部片区</button>
+      <button class="pill-btn" onclick="setZone('西营盘/石塘咀', this)">西营盘 / 石塘咀（水街970零停站）</button>
+      <button class="pill-btn" onclick="setZone('上环/荷李活道', this)">上环 / 荷李活道（香港站/914）</button>
+      <button class="pill-btn" onclick="setZone('西半山/般咸道', this)">西半山 / 般咸道</button>
+      <button class="pill-btn" onclick="setZone('湾仔/大坑/天后', this)">湾仔 / 天后</button>
+      <button class="pill-btn" onclick="setZone('黄竹坑上盖', this)">黄竹坑站上盖</button>
+    `;
+
+    sortSel.innerHTML = `
+      <option value="total_asc">排序：房租+校车总费用（从低到高·默认）</option>
+      <option value="rent_asc">排序：挂牌月租（从低到高）</option>
+      <option value="rank">排序：双人综合匹配度</option>
+      <option value="wk_asc">排序：爸爸去西九龙站最快</option>
+      <option value="age_asc">排序：楼龄（从新到旧）</option>
+      <option value="size_desc">排序：实用面积（从大到小）</option>
+    `;
+
+    document.getElementById("tableHead").innerHTML = `
+      <tr>
+        <th class="star-col">藏</th>
+        <th style="width:20%;">屋苑 / 地址</th>
+        <th style="width:12%;">户型·面积·楼龄</th>
+        <th style="width:12%;">月租 / 总账</th>
+        <th style="width:19%;">女儿去圣心（校车/步行）</th>
+        <th style="width:21%;">爸爸去西九龙→深圳</th>
+        <th style="width:12%;">中介与链接</th>
+      </tr>
+    `;
+  }
+  state.sort = "total_asc";
+  sortSel.value = "total_asc";
+  updateStarPillCount();
+}
+
+function setTier(t, btn) {
+  document.querySelectorAll("#tierFilters .pill-btn").forEach(b => b.classList.remove("active"));
+  btn.classList.add("active");
+  state.tier = t;
+  renderAll();
+}
+
+function setZone(z, btn) {
+  document.querySelectorAll("#zoneFilters .pill-btn").forEach(b => b.classList.remove("active"));
+  btn.classList.add("active");
+  state.zone = z;
+  renderAll();
+}
+
+function setAge(a, btn) {
+  document.querySelectorAll("#ageFilters .pill-btn").forEach(b => b.classList.remove("active"));
+  btn.classList.add("active");
+  state.maxAge = a;
+  renderAll();
+}
+
+function copyUrl(url, btn, ev) {
+  ev.stopPropagation();
+  if (navigator.clipboard && navigator.clipboard.writeText) {
+    navigator.clipboard.writeText(url).then(() => {
+      const old = btn.textContent;
+      btn.textContent = "已复制!";
+      setTimeout(() => { btn.textContent = old; }, 1300);
+    });
+  } else {
+    prompt("请复制房源链接：", url);
+  }
+}
+
+function selectRow(id) {
+  state.selectedId = id;
+  state.mapCardClosed = false;
+  const it = getActivePool().find(x => x.id === id);
+  renderLegend();
+  renderTableOnly();
+  focusItemOnMap(it);
+}
+
+function getItemTier(it) {
+  if (state.mode === "olympic") return it.olyTier;
+  if (state.mode === "helperDual") return it.hdTier;
+  if (state.mode === "helper") return it.helperTier;
+  if (state.mode === "schoolOnly") return it.schoolTier;
+  return it.dualTier;
+}
+
+function getItemBadge(it) {
+  if (state.mode === "olympic") return it.olyBadge;
+  if (state.mode === "helperDual") return it.hdBadge;
+  if (state.mode === "helper") return it.helperBadge;
+  if (state.mode === "schoolOnly") return it.schoolBadge;
+  return it.dualBadge;
+}
+
+function getItemRank(it) {
+  if (state.mode === "olympic") return it.olyRank;
+  if (state.mode === "helperDual") return it.hdRank;
+  if (state.mode === "helper") return it.helperRank;
+  if (state.mode === "schoolOnly") return it.schoolRank;
+  return it.dualRank;
+}
+
+function updateStarPillCount() {
+  const pool = getActivePool();
+  const inModePool = state.mode === "dual" ? pool.filter(x => x.inDual) : pool;
+  const starCnt = inModePool.filter(isItemStarred).length;
+  const followCnt = inModePool.filter(x => ["ask", "viewed", "top"].includes(getItemStatus(x))).length;
+  document.querySelectorAll("#tierFilters .pill-btn").forEach(btn => {
+    const oc = btn.getAttribute("onclick") || "";
+    if (oc.includes("'STAR'")) {
+      btn.textContent = starCnt > 0 ? `⭐已收藏 (${starCnt})` : "⭐已收藏";
+    } else if (oc.includes("'FOLLOW'")) {
+      btn.textContent = followCnt > 0 ? `📞跟进中 (${followCnt})` : "📞待约看/重点谈";
+    }
+  });
+}
+
+function escapeHtmlAttr(str) {
+  return String(str || "")
+    .replace(/&/g, "&amp;")
+    .replace(/"/g, "&quot;")
+    .replace(/</g, "&lt;")
+    .replace(/>/g, "&gt;");
+}
+
+function cycleItemStatus(starKey, btn, ev) {
+  ev.stopPropagation();
+  const entry = getCollabEntry(starKey);
+  const idx = STATUS_CYCLE.indexOf(entry.status || "");
+  const next = STATUS_CYCLE[(idx + 1) % STATUS_CYCLE.length];
+  entry.status = next;
+  const meta = STATUS_META[next] || STATUS_META[""];
+  btn.className = "status-pill" + (meta.cls ? " " + meta.cls : "");
+  btn.textContent = meta.label;
+  const tr = btn.closest("tr");
+  if (tr) tr.classList.toggle("row-pass", next === "pass");
+  updateStarPillCount();
+  pushCloudFieldNow(starKey, "status", next, false);
+  if (state.tier === "FOLLOW") renderAll();
+}
+
+function getFilteredRows() {
+  const pool = getActivePool();
+  const cap = (state.mode === "olympic" || state.mode === "helper" || state.mode === "helperDual") ? 33000 : 30000;
+  return pool.filter(it => {
+    if (state.mode === "dual" && !it.inDual) return false;
+    const itemTier = getItemTier(it);
+    if (state.tier === "ALL_MAIN" && it.rent > cap) return false;
+    if (state.tier === "STAR" && !isItemStarred(it)) return false;
+    if (state.tier === "FOLLOW" && !["ask", "viewed", "top"].includes(getItemStatus(it))) return false;
+    if (!["ALL_MAIN", "STAR", "FOLLOW"].includes(state.tier) && itemTier !== state.tier) return false;
+    if (state.zone !== "ALL" && it.zone !== state.zone) return false;
+    if (it.age > state.maxAge) return false;
+    if (state.q) {
+      const hay = (it.name + " " + it.addr + " " + it.stopName + " " + it.schoolDesc + " " + (it.helperType || "") + " " + (it.wkDesc || "") + " " + it.agency + " " + getItemNote(it)).toLowerCase();
+      if (!hay.includes(state.q.toLowerCase())) return false;
+    }
+    return true;
+  }).sort((a, b) => {
+    const rkA = getItemRank(a);
+    const rkB = getItemRank(b);
+    if (state.sort === "mtr_asc") return (a.mtrWalk || 99) - (b.mtrWalk || 99) || (a.rent + a.busFee) - (b.rent + b.busFee);
+    if (state.sort === "rent_asc") return a.rent - b.rent || (a.rent + a.busFee) - (b.rent + b.busFee) || rkA - rkB;
+    if (state.sort === "total_asc") return (a.rent + a.busFee) - (b.rent + b.busFee) || a.rent - b.rent || rkA - rkB;
+    if (state.sort === "school_asc") return a.schoolMins - b.schoolMins || (a.rent + a.busFee) - (b.rent + b.busFee);
+    if (state.sort === "wk_asc") return (a.wkMins || 99) - (b.wkMins || 99) || (a.rent + a.busFee) - (b.rent + b.busFee);
+    if (state.sort === "age_asc") return a.age - b.age || (a.rent + a.busFee) - (b.rent + b.busFee);
+    if (state.sort === "size_desc") return b.size - a.size || (a.rent + a.busFee) - (b.rent + b.busFee);
+    return rkA - rkB;
+  });
+}
+
+function renderTableOnly() {
+  visibleRows = getFilteredRows();
+  updateStarPillCount();
+  document.getElementById("countLabel").textContent = `当前筛选共 ${visibleRows.length} 套真盘`;
+
+  const tbody = document.getElementById("listingBody");
+  tbody.innerHTML = visibleRows.map(it => {
+    const itemTier = getItemTier(it);
+    const badgeTxt = getItemBadge(it);
+    const ageHtml = it.age <= 10 ? `<span class="tag tag-new">${it.age === 0 ? "0年全新" : it.age + "年新"}</span>` : `${it.age}年`;
+    const totalCost = it.rent + it.busFee;
+    const totalStr = it.busFee > 0 ? `总账 $${totalCost.toLocaleString()} (含校车)` : `总账 $${totalCost.toLocaleString()} ($0校车)`;
+    const rt = BUS_ROUTES[it.routeId] || BUS_ROUTES.CW;
+    const agClass = it.portal === "中原地产" ? "ag-centa" : "ag-28hse";
+    const isSel = it.id === state.selectedId ? "selected-row" : "";
+    const checked = isItemStarred(it) ? "checked" : "";
+    const starKey = getStarKey(it);
+    const stVal = getItemStatus(it);
+    const stMeta = STATUS_META[stVal] || STATUS_META[""];
+    const passCls = stVal === "pass" ? "row-pass" : "";
+    const noteVal = getItemNote(it);
+    const noteCls = noteVal.trim() ? "has-note" : "";
+    const unitRent = Math.round(it.rent / it.size);
+
+    let middleCols = "";
+    if (state.mode === "olympic" || state.mode === "helperDual") {
+      middleCols = `
+        <td class="commute-line">
+          <div style="font-weight:700;color:#0f172a;">${it.helperType}</div>
+        </td>
+        <td class="commute-line">
+          <div><span class="route-dot" style="background:${rt.color};"></span>${it.schoolDesc}</div>
+        </td>
+        <td class="commute-line">${it.wkDesc}</td>
+      `;
+    } else if (state.mode === "helper") {
+      middleCols = `
+        <td class="commute-line">
+          <div style="font-weight:700;color:#0f172a;">${it.helperType}</div>
+          <div class="estate-sub">${itemTier === "S" ? "原生独立空间·主雇互不打扰" : (itemTier === "C" ? "传统大梗厨·看房确认隔间位" : "独立有窗第3房·合规舒适")}</div>
+        </td>
+        <td class="commute-line">
+          <div><span class="route-dot" style="background:${rt.color};"></span><strong>${rt.name}</strong>（约${it.schoolMins}分到校）</div>
+          <div>${it.schoolDesc}</div>
+        </td>
+      `;
+    } else if (state.mode === "schoolOnly") {
+      middleCols = `
+        <td class="commute-line">
+          <div><span class="route-dot" style="background:${rt.color};"></span><strong>${rt.name}</strong></div>
+          <div class="estate-sub">${it.busFee > 0 ? `校车费 HK$${it.busFee.toLocaleString()}/月` : "免校车费"} · 门到校约 <strong>${it.schoolMins}分钟</strong></div>
+        </td>
+        <td class="commute-line">${it.schoolDesc}</td>
+      `;
+    } else {
+      middleCols = `
+        <td class="commute-line">
+          <div><span class="route-dot" style="background:${rt.color};"></span>${it.schoolDesc}</div>
+        </td>
+        <td class="commute-line">${it.wkDesc}</td>
+      `;
+    }
+
+    return `
+      <tr id="row-${it.id}" class="tier-${itemTier} ${isSel} ${passCls}" onclick="selectRow('${it.id}')">
+        <td class="star-col" style="vertical-align:middle;" onclick="event.stopPropagation()">
+          <input type="checkbox" class="star-chk" data-starkey="${escapeHtmlAttr(starKey)}" ${checked} title="跨方案+多人实时同步收藏" />
+        </td>
+        <td>
+          <div class="estate-title">
+            <span class="tag tag-${itemTier}">${badgeTxt}</span>
+            ${it.mtrWalk ? `<span class="tag" style="background:#ffedd5;color:#c2410c;border:1px solid #fdba74;">奥运站${it.mtrWalk}分</span>` : ""}
+            <span>${it.name}</span>
+          </div>
+          <div class="estate-sub">${it.addr}</div>
+          <div class="collab-inline-row" onclick="event.stopPropagation()">
+            <button type="button" class="status-pill ${stMeta.cls}" data-starkey="${escapeHtmlAttr(starKey)}" onclick="cycleItemStatus('${escapeHtmlAttr(starKey)}', this, event)" title="点击切换看房状态（全家人实时同步）">${stMeta.label}</button>
+            <input type="text" class="collab-note-inp ${noteCls}" data-starkey="${escapeHtmlAttr(starKey)}" value="${escapeHtmlAttr(noteVal)}" placeholder="📝 共享看房/议价备注..." />
+          </div>
+        </td>
+        <td>
+          <div style="font-weight:700;">${it.rooms} · ${it.size} 呎</div>
+          <div class="estate-sub">楼龄：${ageHtml} · @$${unitRent}/呎</div>
+        </td>
+        <td>
+          <div class="price-num">HK$${it.rent.toLocaleString()}</div>
+          <div class="price-sub">${totalStr}</div>
+        </td>
+        ${middleCols}
+        <td onclick="event.stopPropagation()">
+          <div class="agency-badge ${agClass}">${it.portal}</div>
+          <div class="estate-sub" style="margin-bottom:3px;">${it.agency}</div>
+          <div class="btn-group">
+            <a class="link-btn" href="${it.url}" target="_blank" rel="noopener noreferrer">看盘↗</a>
+            <button class="copy-btn" onclick="copyUrl('${it.url}', this, event)">复制</button>
+          </div>
+        </td>
+      </tr>
+    `;
+  }).join("");
+
+  tbody.querySelectorAll(".star-chk").forEach(chk => {
+    chk.addEventListener("change", e => {
+      const sk = e.target.getAttribute("data-starkey");
+      const flag = !!e.target.checked;
+      getCollabEntry(sk).starred = flag;
+      updateStarPillCount();
+      pushCloudFieldNow(sk, "starred", flag, false);
+      if (state.tier === "STAR") renderAll();
+    });
+  });
+
+  tbody.querySelectorAll(".collab-note-inp").forEach(inp => {
+    inp.addEventListener("input", e => {
+      const sk = e.target.getAttribute("data-starkey");
+      const val = e.target.value;
+      getCollabEntry(sk).note = val;
+      e.target.classList.toggle("has-note", !!val.trim());
+      scheduleDebouncedCloudField(sk, "note", val);
+    });
+    inp.addEventListener("blur", e => {
+      const sk = e.target.getAttribute("data-starkey");
+      const pKey = `${sk}::note`;
+      if (pKey in PENDING_TIMERS || pKey in PENDING_FIELD_VALS) {
+        pushCloudFieldNow(sk, "note", e.target.value, true);
+      }
+    });
+  });
+}
+
+function renderAll() {
+  renderTableOnly();
+  renderLegend();
+  drawMap();
+}
+
+document.getElementById("searchInput").addEventListener("input", e => {
+  state.q = e.target.value.trim();
+  renderAll();
+});
+
+document.getElementById("sortSelect").addEventListener("change", e => {
+  state.sort = e.target.value;
+  savePersonalViewPrefs();
+  renderAll();
+});
+
+window.addEventListener("resize", resizeCanvas);
+
+// Init Personal View & Cloud Sync
+document.getElementById("tabOlympic").classList.toggle("active", state.mode === "olympic");
+document.getElementById("tabHelperDual").classList.toggle("active", state.mode === "helperDual");
+document.getElementById("tabHelper").classList.toggle("active", state.mode === "helper");
+document.getElementById("tabSchoolOnly").classList.toggle("active", state.mode === "schoolOnly");
+document.getElementById("tabDual").classList.toggle("active", state.mode === "dual");
+if (savedView.leftPaneW) document.getElementById("leftMapPane").style.width = savedView.leftPaneW;
+if (savedView.mapH) document.getElementById("canvasWrap").style.height = savedView.mapH;
+
+buildModeControls();
+if (savedView.sort) {
+  state.sort = savedView.sort;
+  document.getElementById("sortSelect").value = savedView.sort;
+}
+{
+  const initFirst = getFilteredRows()[0];
+  if (initFirst) state.selectedId = initFirst.id;
+}
+renderTableOnly();
+renderLegend();
+setTimeout(() => {
+  resizeCanvas();
+  zoomPreset(state.mode === "olympic" ? "olympic" : ((state.mode === "helperDual" || state.mode === "dual") ? "core" : "all"));
+}, 30);
+
+initCloudApp();
+</script>
+</body>
+</html>
