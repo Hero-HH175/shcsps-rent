@@ -3,7 +3,7 @@
 <head>
 <meta charset="UTF-8" />
 <meta name="viewport" content="width=device-width, initial-scale=1.0, minimum-scale=0.15, maximum-scale=5.0, user-scalable=yes" />
-<title>嘉诺撒圣心私立部 · 在租房源严选与校车地图系统（多人实时云协同版 V13.0）</title>
+<title>嘉诺撒圣心私立部 · 在租房源严选与校车地图系统（多人实时云协同版 V16.0）</title>
 <style>
   :root {
     --bg: #f1f5f9;
@@ -618,15 +618,138 @@
     top: 0;
     z-index: 6;
     background: #f1f5f9;
-    color: var(--sub);
-    font-weight: 700;
-    font-size: 10.4px;
-    line-height: 1.25;
+    color: var(--ink);
+    font-weight: 800;
+    font-size: 10.3px;
+    line-height: 1.22;
     text-align: left;
-    padding: 6.5px 5px;
+    padding: 5px 4px 6px;
     box-shadow: inset 0 -2px 0 var(--border-strong);
     white-space: normal;
     word-break: break-word;
+    vertical-align: bottom;
+  }
+
+  .th-label {
+    display: block;
+    margin-bottom: 3px;
+    font-weight: 800;
+    color: var(--ink);
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+  }
+
+  .th-sel {
+    display: block;
+    width: 100%;
+    max-width: 100%;
+    min-width: 0;
+    font-size: 9.6px;
+    font-weight: 600;
+    padding: 2px 2px;
+    border: 1px solid var(--border-strong);
+    border-radius: 4px;
+    background: #ffffff;
+    color: var(--sub);
+    cursor: pointer;
+    outline: none;
+  }
+
+  .th-sel:hover {
+    border-color: var(--blue);
+  }
+
+  .th-sel.active-filter {
+    background: #dbeafe;
+    border-color: #2563eb;
+    color: #1e40af;
+    font-weight: 800;
+  }
+
+  .star-col {
+    width: 30px;
+    padding-left: 2px !important;
+    padding-right: 2px !important;
+    text-align: center !important;
+  }
+
+  thead th.star-th-toggle {
+    cursor: pointer;
+    user-select: none;
+    vertical-align: middle;
+    text-align: center !important;
+    transition: all 0.14s ease;
+    background: #e2e8f0;
+  }
+
+  thead th.star-th-toggle:hover {
+    background: #dbeafe;
+    color: var(--blue);
+  }
+
+  thead th.star-th-toggle.star-th-active {
+    background: #f59e0b !important;
+    color: #ffffff !important;
+    box-shadow: inset 0 -2px 0 #b45309;
+  }
+
+  .star-th-inner {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    gap: 1px;
+    line-height: 1.1;
+    font-size: 10.5px;
+    font-weight: 900;
+  }
+
+  .scheme-pills-wrap {
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 2.5px;
+  }
+
+  .scheme-chip {
+    display: inline-flex;
+    align-items: center;
+    font-size: 9.2px;
+    font-weight: 700;
+    padding: 1px 4.5px;
+    border-radius: 3.5px;
+    cursor: pointer;
+    line-height: 1.22;
+    border: 1px solid transparent;
+    transition: transform 0.1s, box-shadow 0.1s;
+  }
+
+  .scheme-chip:hover {
+    transform: translateY(-0.5px);
+    box-shadow: 0 1px 3px rgba(15, 23, 42, 0.14);
+  }
+
+  .scheme-chip.is-cur-mode {
+    outline: 1.5px solid #0f172a;
+    font-weight: 900;
+  }
+
+  .sc-olympic { background: #ffedd5; color: #c2410c; border-color: #fdba74; }
+  .sc-helperDual { background: #dbeafe; color: #1d4ed8; border-color: #93c5fd; }
+  .sc-helper { background: #dcfce7; color: #15803d; border-color: #86efac; }
+  .sc-schoolOnly { background: #f3e8ff; color: #6d28d9; border-color: #d8b4fe; }
+  .sc-dual { background: #e0f2fe; color: #0369a1; border-color: #7dd3fc; }
+
+  .multi-scheme-count {
+    font-size: 9px;
+    font-weight: 800;
+    color: #b45309;
+    background: #fef3c7;
+    border: 1px solid #fcd34d;
+    padding: 0.5px 4px;
+    border-radius: 3px;
+    margin-bottom: 1px;
   }
 
   tbody tr {
@@ -753,35 +876,35 @@
     text-decoration: none;
     background: var(--blue);
     color: #ffffff;
-    font-size: 9.8px;
+    font-size: 9.3px;
     font-weight: 700;
-    padding: 2px 4.5px;
+    padding: 2px 4px;
     border-radius: 4px;
-    line-height: 1.25;
+    line-height: 1.22;
   }
 
   .copy-btn {
     border: 1px solid var(--border-strong);
     background: #ffffff;
     color: var(--sub);
-    font-size: 9.5px;
+    font-size: 9.2px;
     font-weight: 600;
-    padding: 1.5px 4px;
+    padding: 1.5px 3.5px;
     border-radius: 4px;
     cursor: pointer;
-    line-height: 1.25;
+    line-height: 1.22;
   }
 
   .del-btn {
     border: 1px solid #fca5a5;
     background: #fff1f2;
     color: #be123c;
-    font-size: 9.5px;
+    font-size: 9.2px;
     font-weight: 700;
-    padding: 1.5px 4.5px;
+    padding: 1.5px 3.5px;
     border-radius: 4px;
     cursor: pointer;
-    line-height: 1.25;
+    line-height: 1.22;
     transition: all 0.12s;
   }
 
@@ -1226,7 +1349,7 @@ window.__SUPABASE_CONFIG__ = {
     <div class="hero-top-line">
       <h1>嘉诺撒圣心学校私立部（坚道34号）· 全网在租房源严选与彩色校车地图系统</h1>
       <div class="hero-right-group">
-        <span class="hero-badge">V13.0 全网刷新 · 新盘高亮 · 五角星收藏 · 永久防丢记录</span>
+        <span class="hero-badge">V16.0 首行下拉筛选 · 入选方案透视 · 点「藏」看收藏</span>
         <button type="button" class="cloud-mini-btn" style="background:rgba(16,185,129,0.32);border-color:rgba(110,231,183,0.6);" onclick="refreshListingsFeed(true)" title="同步全网最新在租房源与下架状态">🔄 刷新房源</button>
         <span class="cloud-pill">
           <span class="cloud-dot syncing" id="cloudDot"></span>
@@ -1291,37 +1414,21 @@ window.__SUPABASE_CONFIG__ = {
     <div class="insight-banner" id="modeInsight"></div>
   </div>
 
-  <!-- Collapsible Section 2: Filters & Always-accessible Search/Sort -->
+  <!-- Compact Single-Line Search & Refresh Utility Bar (All Filters Now in Table First Row!) -->
   <div class="controls" id="controlsWrap">
     <div class="controls-topbar">
       <div style="display:flex;align-items:center;gap:8px;flex-wrap:wrap;">
-        <span class="collapse-title">筛选与搜索</span>
-        <input type="text" id="searchInput" class="search-input" placeholder="搜索屋苑、街道、校车站（如：维港湾、扬海）..." />
+        <span class="collapse-title">快速检索</span>
+        <input type="text" id="searchInput" class="search-input" placeholder="输入屋苑、街道、备注关键词..." />
         <button type="button" class="refresh-btn" id="refreshFeedBtn" onclick="refreshListingsFeed(true)">🔄 刷新房源</button>
-        <span class="feed-meta-badge" id="feedUpdatedBadge">全网房源库已就绪</span>
+        <span class="feed-meta-badge" id="feedUpdatedBadge">默认按房租+校车总账升序 · 表头首行下拉即可筛选</span>
       </div>
       <div style="display:flex;align-items:center;gap:8px;flex-wrap:wrap;">
         <span class="result-summary" id="countLabel"></span>
-        <select id="sortSelect" class="sort-select"></select>
-        <button class="icon-toggle-btn" id="filterToggleBtn" type="button" onclick="toggleFilters()" title="收起/展开筛选条件">
-          <svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><polyline points="5 8 10 13 15 8"></polyline></svg>
-          <span id="filterBtnLabel">隐藏筛选</span>
-        </button>
+        <button type="button" class="ctrl-btn" id="resetFiltersBtn" style="display:none;background:#eff6ff;border-color:#2563eb;color:#1d4ed8;" onclick="resetAllHeaderFilters()">✕ 重置表头筛选</button>
       </div>
     </div>
     <div class="refresh-toast" id="refreshToast"></div>
-
-    <div class="filter-body" id="filterBody">
-      <div class="filter-row" id="tierFilters"></div>
-      <div class="filter-row" id="zoneFilters"></div>
-      <div class="filter-row" id="ageFilters">
-        <span class="filter-label">楼龄要求：</span>
-        <button class="pill-btn active" data-age="99" onclick="setAge(99, this)">不限楼龄（含30–46年实用大则）</button>
-        <button class="pill-btn" data-age="12" onclick="setAge(12, this)">≤ 12 年全新/半新盘</button>
-        <button class="pill-btn" data-age="28" onclick="setAge(28, this)">≤ 28 年会所屋苑</button>
-        <button class="pill-btn" data-age="40" onclick="setAge(40, this)">≤ 40 年传统名盘</button>
-      </div>
-    </div>
   </div>
 
   <!-- Main Left-Right Resizable Split Workspace -->
@@ -2604,7 +2711,7 @@ function getActivePool() {
 // ==================== 4. 状态管理 + 永久防丢收藏 + Supabase 多人实时云协同引擎 ====================
 const APP_ID = "shcsps-rent";
 const SHARED_NS_PREFIX = "shcsps_rent::";
-const SCHEMA_VER = 13;
+const SCHEMA_VER = 16;
 const CLOUD_PASS_KEY = `collab_pass_${APP_ID}_v1`; // NEVER bump _v1 so saved login persists across updates
 const CLOUD_VIEW_KEY = `collab_view_${APP_ID}_v1`;
 const CLOUD_ROWS_CACHE_KEY = `collab_rows_cache_${APP_ID}_v1`; // NEVER bump _v1 so offline cache persists
@@ -2758,16 +2865,61 @@ const savedView = loadPersonalViewPrefs();
 
 let state = {
   mode: savedView.mode || "olympic", // 'olympic' | 'helperDual' | 'helper' | 'schoolOnly' | 'dual'
+  onlyStarred: false, // Toggled by clicking "藏" in table first row!
+  schemeFilter: "ALL", // Filter by multi-scheme overlap or specific scheme!
   tier: "ALL_MAIN",
   zone: "ALL",
+  roomFilter: "ALL",
   maxAge: 99,
+  customCap: 0, // 0 = default mode cap (33k or 30k)
+  helperFilter: "ALL",
+  routeFilter: "ALL",
+  maxSchoolMins: 99,
+  maxWkMins: 99,
+  portalFilter: "ALL",
   q: "",
-  sort: savedView.sort || "total_asc",
+  sort: "total_asc", // Always default to Rent + School Bus Fee ascending!
   activeRoute: null,
   selectedId: "oly-SWE300",
   mapCardMinimized: false,
   mapCardClosed: false
 };
+
+const SCHEME_DEFS = [
+  { mode: "olympic", short: "方案五·奥运", cls: "sc-olympic", check: sk => OLYMPIC_LISTINGS.some(x => getStarKey(x) === sk) },
+  { mode: "helperDual", short: "方案四·三核", cls: "sc-helperDual", check: sk => HELPER_DUAL_LISTINGS.some(x => getStarKey(x) === sk) },
+  { mode: "helper", short: "方案三·菲佣", cls: "sc-helper", check: sk => HELPER_LISTINGS.some(x => getStarKey(x) === sk) },
+  { mode: "schoolOnly", short: "方案二·陪读", cls: "sc-schoolOnly", check: sk => LISTINGS.some(x => getStarKey(x) === sk) },
+  { mode: "dual", short: "方案一·双核", cls: "sc-dual", check: sk => LISTINGS.some(x => x.inDual && getStarKey(x) === sk) }
+];
+
+function getItemSchemes(it) {
+  const sk = getStarKey(it);
+  return SCHEME_DEFS.filter(d => d.check(sk));
+}
+
+function jumpToScheme(targetMode, starKey, ev) {
+  if (ev) ev.stopPropagation();
+  if (state.mode !== targetMode) {
+    switchMode(targetMode);
+  }
+  // Locate target item in the new pool (even if rent > cap, lift cap if needed)
+  const pool = getActivePool();
+  const target = pool.find(x => getStarKey(x) === starKey);
+  if (target) {
+    const defCap = (targetMode === "olympic" || targetMode === "helper" || targetMode === "helperDual") ? 33000 : 30000;
+    if (target.rent > defCap && state.customCap === 0) {
+      state.customCap = 99999;
+    }
+    state.selectedId = target.id;
+    renderAll();
+    focusItemOnMap(target);
+    setTimeout(() => {
+      const rowEl = document.getElementById("row-" + target.id);
+      if (rowEl) rowEl.scrollIntoView({ behavior: "smooth", block: "nearest" });
+    }, 40);
+  }
+}
 
 function setCloudDotState(kind, txt) {
   const dot = document.getElementById("cloudDot");
@@ -3591,7 +3743,7 @@ function drawFivePointStar(ctx, cx, cy, spikes, outerR, innerR) {
   ctx.closePath();
 }
 
-  // 1) Draw unstarred non-selected Property Pins as circles
+  // 1) Draw unstarred non-selected Property Pins as compact circles
   visibleRows.forEach(it => {
     if (it.id === state.selectedId || isItemStarred(it)) return;
     const p = project(it.lng, it.lat);
@@ -3599,28 +3751,23 @@ function drawFivePointStar(ctx, cx, cy, spikes, outerR, innerR) {
     ctx.save();
     ctx.fillStyle = rtColor;
     ctx.strokeStyle = "#ffffff";
-    ctx.lineWidth = 1.8;
+    ctx.lineWidth = 1.4;
     ctx.beginPath();
-    ctx.arc(p.x, p.y, 5.5, 0, Math.PI * 2);
+    ctx.arc(p.x, p.y, 4.2, 0, Math.PI * 2);
     ctx.fill();
     ctx.stroke();
     ctx.restore();
   });
 
-  // 2) Draw ALL Starred Property Pins on top as Five-Pointed Stars ★!
+  // 2) Draw ALL Starred Property Pins on top as delicate 1/4-size Five-Pointed Stars ★!
   visibleRows.forEach(it => {
     if (it.id === state.selectedId || !isItemStarred(it)) return;
     const p = project(it.lng, it.lat);
     ctx.save();
-    ctx.fillStyle = "rgba(250, 204, 21, 0.34)";
-    ctx.beginPath();
-    ctx.arc(p.x, p.y, 12.5, 0, Math.PI * 2);
-    ctx.fill();
-
     ctx.fillStyle = "#facc15";
     ctx.strokeStyle = "#b91c1c";
-    ctx.lineWidth = 1.8;
-    drawFivePointStar(ctx, p.x, p.y, 5, 9.8, 4.4);
+    ctx.lineWidth = 1.0;
+    drawFivePointStar(ctx, p.x, p.y, 5, 4.8, 2.1);
     ctx.fill();
     ctx.stroke();
     ctx.restore();
@@ -3672,27 +3819,27 @@ function drawFivePointStar(ctx, cx, cy, spikes, outerR, innerR) {
     ctx.stroke();
     ctx.restore();
 
-    // Outer halo + Star (if starred) or Circle (if unstarred)
+    // Outer halo + 1/4-size Star (if starred) or Circle (if unstarred)
     ctx.save();
     const selStarred = isItemStarred(selectedItem);
-    ctx.fillStyle = selStarred ? "rgba(250, 204, 21, 0.42)" : "rgba(37, 99, 235, 0.22)";
+    ctx.fillStyle = selStarred ? "rgba(250, 204, 21, 0.32)" : "rgba(37, 99, 235, 0.20)";
     ctx.beginPath();
-    ctx.arc(pSel.x, pSel.y, 17, 0, Math.PI * 2);
+    ctx.arc(pSel.x, pSel.y, selStarred ? 8.5 : 10, 0, Math.PI * 2);
     ctx.fill();
 
     if (selStarred) {
       ctx.fillStyle = "#facc15";
       ctx.strokeStyle = "#1d4ed8";
-      ctx.lineWidth = 2.6;
-      drawFivePointStar(ctx, pSel.x, pSel.y, 5, 12.2, 5.4);
+      ctx.lineWidth = 1.3;
+      drawFivePointStar(ctx, pSel.x, pSel.y, 5, 6.0, 2.6);
       ctx.fill();
       ctx.stroke();
     } else {
       ctx.fillStyle = "#1d4ed8";
       ctx.strokeStyle = "#fde047";
-      ctx.lineWidth = 2.8;
+      ctx.lineWidth = 2.2;
       ctx.beginPath();
-      ctx.arc(pSel.x, pSel.y, 8, 0, Math.PI * 2);
+      ctx.arc(pSel.x, pSel.y, 6, 0, Math.PI * 2);
       ctx.fill();
       ctx.stroke();
     }
@@ -3940,10 +4087,25 @@ function toggleRoute(rid) {
   drawMap();
 }
 
-function switchMode(mode) {
-  state.mode = mode;
+function resetFilterStateForMode() {
+  state.onlyStarred = false;
+  state.schemeFilter = "ALL";
   state.tier = "ALL_MAIN";
   state.zone = "ALL";
+  state.roomFilter = "ALL";
+  state.maxAge = 99;
+  state.customCap = 0;
+  state.helperFilter = "ALL";
+  state.routeFilter = "ALL";
+  state.maxSchoolMins = 99;
+  state.maxWkMins = 99;
+  state.portalFilter = "ALL";
+  state.sort = "total_asc";
+}
+
+function switchMode(mode) {
+  state.mode = mode;
+  resetFilterStateForMode();
   state.activeRoute = null;
   state.mapCardClosed = false;
   document.getElementById("tabOlympic").classList.toggle("active", mode === "olympic");
@@ -3967,252 +4129,435 @@ function switchMode(mode) {
   renderAll();
 }
 
+function toggleHeaderStarFilter() {
+  state.onlyStarred = !state.onlyStarred;
+  syncHeaderControlsUI();
+  renderAll();
+}
+
+function resetAllHeaderFilters() {
+  resetFilterStateForMode();
+  state.q = "";
+  const si = document.getElementById("searchInput");
+  if (si) si.value = "";
+  buildModeControls();
+  renderAll();
+}
+
+function onHeaderSelectChange(kind, val) {
+  if (kind === "zoneTier") {
+    if (val === "ALL") {
+      state.zone = "ALL";
+      state.tier = "ALL_MAIN";
+    } else if (val.startsWith("Z:")) {
+      state.zone = val.slice(2);
+      state.tier = "ALL_MAIN";
+    } else if (val.startsWith("T:")) {
+      state.tier = val.slice(2);
+      state.zone = "ALL";
+    }
+  } else if (kind === "roomAge") {
+    if (val === "ALL") {
+      state.roomFilter = "ALL";
+      state.maxAge = 99;
+    } else if (val.startsWith("R:")) {
+      state.roomFilter = val.slice(2);
+      state.maxAge = 99;
+    } else if (val.startsWith("A:")) {
+      state.maxAge = parseInt(val.slice(2), 10) || 99;
+      state.roomFilter = "ALL";
+    }
+  } else if (kind === "priceSort") {
+    if (val.startsWith("SORT:")) {
+      state.sort = val.slice(5);
+    } else if (val.startsWith("CAP:")) {
+      state.customCap = parseInt(val.slice(4), 10) || 0;
+    }
+  } else if (kind === "helper") {
+    state.helperFilter = val;
+  } else if (kind === "route") {
+    state.routeFilter = val;
+  } else if (kind === "school") {
+    if (val === "ALL") {
+      state.maxSchoolMins = 99;
+      state.routeFilter = "ALL";
+    } else if (val.startsWith("M:")) {
+      state.maxSchoolMins = parseInt(val.slice(2), 10) || 99;
+      state.routeFilter = "ALL";
+    } else if (val.startsWith("RT:")) {
+      state.routeFilter = val.slice(3);
+      state.maxSchoolMins = 99;
+    }
+  } else if (kind === "scheme") {
+    state.schemeFilter = val;
+  } else if (kind === "wk") {
+    state.maxWkMins = val === "ALL" ? 99 : (parseInt(val, 10) || 99);
+  } else if (kind === "portal") {
+    if (val === "TRASH") {
+      state.tier = "TRASH";
+      state.portalFilter = "ALL";
+    } else {
+      if (state.tier === "TRASH") state.tier = "ALL_MAIN";
+      state.portalFilter = val;
+    }
+  }
+  syncHeaderControlsUI();
+  renderAll();
+}
+
+function syncHeaderControlsUI() {
+  const thStar = document.getElementById("thStarToggle");
+  const thStarIcon = document.getElementById("thStarIcon");
+  if (thStar) thStar.classList.toggle("star-th-active", !!state.onlyStarred);
+  if (thStarIcon) thStarIcon.textContent = state.onlyStarred ? "★" : "☆";
+
+  document.querySelectorAll("#tableHead .th-sel").forEach(sel => {
+    const id = sel.id;
+    let isAct = false;
+    if (id === "hfPriceSort") {
+      isAct = state.sort !== "total_asc" || state.customCap !== 0;
+    } else {
+      isAct = sel.value !== "ALL";
+    }
+    sel.classList.toggle("active-filter", isAct);
+  });
+
+  const anyFilter = state.onlyStarred || state.schemeFilter !== "ALL" || state.tier !== "ALL_MAIN" || state.zone !== "ALL" ||
+    state.roomFilter !== "ALL" || state.maxAge !== 99 || state.customCap !== 0 ||
+    state.helperFilter !== "ALL" || state.routeFilter !== "ALL" ||
+    state.maxSchoolMins !== 99 || state.maxWkMins !== 99 || state.portalFilter !== "ALL" || !!state.q;
+  const rBtn = document.getElementById("resetFiltersBtn");
+  if (rBtn) rBtn.style.display = anyFilter ? "inline-flex" : "none";
+}
+
 function buildModeControls() {
   const insight = document.getElementById("modeInsight");
-  const tierBox = document.getElementById("tierFilters");
-  const zoneBox = document.getElementById("zoneFilters");
-  const sortSel = document.getElementById("sortSelect");
+
+  const starThHtml = `
+    <th class="star-col star-th-toggle ${state.onlyStarred ? "star-th-active" : ""}" id="thStarToggle" onclick="toggleHeaderStarFilter()" title="点击只显示收藏项，再次点击取消并恢复全部">
+      <div class="star-th-inner">
+        <span id="thStarIcon">${state.onlyStarred ? "★" : "☆"}</span>
+        <span>藏</span>
+      </div>
+    </th>
+  `;
+
+  const schemeSelHtml = `
+    <span class="th-label">入选方案</span>
+    <select id="hfScheme" class="th-sel" onclick="event.stopPropagation()" onchange="onHeaderSelectChange('scheme', this.value)">
+      <option value="ALL">全部方案</option>
+      <option value="MULTI2">★ 跨≥2个方案重合盘</option>
+      <option value="MULTI3">🔥 跨≥3个方案全能盘</option>
+      <optgroup label="── 同时入选某方案 ──">
+        <option value="M:olympic">含 方案五(奥运)</option>
+        <option value="M:helperDual">含 方案四(三核)</option>
+        <option value="M:helper">含 方案三(菲佣)</option>
+        <option value="M:schoolOnly">含 方案二(陪读)</option>
+        <option value="M:dual">含 方案一(双核)</option>
+      </optgroup>
+    </select>
+  `;
+
+  const roomAgeSelHtml = `
+    <span class="th-label">户型·面积·楼龄</span>
+    <select id="hfRoomAge" class="th-sel" onclick="event.stopPropagation()" onchange="onHeaderSelectChange('roomAge', this.value)">
+      <option value="ALL">全部户型/楼龄</option>
+      <optgroup label="── 按户型筛选 ──">
+        <option value="R:3BR">正3房 / 3房套</option>
+        <option value="R:MAID">带原生工人/储物室</option>
+        <option value="R:BIG2">大两房 (≥500呎)</option>
+        <option value="R:2BR">全部两房</option>
+      </optgroup>
+      <optgroup label="── 按楼龄上限 ──">
+        <option value="A:8">≤ 8 年全新/次新</option>
+        <option value="A:18">≤ 18 年半新楼</option>
+        <option value="A:28">≤ 28 年会所屋苑</option>
+        <option value="A:40">≤ 40 年传统名盘</option>
+      </optgroup>
+    </select>
+  `;
+
+  const mtrSortOpt = state.mode === "olympic" ? `<option value="SORT:mtr_asc">排序: 距奥运站近→远</option>` : "";
+  const wkSortOpt = (state.mode === "olympic" || state.mode === "helperDual" || state.mode === "dual")
+    ? `<option value="SORT:wk_asc">排序: 去西九龙快→慢</option>` : "";
+  const defaultCapTxt = (state.mode === "olympic" || state.mode === "helper" || state.mode === "helperDual") ? "3.3万" : "3万";
+
+  const priceSortSelHtml = `
+    <span class="th-label">月租 / 总账 ↑</span>
+    <select id="hfPriceSort" class="th-sel" onclick="event.stopPropagation()" onchange="onHeaderSelectChange('priceSort', this.value)">
+      <option value="SORT:total_asc" selected>总账低→高(默认)</option>
+      <optgroup label="── 切换排序方式 ──">
+        <option value="SORT:rent_asc">净月租: 低→高</option>
+        <option value="SORT:rank">推荐度: 首选置顶</option>
+        ${mtrSortOpt}
+        <option value="SORT:school_asc">到校时间: 快→慢</option>
+        ${wkSortOpt}
+        <option value="SORT:age_asc">楼龄: 新→旧</option>
+        <option value="SORT:size_desc">面积: 大→小</option>
+      </optgroup>
+      <optgroup label="── 按月租上限筛选 ──">
+        <option value="CAP:0">默认上限 (≤${defaultCapTxt})</option>
+        <option value="CAP:26000">月租 ≤ $26,000</option>
+        <option value="CAP:28000">月租 ≤ $28,000</option>
+        <option value="CAP:30000">月租 ≤ $30,000</option>
+        <option value="CAP:33000">月租 ≤ $33,000</option>
+        <option value="CAP:99999">不限 (含$35k+议价盘)</option>
+      </optgroup>
+    </select>
+  `;
+
+  const helperSelHtml = `
+    <span class="th-label">菲佣居住安置</span>
+    <select id="hfHelper" class="th-sel" onclick="event.stopPropagation()" onchange="onHeaderSelectChange('helper', this.value)">
+      <option value="ALL">全部安置方式</option>
+      <option value="3BR">独立第3房 (正3房)</option>
+      <option value="MAID">原生独立工人/储物房</option>
+      <option value="BIG2">大梗厨/高楼底2房</option>
+      <option value="STD2">标准2房 (子母床)</option>
+    </select>
+  `;
+
+  const schoolSelHtml = (labelTxt) => `
+    <span class="th-label">${labelTxt}</span>
+    <select id="hfSchool" class="th-sel" onclick="event.stopPropagation()" onchange="onHeaderSelectChange('school', this.value)">
+      <option value="ALL">全部耗时/校车线</option>
+      <optgroup label="── 门到校时间 ──">
+        <option value="M:10">≤ 10 分钟 (近校)</option>
+        <option value="M:18">≤ 18 分钟</option>
+        <option value="M:24">≤ 24 分钟</option>
+        <option value="M:30">≤ 30 分钟</option>
+      </optgroup>
+      <optgroup label="── 官方校车路线 ──">
+        <option value="RT:WALK">免校车纯步行 ($0)</option>
+        <option value="RT:CW">中上环/西营盘/香港站 ($1,120)</option>
+        <option value="RT:WEST">西区线 ($1,120–1,135)</option>
+        <option value="RT:ML">西半山线 ($1,120–1,295)</option>
+        <option value="RT:WC">湾仔/大坑/北角半山线</option>
+        <option value="RT:NP">北角/炮台山专线 ($1,375)</option>
+        <option value="RT:EAST">太古/康怡/嘉亨湾线</option>
+        <option value="RT:SOUTH">南区黄竹坑线</option>
+      </optgroup>
+    </select>
+  `;
+
+  const wkSelHtml = `
+    <span class="th-label">爸爸去西九龙→深圳</span>
+    <select id="hfWK" class="th-sel" onclick="event.stopPropagation()" onchange="onHeaderSelectChange('wk', this.value)">
+      <option value="ALL">全部通勤耗时</option>
+      <option value="13">≤ 13 分钟 (极速)</option>
+      <option value="18">≤ 18 分钟 (0换乘)</option>
+      <option value="22">≤ 22 分钟</option>
+      <option value="28">≤ 28 分钟</option>
+    </select>
+  `;
+
+  const portalSelHtml = `
+    <span class="th-label">中介与操作</span>
+    <select id="hfPortal" class="th-sel" onclick="event.stopPropagation()" onchange="onHeaderSelectChange('portal', this.value)">
+      <option value="ALL">全部在租来源</option>
+      <option value="中原地产">只看 中原地产</option>
+      <option value="28Hse">只看 28Hse</option>
+      <option value="TRASH" id="optTrashCount">🗑️ 已删回收站</option>
+    </select>
+  `;
 
   if (state.mode === "olympic") {
-    insight.innerHTML = `<strong>【方案五：奥运站地铁圈 · 带菲佣高性价比专版】深度实测结论：</strong>朋友推荐奥运站非常精准——① <strong>居住性价比吊打港岛</strong>：奥运站千禧大型旗舰屋苑（维港湾/柏景湾/帝柏海湾/君汇港/海桃湾/帝峰皇殿/港湾豪庭）全冷气天桥直通<strong>奥海城商场与港铁奥运站</strong>，<strong>$23k–$32.5k 就能租到 20–26 年会所大盘「正3房 / 3房1套」</strong>（如<strong>【维港湾 595呎3房1套 $31.8k】</strong>天桥5分钟进奥运站、<strong>【君汇港 20年541呎正3房 $32.5k】</strong>、<strong>【港湾豪庭 511呎正3房 $23k / 534呎3房1套 $28.5k】</strong>）；② <strong>爸爸深圳通勤全港第1快（9–13分钟到西九龙高铁站）</strong>：奥运站东涌线<strong>仅1站2分钟到九龙站</strong>（打车仅4分钟/$29）；③ <strong>女儿上圣心怎么走？</strong>圣心校车不过海，但<strong>第1条校车线（$1,120/月）专设「中环机铁香港站」站（7:18发车·8分钟上坚道）</strong>！由菲佣早晚陪女儿坐<strong>东涌线仅2站5分钟直达终点香港站</strong>交接校车（全程门到校仅18–24分钟，零淋雨！）。<em>注：奥运466–474呎标准2房厨房较小无法隔菲佣房，带菲佣强烈优先选下方「正3房/3房套」或议价上710呎「3房套+原生工人房」！</em>`;
-
-    tierBox.innerHTML = `
-      <span class="filter-label">菲佣户型：</span>
-      <button class="pill-btn active" onclick="setTier('ALL_MAIN', this)">全部 ≤$33,000 奥运严选真盘 (15套)</button>
-      <button class="pill-btn" onclick="setTier('B3', this)">★ 正3房 / 3房1套（6套·独立第3房住菲佣·最推荐！）</button>
-      <button class="pill-btn" onclick="setTier('C', this)">离地铁1–8分 505–556呎大2房+梗厨 (5套·14–22年半新)</button>
-      <button class="pill-btn" onclick="setTier('A', this)">奥海城上盖 466–474呎低价2房 (4套·$23k起·子母床)</button>
-      <button class="pill-btn" onclick="setTier('N', this)">必试砍价：$35k–$36.5k 上盖大3房套/710呎带工人房 (3套)</button>
-      <button class="pill-btn" onclick="setTier('STAR', this)">已收藏房源</button>
-      <button class="pill-btn" onclick="setTier('FOLLOW', this)">待约看/重点谈</button>
-      <button class="pill-btn" onclick="setTier('NEW_ONLY', this)">🔥新房源</button>
-      <button class="pill-btn" onclick="setTier('TRASH', this)">🗑️已删</button>
-    `;
-
-    zoneBox.innerHTML = `
-      <span class="filter-label">距奥运站：</span>
-      <button class="pill-btn active" onclick="setZone('ALL', this)">奥运圈全部屋苑</button>
-      <button class="pill-btn" onclick="setZone('奥运站上盖零距离(1-5分)', this)">上盖零距离 1–5分钟（海桃湾/帝柏海湾/帝峰皇殿）</button>
-      <button class="pill-btn" onclick="setZone('奥运站天桥直连(1-6分)', this)">冷气天桥直连 5–7分钟（维港湾/柏景湾/君汇港/奥柏）</button>
-      <button class="pill-btn" onclick="setZone('奥运海滨(穿梭巴+步8分)', this)">临海会所 7–8分钟（浪澄湾/凯帆轩）</button>
-      <button class="pill-btn" onclick="setZone('港湾豪庭(性价比3房)', this)">港湾豪庭 8–9分钟（$23k–$28.5k正3房性价比王）</button>
-    `;
-
-    sortSel.innerHTML = `
-      <option value="total_asc">排序：房租+校车总费用（从低到高·默认）</option>
-      <option value="mtr_asc">排序：离奥运地铁站步行最近（1→9分钟）</option>
-      <option value="rank">排序：带菲佣综合推荐度（3房套置顶）</option>
-      <option value="rent_asc">排序：挂牌月租（从低到高）</option>
-      <option value="age_asc">排序：楼龄（从新到旧）</option>
-      <option value="size_desc">排序：实用面积（从大到小）</option>
-    `;
+    insight.innerHTML = `<strong>【方案五：奥运站地铁圈 · 带菲佣高性价比专版】深度实测结论：</strong>朋友推荐奥运站非常精准——① <strong>居住性价比吊打港岛</strong>：奥运站千禧大型旗舰屋苑（维港湾/柏景湾/帝柏海湾/君汇港/海桃湾/帝峰皇殿/港湾豪庭）全冷气天桥直通<strong>奥海城商场与港铁奥运站</strong>，<strong>$23k–$32.5k 就能租到 20–26 年会所大盘「正3房 / 3房1套」</strong>（如<strong>【维港湾 595呎3房1套 $31.8k】</strong>天桥5分钟进奥运站、<strong>【君汇港 20年541呎正3房 $32.5k】</strong>、<strong>【港湾豪庭 511呎正3房 $23k / 534呎3房1套 $28.5k】</strong>）；② <strong>爸爸深圳通勤全港第1快（9–13分钟到西九龙高铁站）</strong>：奥运站东涌线<strong>仅1站2分钟到九龙站</strong>（打车仅4分钟/$29）；③ <strong>女儿上圣心怎么走？</strong>圣心校车不过海，但<strong>第1条校车线（$1,120/月）专设「中环机铁香港站」站（7:18发车·8分钟上坚道）</strong>！由菲佣早晚陪女儿坐<strong>东涌线仅2站5分钟直达终点香港站</strong>交接校车（全程门到校仅18–24分钟，零淋雨！）。`;
 
     document.getElementById("tableHead").innerHTML = `
       <tr>
-        <th class="star-col">藏</th>
-        <th style="width:18%;">奥运屋苑 / 距地铁时间</th>
-        <th style="width:12%;">户型·面积·楼龄</th>
-        <th style="width:11%;">月租 / 总账</th>
-        <th style="width:13%;">菲佣居住安置</th>
-        <th style="width:17%;">女儿去圣心(东涌线+校车)</th>
-        <th style="width:14%;">爸爸去西九龙→深圳</th>
-        <th style="width:11%;">中介与链接</th>
+        ${starThHtml}
+        <th style="width:16.5%;">
+          <span class="th-label">奥运屋苑 / 距地铁</span>
+          <select id="hfZoneTier" class="th-sel" onclick="event.stopPropagation()" onchange="onHeaderSelectChange('zoneTier', this.value)">
+            <option value="ALL">全部屋苑 (≤3.3万)</option>
+            <optgroup label="── 距奥运站步行距离 ──">
+              <option value="Z:奥运站上盖零距离(1-5分)">上盖零距离 1–5分钟</option>
+              <option value="Z:奥运站天桥直连(1-6分)">冷气天桥直连 5–7分钟</option>
+              <option value="Z:奥运海滨(穿梭巴+步8分)">临海会所 7–8分钟</option>
+              <option value="Z:港湾豪庭(性价比3房)">港湾豪庭 8–9分钟</option>
+            </optgroup>
+            <optgroup label="── 新盘 / 状态 / 梯队 ──">
+              <option value="T:NEW_ONLY">🔥 只看新房源</option>
+              <option value="T:FOLLOW">📞 待约看 / 重点谈</option>
+              <option value="T:B3">★ 正3房/3房套主力</option>
+              <option value="T:C">505–556呎大两房</option>
+              <option value="T:A">奥海城上盖低价两房</option>
+              <option value="T:N">必试砍价 ($35k+大3房)</option>
+            </optgroup>
+          </select>
+        </th>
+        <th style="width:9%;">${schemeSelHtml}</th>
+        <th style="width:11%;">${roomAgeSelHtml}</th>
+        <th style="width:10.5%;">${priceSortSelHtml}</th>
+        <th style="width:11.5%;">${helperSelHtml}</th>
+        <th style="width:14.5%;">${schoolSelHtml("女儿去圣心(东涌+校车)")}</th>
+        <th style="width:13%;">${wkSelHtml}</th>
+        <th style="width:10%;">${portalSelHtml}</th>
       </tr>
     `;
   } else if (state.mode === "helperDual") {
-    insight.innerHTML = `<strong>【方案四：带菲佣空间 + 女儿上圣心 + 爸爸每日深圳通勤（≤3.3万 · 三核终极推荐）】核心结论：</strong>同时叠加「菲佣房/正3房」与「西九龙站快速过海」后，港岛东（太古/北角/嘉亨湾）因去西九龙需38–45分钟被果断剔除，全场收敛出 <strong>4 组黄金真选</strong>：① <strong>半山近校+扶梯香港站0换乘总冠军：【福泽花园 721呎正3房 $31.5k】</strong>（走4分钟上学省$1,120校车费 + 顺扶梯香港站1站九龙站）与<strong>【罗便臣道44号 842呎 $32k】</strong>；② <strong>西隧970/970X零停站过海+低价正3房：【石塘咀中亚大楼 550呎60万新装3房 $24.8k】</strong>、<strong>【西营盘俊景阁 26年483呎3房 $23.8k】</strong>、<strong>【薄扶林道学士台 新鸿基649呎3房套 $33k】</strong>；③ <strong>上环名盘双0换乘：【荷李活华庭 27年616呎大梗厨 $31k】</strong>；④ <strong>唯一不牺牲新楼品质：【黄竹坑扬海 524呎 / 海盈山 546呎 原生2房+工人房 $32k–$33k】</strong>（仅爸爸多花9分钟换乘地铁）；此外<strong>强烈建议去砍价【般咸道学林雅轩 25年659呎3房套 叫$35k】与【校门隔壁恒龙阁 570呎3房套 叫$35k】</strong>，砍到3.3万即全场封神！`;
-
-    tierBox.innerHTML = `
-      <span class="filter-label">菲佣方案：</span>
-      <button class="pill-btn active" onclick="setTier('ALL_MAIN', this)">全部 ≤$33,000 三核严选真盘 (15套)</button>
-      <button class="pill-btn" onclick="setTier('B3', this)">正3房/3房套（7套·独立第3房给菲佣·最推荐）</button>
-      <button class="pill-btn" onclick="setTier('S', this)">1–4年全新楼原生「2房+独立工人房」(2套·港岛南岸)</button>
-      <button class="pill-btn" onclick="setTier('C', this)">504–842呎大梗厨两房(6套·近校/西隧口)</button>
-      <button class="pill-btn" onclick="setTier('N', this)">必试砍价：$35k极品三房/半新大两房(3套·试砍$33k)</button>
-      <button class="pill-btn" onclick="setTier('STAR', this)">已收藏房源</button>
-      <button class="pill-btn" onclick="setTier('FOLLOW', this)">待约看/重点谈</button>
-      <button class="pill-btn" onclick="setTier('NEW_ONLY', this)">🔥新房源</button>
-      <button class="pill-btn" onclick="setTier('TRASH', this)">🗑️已删</button>
-    `;
-
-    zoneBox.innerHTML = `
-      <span class="filter-label">通勤走廊：</span>
-      <button class="pill-btn active" onclick="setZone('ALL', this)">全部快速过海区</button>
-      <button class="pill-btn" onclick="setZone('西半山/中上环', this)">西半山 / 上环（步行到校 + 香港站1站/914）</button>
-      <button class="pill-btn" onclick="setZone('西营盘/石塘咀', this)">西营盘 / 石塘咀 / 港大（校车 + 970/970X零停站）</button>
-      <button class="pill-btn" onclick="setZone('黄竹坑上盖', this)">黄竹坑港岛南岸（1–4年新楼 + 门口校车）</button>
-      <button class="pill-btn" onclick="setZone('湾仔', this)">湾仔大道东</button>
-      <button class="pill-btn" onclick="setZone('坚尼地城', this)">坚尼地城海旁（971直达）</button>
-    `;
-
-    sortSel.innerHTML = `
-      <option value="total_asc">排序：房租+校车总费用（从低到高·默认）</option>
-      <option value="rent_asc">排序：挂牌月租（从低到高）</option>
-      <option value="rank">排序：三核综合推荐度（首选置顶）</option>
-      <option value="wk_asc">排序：爸爸去西九龙站最快</option>
-      <option value="school_asc">排序：女儿到校最快</option>
-      <option value="age_asc">排序：楼龄（从新到旧）</option>
-      <option value="size_desc">排序：实用面积（从大到小）</option>
-    `;
+    insight.innerHTML = `<strong>【方案四：带菲佣空间 + 女儿上圣心 + 爸爸每日深圳通勤（≤3.3万 · 港岛三核推荐）】核心结论：</strong>同时叠加「菲佣房/正3房」与「西九龙站快速过海」后，全场收敛出 <strong>4 组黄金真选</strong>：① <strong>半山近校+扶梯香港站0换乘总冠军：【福泽花园 721呎正3房 $31.5k】</strong>与<strong>【罗便臣道44号 842呎 $32k】</strong>；② <strong>西隧970/970X零停站过海+低价正3房：【石塘咀中亚大楼 550呎新装3房 $24.8k】</strong>、<strong>【西营盘俊景阁 26年3房 $23.8k】</strong>、<strong>【薄扶林道学士台 649呎3房套 $33k】</strong>；③ <strong>上环名盘双0换乘：【荷李活华庭 616呎 $31k】</strong>；④ <strong>唯一不牺牲新楼品质：【黄竹坑扬海 524呎 / 海盈山 546呎 原生2房+工人房 $32k–$33k】</strong>；另强烈建议试砍<strong>【般咸道学林雅轩 659呎3房套 $35k】</strong>与<strong>【校门隔壁恒龙阁 570呎3房套 $35k】</strong>！`;
 
     document.getElementById("tableHead").innerHTML = `
       <tr>
-        <th class="star-col">藏</th>
-        <th style="width:18%;">屋苑 / 地址</th>
-        <th style="width:12%;">户型·面积·楼龄</th>
-        <th style="width:11%;">月租 / 总账</th>
-        <th style="width:13%;">菲佣安置</th>
-        <th style="width:15%;">女儿去圣心</th>
-        <th style="width:16%;">爸爸去西九龙→深圳</th>
-        <th style="width:11%;">中介与链接</th>
+        ${starThHtml}
+        <th style="width:16.5%;">
+          <span class="th-label">屋苑 / 通勤走廊</span>
+          <select id="hfZoneTier" class="th-sel" onclick="event.stopPropagation()" onchange="onHeaderSelectChange('zoneTier', this.value)">
+            <option value="ALL">全部走廊 (≤3.3万)</option>
+            <optgroup label="── 按快速过海走廊 ──">
+              <option value="Z:西半山/中上环">西半山 / 上环</option>
+              <option value="Z:西营盘/石塘咀">西营盘 / 石塘咀 / 港大</option>
+              <option value="Z:黄竹坑上盖">黄竹坑港岛南岸上盖</option>
+              <option value="Z:湾仔">湾仔大道东</option>
+              <option value="Z:坚尼地城">坚尼地城海旁</option>
+            </optgroup>
+            <optgroup label="── 新盘 / 状态 / 梯队 ──">
+              <option value="T:NEW_ONLY">🔥 只看新房源</option>
+              <option value="T:FOLLOW">📞 待约看 / 重点谈</option>
+              <option value="T:B3">正3房 / 3房套</option>
+              <option value="T:S">1–4年新楼原生工人房</option>
+              <option value="T:C">504–842呎大梗厨两房</option>
+              <option value="T:N">必试砍价 ($35k极品3房)</option>
+            </optgroup>
+          </select>
+        </th>
+        <th style="width:9%;">${schemeSelHtml}</th>
+        <th style="width:11%;">${roomAgeSelHtml}</th>
+        <th style="width:10.5%;">${priceSortSelHtml}</th>
+        <th style="width:11.5%;">${helperSelHtml}</th>
+        <th style="width:13.5%;">${schoolSelHtml("女儿去圣心")}</th>
+        <th style="width:14%;">${wkSelHtml}</th>
+        <th style="width:10%;">${portalSelHtml}</th>
       </tr>
     `;
   } else if (state.mode === "helper") {
-    insight.innerHTML = `<strong>【方案三：2房 + 菲佣房 / 正3房方案（≤3.3万 · 放宽楼龄至30–45年）】专业建议：</strong>香港外佣合约规定必须给菲佣独立私隐空间（严禁睡客厅或无隔断煮食厨房，而近年380–450呎半新盘多为开放式厨房无法隔间）。预算 <strong>≤3.3万</strong> 有三大黄金解法：① <strong>不想牺牲楼龄 → 选原生「2房+独立储物/工人房」新盘</strong>（如黄竹坑<strong>【扬海 524呎 $32k / 海盈山 546呎 $33k】</strong>、新鸿基8年<strong>【形荟 565呎 $32k】</strong>、21年临海<strong>【嘉亨湾 496呎2房+工人房 $27k】</strong>）；② <strong>最宽敞省心 → 选30–40年名盘「正3房/4房」</strong>（如距圣心4分钟<strong>【福泽花园 721呎正3房 $31.5k】</strong>、太古<strong>【港运城 746呎3房套 $31k】</strong>、<strong>【康怡J座 835呎3房套+工人房 $31k】</strong>、10年半新<strong>【倚南 566呎3房 $27k】</strong>）；③ <strong>大梗厨两房隔间</strong>（如距校203米<strong>【罗便臣道44号 842呎 $32k】</strong>、<strong>【荷李活华庭 616呎 $31k】</strong>）。`;
-
-    tierBox.innerHTML = `
-      <span class="filter-label">菲佣方案：</span>
-      <button class="pill-btn active" onclick="setTier('ALL_MAIN', this)">全部 ≤$33,000 菲佣适配真盘 (28套)</button>
-      <button class="pill-btn" onclick="setTier('S', this)">① 原生「2房+独立工人房/储物室」(9套·含1-8年新楼)</button>
-      <button class="pill-btn" onclick="setTier('B3', this)">② 直接租「正3房/3房套」(14套·独立第3房给菲佣)</button>
-      <button class="pill-btn" onclick="setTier('C', this)">③ 520–842呎大梗厨两房(5套·带工作间/可隔间)</button>
-      <button class="pill-btn" onclick="setTier('N', this)">附：校门隔壁$35k正3房(2套·免校车费试砍$33k)</button>
-      <button class="pill-btn" onclick="setTier('STAR', this)">已收藏房源</button>
-      <button class="pill-btn" onclick="setTier('FOLLOW', this)">待约看/重点谈</button>
-      <button class="pill-btn" onclick="setTier('NEW_ONLY', this)">🔥新房源</button>
-      <button class="pill-btn" onclick="setTier('TRASH', this)">🗑️已删</button>
-    `;
-
-    zoneBox.innerHTML = `
-      <span class="filter-label">校车片区：</span>
-      <button class="pill-btn active" onclick="setZone('ALL', this)">全港岛全部片区</button>
-      <button class="pill-btn" onclick="setZone('西半山/中上环', this)">西半山 / 中上环（步行4–8分钟免校车）</button>
-      <button class="pill-btn" onclick="setZone('西营盘/石塘咀', this)">西营盘 / 石塘咀 / 港大（校车12–15分）</button>
-      <button class="pill-btn" onclick="setZone('湾仔/大坑/跑马地', this)">湾仔 / 大坑 / 跑马地（校车16–20分）</button>
-      <button class="pill-btn" onclick="setZone('北角/太古/西湾河', this)">北角 / 太古城 / 康怡 / 嘉亨湾（屋苑专站）</button>
-      <button class="pill-btn" onclick="setZone('黄竹坑/南区', this)">黄竹坑上盖 / 倚南 / 海怡 / 置富</button>
-    `;
-
-    sortSel.innerHTML = `
-      <option value="total_asc">排序：房租+校车总费用（从低到高·默认）</option>
-      <option value="rent_asc">排序：挂牌月租（从低到高）</option>
-      <option value="rank">排序：菲佣方案综合推荐度</option>
-      <option value="school_asc">排序：女儿到校耗时（从短到长）</option>
-      <option value="age_asc">排序：楼龄（从新到旧）</option>
-      <option value="size_desc">排序：实用面积（从大到小）</option>
-    `;
+    insight.innerHTML = `<strong>【方案三：2房 + 菲佣房 / 正3房方案（≤3.3万 · 放宽楼龄至30–45年）】专业建议：</strong>香港外佣合约规定必须给菲佣独立私隐空间（严禁睡客厅或无隔断煮食厨房）。预算 <strong>≤3.3万</strong> 三大解法：① <strong>原生「2房+独立储物/工人房」新盘</strong>（黄竹坑<strong>【扬海 $32k / 海盈山 $33k】</strong>、8年<strong>【形荟 $32k】</strong>、<strong>【嘉亨湾 2房+工人房 $27k】</strong>）；② <strong>30–40年名盘「正3房/4房」</strong>（<strong>【福泽花园 721呎3房 $31.5k】</strong>、太古<strong>【港运城 746呎3房套 $31k】</strong>、<strong>【康怡J座 835呎3房套+工人房 $31k】</strong>、10年<strong>【倚南 3房 $27k】</strong>）；③ <strong>大梗厨两房隔间</strong>（<strong>【罗便臣道44号 842呎 $32k】</strong>、<strong>【荷李活华庭 616呎 $31k】</strong>）。`;
 
     document.getElementById("tableHead").innerHTML = `
       <tr>
-        <th class="star-col">藏</th>
-        <th style="width:20%;">屋苑 / 地址</th>
-        <th style="width:13%;">户型·面积·楼龄</th>
-        <th style="width:12%;">月租 / 总账</th>
-        <th style="width:17%;">菲佣居住安置</th>
-        <th style="width:22%;">女儿去圣心（校车/步行）</th>
-        <th style="width:12%;">中介与链接</th>
+        ${starThHtml}
+        <th style="width:18%;">
+          <span class="th-label">屋苑 / 校车片区</span>
+          <select id="hfZoneTier" class="th-sel" onclick="event.stopPropagation()" onchange="onHeaderSelectChange('zoneTier', this.value)">
+            <option value="ALL">全港岛片区 (≤3.3万)</option>
+            <optgroup label="── 按校车片区筛选 ──">
+              <option value="Z:西半山/中上环">西半山 / 中上环</option>
+              <option value="Z:西营盘/石塘咀">西营盘 / 石塘咀 / 港大</option>
+              <option value="Z:湾仔/大坑/跑马地">湾仔 / 大坑 / 跑马地</option>
+              <option value="Z:北角/太古/西湾河">北角 / 太古 / 嘉亨湾</option>
+              <option value="Z:黄竹坑/南区">黄竹坑 / 海怡 / 置富</option>
+            </optgroup>
+            <optgroup label="── 新盘 / 状态 / 梯队 ──">
+              <option value="T:NEW_ONLY">🔥 只看新房源</option>
+              <option value="T:FOLLOW">📞 待约看 / 重点谈</option>
+              <option value="T:S">① 原生2房+独立工人房</option>
+              <option value="T:B3">② 直接租正3房/3房套</option>
+              <option value="T:C">③ 大梗厨两房可隔间</option>
+              <option value="T:N">附：$35k校门旁正3房</option>
+            </optgroup>
+          </select>
+        </th>
+        <th style="width:9.5%;">${schemeSelHtml}</th>
+        <th style="width:11.5%;">${roomAgeSelHtml}</th>
+        <th style="width:11%;">${priceSortSelHtml}</th>
+        <th style="width:15.5%;">${helperSelHtml}</th>
+        <th style="width:20%;">${schoolSelHtml("女儿去圣心（校车/步行）")}</th>
+        <th style="width:10.5%;">${portalSelHtml}</th>
       </tr>
     `;
   } else if (state.mode === "schoolOnly") {
-    insight.innerHTML = `<strong>【方案二：标准2房 · 只看女儿上学便捷 + 校车便利与费用（≤3万）】核心发现：</strong>全港岛 3 万内三大亮点：① <strong>般咸道【The MVP】（0年全新 454呎 $30k）</strong>平路走10分钟零爬坡到校；② <strong>黄竹坑站上盖【港岛南岸 Blue Coast II / 晋环 / 扬海】（1–4年全新豪宅 474–493呎 $26.8k–$29k）</strong>大门口即校车原地落车；③ <strong>北角/大坑/西湾河半新及临海名盘（101 Kings Rd 1年新$27.5k、君誉峰 6年新$25k、形荟 8年新鸿基$25k、嘉亨湾海滨大盘$24k起）</strong>拥有专属原地落车校车站！`;
-
-    tierBox.innerHTML = `
-      <span class="filter-label">推荐梯队：</span>
-      <button class="pill-btn active" onclick="setTier('ALL_MAIN', this)">全部 ≤$30,000 合适真盘 (42套)</button>
-      <button class="pill-btn" onclick="setTier('S', this)">S级：近校步行 / $1,120短途校车半新盘 (6套)</button>
-      <button class="pill-btn" onclick="setTier('M', this)">南区1–4年全新铁路上盖/海景校车盘 (8套)</button>
-      <button class="pill-btn" onclick="setTier('A', this)">湾仔/大坑/北角0–20年半新校车盘 (11套)</button>
-      <button class="pill-btn" onclick="setTier('E', this)">太古/嘉亨湾/形荟 东廊校车专站大盘 (7套)</button>
-      <button class="pill-btn" onclick="setTier('B', this)">2.38万–2.7万 近校省钱实用派 (10套)</button>
-      <button class="pill-btn" onclick="setTier('N', this)">附：$31k–33k 可砍进3万新盘 (4套)</button>
-      <button class="pill-btn" onclick="setTier('STAR', this)">已收藏房源</button>
-      <button class="pill-btn" onclick="setTier('FOLLOW', this)">待约看/重点谈</button>
-      <button class="pill-btn" onclick="setTier('NEW_ONLY', this)">🔥新房源</button>
-      <button class="pill-btn" onclick="setTier('TRASH', this)">🗑️已删</button>
-    `;
-
-    zoneBox.innerHTML = `
-      <span class="filter-label">校车片区：</span>
-      <button class="pill-btn active" onclick="setZone('ALL', this)">全港岛全部校车区</button>
-      <button class="pill-btn" onclick="setZone('西半山/般咸道', this)">西半山 / 般咸道（步行或5分校车）</button>
-      <button class="pill-btn" onclick="setZone('西营盘/石塘咀', this)">西营盘 / 石塘咀（$1,120–1,135原地落车）</button>
-      <button class="pill-btn" onclick="setZone('上环/荷李活道', this)">上环 / 荷李活道（$1,120近校线）</button>
-      <button class="pill-btn" onclick="setZone('湾仔/大坑/天后', this)">湾仔 / 大坑 / 天后（$1,135–1,375）</button>
-      <button class="pill-btn" onclick="setZone('北角/太古/西湾河', this)">北角 / 太古城 / 嘉亨湾（东廊直达）</button>
-      <button class="pill-btn" onclick="setZone('黄竹坑上盖', this)">黄竹坑港岛南岸上盖（$1,605门口站）</button>
-      <button class="pill-btn" onclick="setZone('黄竹坑/南区', this)">香港仔 / 深湾轩 / 海怡</button>
-    `;
-
-    sortSel.innerHTML = `
-      <option value="total_asc">排序：房租+校车总费用（从低到高·默认）</option>
-      <option value="rent_asc">排序：挂牌月租（从低到高）</option>
-      <option value="rank">排序：女儿上学综合推荐度</option>
-      <option value="school_asc">排序：女儿到校耗时（从短到长）</option>
-      <option value="age_asc">排序：楼龄（从新到旧）</option>
-      <option value="size_desc">排序：实用面积（从大到小）</option>
-    `;
+    insight.innerHTML = `<strong>【方案二：标准2房 · 只看女儿上学便捷 + 校车便利与费用（≤3万）】核心发现：</strong>全港岛 3 万内三大亮点：① <strong>般咸道【The MVP】（0年全新 454呎 $30k）</strong>平路走10分钟零爬坡到校；② <strong>黄竹坑站上盖【港岛南岸 Blue Coast II / 晋环 / 扬海】（1–4年全新豪宅 474–493呎 $26.8k–$29k）</strong>大门口即校车原地落车；③ <strong>北角/大坑/西湾河半新及临海名盘（101 Kings Rd 1年新$27.5k、君誉峰 6年新$25k、形荟 8年$25k、嘉亨湾$24k起）</strong>拥有专属原地落车校车站！`;
 
     document.getElementById("tableHead").innerHTML = `
       <tr>
-        <th class="star-col">藏</th>
-        <th style="width:20%;">屋苑 / 地址</th>
-        <th style="width:13%;">户型·面积·楼龄</th>
-        <th style="width:12%;">月租 / 总账</th>
-        <th style="width:15%;">对应校车线 &amp; 费用</th>
-        <th style="width:24%;">女儿上学便捷详情</th>
-        <th style="width:12%;">中介与链接</th>
+        ${starThHtml}
+        <th style="width:18%;">
+          <span class="th-label">屋苑 / 校车片区</span>
+          <select id="hfZoneTier" class="th-sel" onclick="event.stopPropagation()" onchange="onHeaderSelectChange('zoneTier', this.value)">
+            <option value="ALL">全港岛片区 (≤3万)</option>
+            <optgroup label="── 按校车片区筛选 ──">
+              <option value="Z:西半山/般咸道">西半山 / 般咸道</option>
+              <option value="Z:西营盘/石塘咀">西营盘 / 石塘咀</option>
+              <option value="Z:上环/荷李活道">上环 / 荷李活道</option>
+              <option value="Z:湾仔/大坑/天后">湾仔 / 大坑 / 天后</option>
+              <option value="Z:北角/太古/西湾河">北角 / 太古 / 嘉亨湾</option>
+              <option value="Z:黄竹坑上盖">黄竹坑港岛南岸上盖</option>
+              <option value="Z:黄竹坑/南区">香港仔 / 深湾轩 / 海怡</option>
+            </optgroup>
+            <optgroup label="── 新盘 / 状态 / 梯队 ──">
+              <option value="T:NEW_ONLY">🔥 只看新房源</option>
+              <option value="T:FOLLOW">📞 待约看 / 重点谈</option>
+              <option value="T:S">S级：近校半新盘</option>
+              <option value="T:M">南区1–4年上盖新盘</option>
+              <option value="T:A">湾仔/大坑/北角半新盘</option>
+              <option value="T:E">太古/嘉亨湾东廊大盘</option>
+              <option value="T:B">2.38万–2.7万近校省钱派</option>
+              <option value="T:N">附：$31k–33k议价新盘</option>
+            </optgroup>
+          </select>
+        </th>
+        <th style="width:9.5%;">${schemeSelHtml}</th>
+        <th style="width:11.5%;">${roomAgeSelHtml}</th>
+        <th style="width:11%;">${priceSortSelHtml}</th>
+        <th style="width:14%;">
+          <span class="th-label">对应校车线 &amp; 费用</span>
+          <select id="hfRoute" class="th-sel" onclick="event.stopPropagation()" onchange="onHeaderSelectChange('route', this.value)">
+            <option value="ALL">全部7条校车线</option>
+            <option value="WALK">免校车纯步行 ($0)</option>
+            <option value="CW">中上环/西营盘 ($1,120)</option>
+            <option value="WEST">西区线 ($1,120–1,135)</option>
+            <option value="ML">西半山线 ($1,120–1,295)</option>
+            <option value="WC">湾仔/大坑/北角半山线</option>
+            <option value="NP">北角/炮台山专线 ($1,375)</option>
+            <option value="EAST">太古/康怡/嘉亨湾线</option>
+            <option value="SOUTH">南区黄竹坑线</option>
+          </select>
+        </th>
+        <th style="width:21.5%;">${schoolSelHtml("女儿上学便捷详情")}</th>
+        <th style="width:10.5%;">${portalSelHtml}</th>
       </tr>
     `;
   } else {
     insight.innerHTML = `<strong>【方案一：兼顾女儿上学 + 爸爸每日深圳平安中心】核心发现：</strong>叠加「爸爸去西九龙站优先 0 换乘」后，<strong>西营盘水街—正街走廊（尚逸 0年新$29.8k、艺里坊·2号 $28.8k、晓誉 481呎$29k）</strong>与<strong>上环/荷李活道（聚贤居 $28k、达隆名居海景 $27.8k）</strong>凭借「楼下1分钟$1,120原地校车 + 水街/皇后街 970/970X/914 零停站穿西隧直达柯士甸站」成为双核最优解！`;
 
-    tierBox.innerHTML = `
-      <span class="filter-label">推荐梯队：</span>
-      <button class="pill-btn active" onclick="setTier('ALL_MAIN', this)">全部 ≤$30,000 双优真盘 (26套)</button>
-      <button class="pill-btn" onclick="setTier('S', this)">S级首选：0–12年半新 + 双顺通勤 (4套)</button>
-      <button class="pill-btn" onclick="setTier('A', this)">A+级：名牌屋苑 + 0换乘去西九龙 (8套)</button>
-      <button class="pill-btn" onclick="setTier('M', this)">港岛南岸：1–4年全新地铁上盖 (6套)</button>
-      <button class="pill-btn" onclick="setTier('B', this)">近校步行4分钟 / 实用省钱派 (8套)</button>
-      <button class="pill-btn" onclick="setTier('N', this)">附：$31k–33k 可砍进3万新盘 (4套)</button>
-      <button class="pill-btn" onclick="setTier('STAR', this)">已收藏房源</button>
-      <button class="pill-btn" onclick="setTier('FOLLOW', this)">待约看/重点谈</button>
-      <button class="pill-btn" onclick="setTier('NEW_ONLY', this)">🔥新房源</button>
-      <button class="pill-btn" onclick="setTier('TRASH', this)">🗑️已删</button>
-    `;
-
-    zoneBox.innerHTML = `
-      <span class="filter-label">所属片区：</span>
-      <button class="pill-btn active" onclick="setZone('ALL', this)">全部片区</button>
-      <button class="pill-btn" onclick="setZone('西营盘/石塘咀', this)">西营盘 / 石塘咀（水街970零停站）</button>
-      <button class="pill-btn" onclick="setZone('上环/荷李活道', this)">上环 / 荷李活道（香港站/914）</button>
-      <button class="pill-btn" onclick="setZone('西半山/般咸道', this)">西半山 / 般咸道</button>
-      <button class="pill-btn" onclick="setZone('湾仔/大坑/天后', this)">湾仔 / 天后</button>
-      <button class="pill-btn" onclick="setZone('黄竹坑上盖', this)">黄竹坑站上盖</button>
-    `;
-
-    sortSel.innerHTML = `
-      <option value="total_asc">排序：房租+校车总费用（从低到高·默认）</option>
-      <option value="rent_asc">排序：挂牌月租（从低到高）</option>
-      <option value="rank">排序：双人综合匹配度</option>
-      <option value="wk_asc">排序：爸爸去西九龙站最快</option>
-      <option value="age_asc">排序：楼龄（从新到旧）</option>
-      <option value="size_desc">排序：实用面积（从大到小）</option>
-    `;
-
     document.getElementById("tableHead").innerHTML = `
       <tr>
-        <th class="star-col">藏</th>
-        <th style="width:20%;">屋苑 / 地址</th>
-        <th style="width:12%;">户型·面积·楼龄</th>
-        <th style="width:12%;">月租 / 总账</th>
-        <th style="width:19%;">女儿去圣心（校车/步行）</th>
-        <th style="width:21%;">爸爸去西九龙→深圳</th>
-        <th style="width:12%;">中介与链接</th>
+        ${starThHtml}
+        <th style="width:18%;">
+          <span class="th-label">屋苑 / 所属片区</span>
+          <select id="hfZoneTier" class="th-sel" onclick="event.stopPropagation()" onchange="onHeaderSelectChange('zoneTier', this.value)">
+            <option value="ALL">全部片区 (≤3万)</option>
+            <optgroup label="── 按所属片区筛选 ──">
+              <option value="Z:西营盘/石塘咀">西营盘 / 石塘咀</option>
+              <option value="Z:上环/荷李活道">上环 / 荷李活道</option>
+              <option value="Z:西半山/般咸道">西半山 / 般咸道</option>
+              <option value="Z:湾仔/大坑/天后">湾仔 / 天后</option>
+              <option value="Z:黄竹坑上盖">黄竹坑站上盖</option>
+            </optgroup>
+            <optgroup label="── 新盘 / 状态 / 梯队 ──">
+              <option value="T:NEW_ONLY">🔥 只看新房源</option>
+              <option value="T:FOLLOW">📞 待约看 / 重点谈</option>
+              <option value="T:S">S级：0–12年半新双顺</option>
+              <option value="T:A">A+级：名牌屋苑0换乘</option>
+              <option value="T:M">港岛南岸1–4年上盖</option>
+              <option value="T:B">近校步行/实用省钱派</option>
+              <option value="T:N">附：$31k–33k议价新盘</option>
+            </optgroup>
+          </select>
+        </th>
+        <th style="width:9.5%;">${schemeSelHtml}</th>
+        <th style="width:11.5%;">${roomAgeSelHtml}</th>
+        <th style="width:11%;">${priceSortSelHtml}</th>
+        <th style="width:17.5%;">${schoolSelHtml("女儿去圣心（校车/步行）")}</th>
+        <th style="width:18%;">${wkSelHtml}</th>
+        <th style="width:10.5%;">${portalSelHtml}</th>
       </tr>
     `;
   }
   state.sort = "total_asc";
-  sortSel.value = "total_asc";
+  syncHeaderControlsUI();
   updateStarPillCount();
 }
 
@@ -4288,21 +4633,17 @@ function updateStarPillCount() {
   const inModePool = state.mode === "dual" ? pool.filter(x => x.inDual) : pool;
   const activePool = inModePool.filter(x => !isItemDeleted(x));
   const starCnt = activePool.filter(isItemStarred).length;
-  const followCnt = activePool.filter(x => ["ask", "viewed", "top"].includes(getItemStatus(x))).length;
-  const newCnt = activePool.filter(x => x.isNew && (!isItemOffMarket(x) || isItemStarred(x))).length;
   const trashCnt = inModePool.filter(isItemDeleted).length;
-  document.querySelectorAll("#tierFilters .pill-btn").forEach(btn => {
-    const oc = btn.getAttribute("onclick") || "";
-    if (oc.includes("'STAR'")) {
-      btn.textContent = starCnt > 0 ? `⭐已收藏 (${starCnt})` : "⭐已收藏";
-    } else if (oc.includes("'FOLLOW'")) {
-      btn.textContent = followCnt > 0 ? `📞跟进中 (${followCnt})` : "📞待约看/重点谈";
-    } else if (oc.includes("'NEW_ONLY'")) {
-      btn.textContent = newCnt > 0 ? `🔥新房源 (${newCnt})` : "🔥新房源";
-    } else if (oc.includes("'TRASH'")) {
-      btn.textContent = trashCnt > 0 ? `🗑️已删 (${trashCnt})` : "🗑️已删";
-    }
-  });
+  const trashOpt = document.getElementById("optTrashCount");
+  if (trashOpt) {
+    trashOpt.textContent = trashCnt > 0 ? `🗑️ 已删回收站 (${trashCnt})` : "🗑️ 已删回收站";
+  }
+  const thStar = document.getElementById("thStarToggle");
+  if (thStar) {
+    thStar.title = state.onlyStarred
+      ? `当前仅显示收藏 (${starCnt}套) · 再次点击恢复显示全部`
+      : `点击只显示收藏房源 (当前本栏共${starCnt}套收藏)`;
+  }
 }
 
 function toggleDeleteItem(starKey, ev) {
@@ -4345,15 +4686,58 @@ function matchesCommonFilters(it) {
   if (state.tier === "TRASH") return isDel;
   if (isDel) return false;
 
+  // Clicking "藏" in table first row shows ONLY starred items (and bypasses default budget cap so $35k starred flats also show!)
+  if (state.onlyStarred) {
+    if (!isItemStarred(it)) return false;
+  }
+
+  // Scheme overlap / membership filter from Col 3 ("入选方案") dropdown
+  if (state.schemeFilter !== "ALL") {
+    const schemes = getItemSchemes(it);
+    if (state.schemeFilter === "MULTI2" && schemes.length < 2) return false;
+    if (state.schemeFilter === "MULTI3" && schemes.length < 3) return false;
+    if (state.schemeFilter.startsWith("M:")) {
+      const reqMode = state.schemeFilter.slice(2);
+      if (!schemes.some(s => s.mode === reqMode)) return false;
+    }
+  }
+
   const itemTier = getItemTier(it);
-  const cap = (state.mode === "olympic" || state.mode === "helper" || state.mode === "helperDual") ? 33000 : 30000;
-  if (state.tier === "ALL_MAIN" && it.rent > cap) return false;
+  const defaultCap = (state.mode === "olympic" || state.mode === "helper" || state.mode === "helperDual") ? 33000 : 30000;
+  const effectiveCap = state.customCap > 0 ? state.customCap : (state.onlyStarred ? 999999 : defaultCap);
+
+  if (state.tier === "ALL_MAIN" && it.rent > effectiveCap) return false;
   if (state.tier === "STAR" && !isItemStarred(it)) return false;
   if (state.tier === "FOLLOW" && !["ask", "viewed", "top"].includes(getItemStatus(it))) return false;
   if (state.tier === "NEW_ONLY" && !it.isNew) return false;
   if (!["ALL_MAIN", "STAR", "FOLLOW", "NEW_ONLY", "TRASH"].includes(state.tier) && itemTier !== state.tier) return false;
   if (state.zone !== "ALL" && it.zone !== state.zone) return false;
+
+  // Room layout filter from Col 3 dropdown
+  if (state.roomFilter !== "ALL") {
+    const rmTxt = (it.rooms || "") + " " + (it.helperType || "");
+    if (state.roomFilter === "3BR" && !/[34]房/.test(rmTxt)) return false;
+    if (state.roomFilter === "MAID" && !/(工人|储物)/.test(rmTxt)) return false;
+    if (state.roomFilter === "BIG2" && !(rmTxt.includes("2房") && it.size >= 500)) return false;
+    if (state.roomFilter === "2BR" && !rmTxt.includes("2房")) return false;
+  }
+
   if (it.age > state.maxAge) return false;
+
+  // Helper accommodation filter from Col 5 dropdown
+  if (state.helperFilter !== "ALL") {
+    const hTxt = (it.rooms || "") + " " + (it.helperType || "");
+    if (state.helperFilter === "3BR" && !(/第3房|[34]房/.test(hTxt))) return false;
+    if (state.helperFilter === "MAID" && !/(原生|工人房|储物)/.test(hTxt)) return false;
+    if (state.helperFilter === "BIG2" && !(hTxt.includes("2房") && (it.size >= 500 || /梗厨|高楼底/.test(hTxt)))) return false;
+    if (state.helperFilter === "STD2" && !(hTxt.includes("2房") && it.size < 500)) return false;
+  }
+
+  if (state.routeFilter !== "ALL" && it.routeId !== state.routeFilter) return false;
+  if (it.schoolMins > state.maxSchoolMins) return false;
+  if ((it.wkMins || 99) > state.maxWkMins) return false;
+  if (state.portalFilter !== "ALL" && it.portal !== state.portalFilter) return false;
+
   if (state.q) {
     const hay = (it.name + " " + it.addr + " " + it.stopName + " " + it.schoolDesc + " " + (it.helperType || "") + " " + (it.wkDesc || "") + " " + it.agency + " " + getItemNote(it)).toLowerCase();
     if (!hay.includes(state.q.toLowerCase())) return false;
@@ -4384,7 +4768,7 @@ function getFilteredRows() {
 }
 
 function getObsoleteUnstarredRows() {
-  if (state.tier === "TRASH" || state.tier === "STAR") return [];
+  if (state.tier === "TRASH" || state.tier === "STAR" || state.onlyStarred) return [];
   return getActivePool().filter(it => {
     if (!matchesCommonFilters(it)) return false;
     return isItemOffMarket(it) && !isItemStarred(it);
@@ -4460,6 +4844,16 @@ function renderSingleRowHtml(it, isObsoleteDrawer = false) {
         ? `<span class="offmarket-strike">${it.name}</span>`
         : `<span class="${it.isNew ? "new-estate-name" : ""}">${it.name}</span>`);
 
+  const schemes = getItemSchemes(it);
+  const schemesHtml = `
+    <div class="scheme-pills-wrap">
+      ${schemes.length >= 2 ? `<span class="multi-scheme-count">跨 ${schemes.length} 方案优选</span>` : ""}
+      ${schemes.map(sc => `
+        <span class="scheme-chip ${sc.cls} ${sc.mode === state.mode ? "is-cur-mode" : ""}" onclick="jumpToScheme('${sc.mode}', '${escapeHtmlAttr(starKey)}', event)" title="点击切换到【${sc.short}】查看此房源">${sc.short}</span>
+      `).join("")}
+    </div>
+  `;
+
   return `
     <tr id="row-${it.id}" class="tier-${itemTier} ${isSel} ${passCls} ${newCls} ${offRowCls}" ${rowTitleAttr} onclick="selectRow('${it.id}')">
       <td class="star-col" style="vertical-align:middle;" onclick="event.stopPropagation()">
@@ -4480,6 +4874,7 @@ function renderSingleRowHtml(it, isObsoleteDrawer = false) {
           <input type="text" class="collab-note-inp ${noteCls}" data-starkey="${escapeHtmlAttr(starKey)}" value="${escapeHtmlAttr(noteVal)}" placeholder="📝 共享看房/议价备注..." />
         </div>
       </td>
+      <td>${schemesHtml}</td>
       <td>
         <div style="font-weight:700;">${it.rooms} · ${it.size} 呎</div>
         <div class="estate-sub">楼龄：${ageHtml} · @$${unitRent}/呎</div>
@@ -4495,7 +4890,7 @@ function renderSingleRowHtml(it, isObsoleteDrawer = false) {
         <div class="btn-group">
           <a class="link-btn" href="${it.url}" target="_blank" rel="noopener noreferrer">看盘↗</a>
           <button class="copy-btn" onclick="copyUrl('${it.url}', this, event)">复制</button>
-          <button class="del-btn" onclick="toggleDeleteItem('${escapeHtmlAttr(starKey)}', event)" title="${state.tier === "TRASH" ? "恢复此房源" : "删除此房源"}">${state.tier === "TRASH" ? "↩️恢复" : "🗑️删除"}</button>
+          <button class="del-btn" onclick="toggleDeleteItem('${escapeHtmlAttr(starKey)}', event)" title="${state.tier === "TRASH" ? "恢复此房源" : "删除此房源"}">${state.tier === "TRASH" ? "↩️恢复" : "🗑️删"}</button>
         </div>
       </td>
     </tr>
@@ -4512,8 +4907,8 @@ function bindRowEvents(container) {
       savePermanentStarBackup(sk, flag);
       updateStarPillCount();
       pushCloudFieldNow(sk, "starred", flag, false);
-      // Immediately re-render map (for 5-point star ★) and table (if off-market moves between main & obsolete drawer)
-      if (state.tier === "STAR" || OFF_MARKET_KEYS.has(sk)) {
+      // Immediately re-render map (for 5-point star ★) and table (if onlyStarred or off-market)
+      if (state.onlyStarred || state.tier === "STAR" || OFF_MARKET_KEYS.has(sk)) {
         renderAll();
       } else {
         drawMap();
@@ -4573,18 +4968,13 @@ function renderAll() {
 
 document.getElementById("searchInput").addEventListener("input", e => {
   state.q = e.target.value.trim();
-  renderAll();
-});
-
-document.getElementById("sortSelect").addEventListener("change", e => {
-  state.sort = e.target.value;
-  savePersonalViewPrefs();
+  syncHeaderControlsUI();
   renderAll();
 });
 
 window.addEventListener("resize", resizeCanvas);
 
-// Init Personal View & Cloud Sync
+// Init Personal View & Cloud Sync (Always default sort = total_asc!)
 document.getElementById("tabOlympic").classList.toggle("active", state.mode === "olympic");
 document.getElementById("tabHelperDual").classList.toggle("active", state.mode === "helperDual");
 document.getElementById("tabHelper").classList.toggle("active", state.mode === "helper");
@@ -4594,10 +4984,7 @@ if (savedView.leftPaneW) document.getElementById("leftMapPane").style.width = sa
 if (savedView.mapH) document.getElementById("canvasWrap").style.height = savedView.mapH;
 
 buildModeControls();
-if (savedView.sort) {
-  state.sort = savedView.sort;
-  document.getElementById("sortSelect").value = savedView.sort;
-}
+state.sort = "total_asc";
 {
   const initFirst = getFilteredRows()[0];
   if (initFirst) state.selectedId = initFirst.id;
