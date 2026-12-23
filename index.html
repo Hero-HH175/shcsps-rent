@@ -3,7 +3,7 @@
 <head>
 <meta charset="UTF-8" />
 <meta name="viewport" content="width=device-width, initial-scale=1.0, minimum-scale=0.15, maximum-scale=5.0, user-scalable=yes" />
-<title>嘉诺撒圣心私立部 · 在租房源严选与校车地图系统（多人实时云协同版 V16.0）</title>
+<title>嘉诺撒圣心私立部 · 在租房源严选与校车地图系统（多人实时云协同版 V17.0）</title>
 <style>
   :root {
     --bg: #f1f5f9;
@@ -300,6 +300,8 @@
     border: 1px solid #cbd5e1;
     background: #dbeafe;
     user-select: none;
+    touch-action: none;
+    overscroll-behavior: contain;
   }
 
   .map-resize-bar {
@@ -331,6 +333,7 @@
     height: 100%;
     display: block;
     cursor: grab;
+    touch-action: none;
   }
 
   #hkMap:active {
@@ -1349,7 +1352,7 @@ window.__SUPABASE_CONFIG__ = {
     <div class="hero-top-line">
       <h1>嘉诺撒圣心学校私立部（坚道34号）· 全网在租房源严选与彩色校车地图系统</h1>
       <div class="hero-right-group">
-        <span class="hero-badge">V16.0 首行下拉筛选 · 入选方案透视 · 点「藏」看收藏</span>
+        <span class="hero-badge">V17.0 地图独立缩放 · 首行下拉筛选 · 入选方案透视</span>
         <button type="button" class="cloud-mini-btn" style="background:rgba(16,185,129,0.32);border-color:rgba(110,231,183,0.6);" onclick="refreshListingsFeed(true)" title="同步全网最新在租房源与下架状态">🔄 刷新房源</button>
         <span class="cloud-pill">
           <span class="cloud-dot syncing" id="cloudDot"></span>
@@ -4044,20 +4047,96 @@ window.addEventListener("mouseup", e => {
   cam.dragging = false;
 });
 
-canvas.addEventListener("wheel", e => {
-  if (e.ctrlKey) return; // Preserve Mac trackpad two-finger pinch-to-zoom!
-  e.preventDefault();
-  const rect = canvas.getBoundingClientRect();
-  const mx = e.clientX - rect.left;
-  const my = e.clientY - rect.top;
+function zoomMapAroundPoint(mx, my, newScale) {
   const before = unproject(mx, my);
-  const factor = e.deltaY < 0 ? 1.18 : 0.85;
-  cam.scale = Math.max(2200, Math.min(26000, cam.scale * factor));
+  cam.scale = Math.max(1800, Math.min(32000, newScale));
   const after = unproject(mx, my);
   cam.centerLng += before.lng - after.lng;
   cam.centerLat += before.lat - after.lat;
   drawMap();
+}
+
+const canvasWrapEl = document.getElementById("canvasWrap");
+
+// Intercept ALL wheel & trackpad pinch-zoom (ctrlKey=true) inside map so ONLY the map zooms, never the webpage!
+canvasWrapEl.addEventListener("wheel", e => {
+  e.preventDefault();
+  e.stopPropagation();
+  const rect = canvas.getBoundingClientRect();
+  const mx = e.clientX - rect.left;
+  const my = e.clientY - rect.top;
+  const factor = e.ctrlKey
+    ? Math.exp(-e.deltaY * 0.018)
+    : Math.exp(-Math.max(-60, Math.min(60, e.deltaY)) * 0.0048);
+  zoomMapAroundPoint(mx, my, cam.scale * factor);
 }, { passive: false });
+
+// Intercept Safari / WebKit macOS trackpad pinch gestures (gesturestart/gesturechange/gestureend) inside map!
+{
+  let gestureStartScale = cam.scale;
+  canvasWrapEl.addEventListener("gesturestart", e => {
+    e.preventDefault();
+    e.stopPropagation();
+    gestureStartScale = cam.scale;
+  }, { passive: false });
+
+  canvasWrapEl.addEventListener("gesturechange", e => {
+    e.preventDefault();
+    e.stopPropagation();
+    const rect = canvas.getBoundingClientRect();
+    const mx = (e.clientX || (rect.left + rect.width / 2)) - rect.left;
+    const my = (e.clientY || (rect.top + rect.height / 2)) - rect.top;
+    zoomMapAroundPoint(mx, my, gestureStartScale * (e.scale || 1));
+  }, { passive: false });
+
+  canvasWrapEl.addEventListener("gestureend", e => {
+    e.preventDefault();
+    e.stopPropagation();
+  }, { passive: false });
+}
+
+// Intercept 1-finger pan & 2-finger pinch on touchscreens inside map so webpage never scales!
+{
+  let touchDist = 0;
+  let touchStartScale = 1;
+  let touchLastX = 0, touchLastY = 0;
+  canvas.addEventListener("touchstart", e => {
+    if (e.touches.length === 1) {
+      touchLastX = e.touches[0].clientX;
+      touchLastY = e.touches[0].clientY;
+    } else if (e.touches.length === 2) {
+      e.preventDefault();
+      touchDist = Math.hypot(
+        e.touches[0].clientX - e.touches[1].clientX,
+        e.touches[0].clientY - e.touches[1].clientY
+      );
+      touchStartScale = cam.scale;
+    }
+  }, { passive: false });
+
+  canvas.addEventListener("touchmove", e => {
+    e.preventDefault();
+    if (e.touches.length === 1) {
+      const dx = e.touches[0].clientX - touchLastX;
+      const dy = e.touches[0].clientY - touchLastY;
+      const cosLat = Math.cos(22.28 * Math.PI / 180);
+      cam.centerLng -= dx / (cam.scale * cosLat);
+      cam.centerLat += dy / cam.scale;
+      touchLastX = e.touches[0].clientX;
+      touchLastY = e.touches[0].clientY;
+      drawMap();
+    } else if (e.touches.length === 2 && touchDist > 0) {
+      const rect = canvas.getBoundingClientRect();
+      const midX = (e.touches[0].clientX + e.touches[1].clientX) / 2 - rect.left;
+      const midY = (e.touches[0].clientY + e.touches[1].clientY) / 2 - rect.top;
+      const curDist = Math.hypot(
+        e.touches[0].clientX - e.touches[1].clientX,
+        e.touches[0].clientY - e.touches[1].clientY
+      );
+      zoomMapAroundPoint(midX, midY, touchStartScale * (curDist / touchDist));
+    }
+  }, { passive: false });
+}
 
 // ==================== 6. 渲染图例、双方案筛选器与表格 ====================
 function renderLegend() {
