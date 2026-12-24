@@ -3,7 +3,7 @@
 <head>
 <meta charset="UTF-8" />
 <meta name="viewport" content="width=device-width, initial-scale=1.0, minimum-scale=0.15, maximum-scale=5.0, user-scalable=yes" />
-<title>嘉诺撒圣心私立部 · 精选收藏与中介推荐总表（多人实时云协同版 V20.0 · 12条校车线+地图拖拽放大）</title>
+<title>嘉诺撒圣心私立部 · 精选收藏与中介推荐总表（多人实时云协同版 V21.0 · 极简灰线与弧角拖拽缩放）</title>
 <style>
   :root {
     --bg: #f1f5f9;
@@ -313,6 +313,7 @@
     padding-bottom: 6px;
   }
 
+  .map-section.is-collapsed .map-resize-frame,
   .map-section.is-collapsed .canvas-wrap,
   .map-section.is-collapsed .map-resize-bar {
     display: none;
@@ -370,7 +371,17 @@
     color: var(--blue);
   }
 
+  .map-resize-frame {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) 12px;
+    grid-template-rows: auto 12px;
+    align-items: stretch;
+    width: 100%;
+  }
+
   .canvas-wrap {
+    grid-column: 1;
+    grid-row: 1;
     width: 100%;
     position: relative;
     height: 310px;
@@ -383,9 +394,37 @@
     overscroll-behavior: contain;
   }
 
+  .map-resize-right {
+    grid-column: 2;
+    grid-row: 1;
+    width: 12px;
+    cursor: ew-resize;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    user-select: none;
+  }
+
+  .map-resize-right::after {
+    content: "";
+    width: 3.5px;
+    height: 42px;
+    border-radius: 999px;
+    background: #cbd5e1;
+    transition: background 0.15s, height 0.15s;
+  }
+
+  .map-resize-right:hover::after,
+  .map-resize-right.dragging::after {
+    background: var(--blue);
+    height: 68px;
+  }
+
   .map-resize-bar {
-    height: 10px;
-    margin-top: 2px;
+    grid-column: 1;
+    grid-row: 2;
+    height: 12px;
+    margin-top: 0;
     cursor: ns-resize;
     display: flex;
     align-items: center;
@@ -402,38 +441,35 @@
     transition: background 0.15s, width 0.15s;
   }
 
-  .map-resize-bar:hover::after {
+  .map-resize-bar:hover::after,
+  .map-resize-bar.dragging::after {
     background: var(--blue);
     width: 68px;
   }
 
-  .map-corner-grip {
-    position: absolute;
-    right: 5px;
-    bottom: 5px;
-    z-index: 25;
-    display: inline-flex;
+  .map-corner-arc {
+    grid-column: 2;
+    grid-row: 2;
+    width: 12px;
+    height: 12px;
+    display: flex;
     align-items: center;
-    gap: 3px;
-    padding: 3px 6.5px;
-    border-radius: 6px;
-    background: rgba(15, 23, 42, 0.78);
-    color: #fde047;
-    border: 1px solid rgba(253, 224, 71, 0.55);
-    font-size: 10px;
-    font-weight: 800;
-    line-height: 1;
+    justify-content: center;
+    color: #cbd5e1;
     cursor: nwse-resize;
     user-select: none;
-    box-shadow: 0 2px 6px rgba(15, 23, 42, 0.25);
-    transition: background 0.14s, transform 0.12s;
+    transition: color 0.15s, transform 0.15s;
   }
 
-  .map-corner-grip:hover {
-    background: #1d4ed8;
-    color: #ffffff;
-    border-color: #93c5fd;
-    transform: scale(1.04);
+  .map-corner-arc:hover,
+  .map-corner-arc.dragging {
+    color: var(--blue);
+    transform: scale(1.15);
+  }
+
+  .map-corner-arc svg {
+    display: block;
+    overflow: visible;
   }
 
   #hkMap {
@@ -1499,7 +1535,7 @@ window.__SUPABASE_CONFIG__ = {
     <div class="hero-top-line">
       <h1>嘉诺撒圣心学校私立部（坚道34号）· 跨方案精选收藏与中介推荐总表</h1>
       <div class="hero-right-group">
-        <span class="hero-badge">V20.0 12条真实校车线 · 地图右下角拖拽放大 · 默认总账升序</span>
+        <span class="hero-badge">V21.0 12条真实校车线 · 三向灰线弧角拖拽地图 · 默认总账升序</span>
         <button type="button" class="cloud-mini-btn" style="background:rgba(16,185,129,0.32);border-color:rgba(110,231,183,0.6);" onclick="refreshListingsFeed(true)" title="同步全网最新上下架状态与租金变动">🔄 刷新房源</button>
         <span class="cloud-pill">
           <span class="cloud-dot syncing" id="cloudDot"></span>
@@ -1614,12 +1650,18 @@ window.__SUPABASE_CONFIG__ = {
           </div>
         </div>
 
-        <div class="canvas-wrap" id="canvasWrap">
-          <canvas id="hkMap"></canvas>
-          <div class="map-corner-grip" id="mapCornerGrip" title="按住向右下拖拽可同时拉宽、拉高放大地图（双击恢复默认尺寸）">↘ 拖拽放大</div>
+        <div class="map-resize-frame" id="mapResizeFrame">
+          <div class="canvas-wrap" id="canvasWrap">
+            <canvas id="hkMap"></canvas>
+          </div>
+          <div class="map-resize-right" id="mapResizeRight" title="左右拖动调整地图宽度（双击恢复默认）"></div>
+          <div class="map-resize-bar" id="mapResizeBar" title="上下拖动自由调整地图高度（双击恢复默认）"></div>
+          <div class="map-corner-arc" id="mapCornerGrip" title="拖动右下角同时调整地图宽高（双击恢复默认）">
+            <svg viewBox="0 0 14 14" width="13" height="13" aria-hidden="true">
+              <path d="M 11.5 2.5 A 9 9 0 0 1 2.5 11.5" fill="none" stroke="currentColor" stroke-width="3.4" stroke-linecap="round"></path>
+            </svg>
+          </div>
         </div>
-
-        <div class="map-resize-bar" id="mapResizeBar" title="上下拖动自由调整地图高度"></div>
       </div>
 
       <!-- 7 School Bus Routes & Fees (Directly BELOW the Map!) -->
@@ -3417,7 +3459,7 @@ function getActivePool() {
 // ==================== 4. 状态管理 + 永久防丢收藏 + Supabase 多人实时云协同引擎 ====================
 const APP_ID = "shcsps-rent";
 const SHARED_NS_PREFIX = "shcsps_rent::";
-const SCHEMA_VER = 20;
+const SCHEMA_VER = 21;
 const CLOUD_PASS_KEY = `collab_pass_${APP_ID}_v1`; // NEVER bump _v1 so saved login persists across updates
 const CLOUD_VIEW_KEY = `collab_view_${APP_ID}_v1`;
 const CLOUD_ROWS_CACHE_KEY = `collab_rows_cache_${APP_ID}_v1`; // NEVER bump _v1 so offline cache persists
@@ -4685,30 +4727,65 @@ function resetMapWindow() {
   const mainSplit = document.getElementById("mainSplit");
   const leftPane = document.getElementById("leftMapPane");
   const splitBar = document.getElementById("splitResizer");
+  const rightBar = document.getElementById("mapResizeRight");
+  const bottomBar = document.getElementById("mapResizeBar");
   const cornerGrip = document.getElementById("mapCornerGrip");
   const cw = document.getElementById("canvasWrap");
   const hint = document.getElementById("mapDimHint");
 
-  splitBar.addEventListener("mousedown", e => {
-    e.preventDefault();
+  function startSplitDrag(clientX) {
     dragMode = "split";
-    startX = e.clientX;
+    startX = clientX;
     startLeftW = leftPane.getBoundingClientRect().width;
     splitBar.classList.add("dragging");
+    if (rightBar) rightBar.classList.add("dragging");
     document.body.style.cursor = "ew-resize";
+  }
+
+  splitBar.addEventListener("mousedown", e => {
+    e.preventDefault();
+    startSplitDrag(e.clientX);
   });
 
-  splitBar.addEventListener("dblclick", () => {
-    resetMapWindow();
-  });
+  splitBar.addEventListener("dblclick", resetMapWindow);
 
-  document.getElementById("mapResizeBar").addEventListener("mousedown", e => {
+  if (rightBar) {
+    rightBar.addEventListener("mousedown", e => {
+      e.preventDefault();
+      e.stopPropagation();
+      startSplitDrag(e.clientX);
+    });
+    rightBar.addEventListener("touchstart", e => {
+      if (e.touches.length !== 1) return;
+      e.preventDefault();
+      e.stopPropagation();
+      startSplitDrag(e.touches[0].clientX);
+    }, { passive: false });
+    rightBar.addEventListener("dblclick", e => {
+      e.preventDefault();
+      resetMapWindow();
+    });
+  }
+
+  bottomBar.addEventListener("mousedown", e => {
     e.preventDefault();
     dragMode = "height";
     startY = e.clientY;
     startH = cw.clientHeight;
+    bottomBar.classList.add("dragging");
     document.body.style.cursor = "ns-resize";
   });
+
+  bottomBar.addEventListener("touchstart", e => {
+    if (e.touches.length !== 1) return;
+    e.preventDefault();
+    dragMode = "height";
+    startY = e.touches[0].clientY;
+    startH = cw.clientHeight;
+    bottomBar.classList.add("dragging");
+  }, { passive: false });
+
+  bottomBar.addEventListener("dblclick", resetMapWindow);
 
   if (cornerGrip) {
     cornerGrip.addEventListener("mousedown", e => {
@@ -4719,6 +4796,7 @@ function resetMapWindow() {
       startY = e.clientY;
       startLeftW = leftPane.getBoundingClientRect().width;
       startH = cw.clientHeight;
+      cornerGrip.classList.add("dragging");
       splitBar.classList.add("dragging");
       document.body.style.cursor = "nwse-resize";
     });
@@ -4731,6 +4809,7 @@ function resetMapWindow() {
       startY = e.touches[0].clientY;
       startLeftW = leftPane.getBoundingClientRect().width;
       startH = cw.clientHeight;
+      cornerGrip.classList.add("dragging");
     }, { passive: false });
     cornerGrip.addEventListener("dblclick", e => {
       e.preventDefault();
@@ -4778,6 +4857,9 @@ function resetMapWindow() {
     if (dragMode) {
       dragMode = null;
       splitBar.classList.remove("dragging");
+      if (rightBar) rightBar.classList.remove("dragging");
+      bottomBar.classList.remove("dragging");
+      if (cornerGrip) cornerGrip.classList.remove("dragging");
       document.body.style.cursor = "";
       savePersonalViewPrefs();
     }
