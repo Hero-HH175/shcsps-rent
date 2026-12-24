@@ -3,7 +3,7 @@
 <head>
 <meta charset="UTF-8" />
 <meta name="viewport" content="width=device-width, initial-scale=1.0, minimum-scale=0.15, maximum-scale=5.0, user-scalable=yes" />
-<title>嘉诺撒圣心私立部 · 精选收藏与中介推荐总表（多人实时云协同版 V18.0）</title>
+<title>嘉诺撒圣心私立部 · 精选收藏与中介推荐总表（多人实时云协同版 V19.0 · 12条真实校车线）</title>
 <style>
   :root {
     --bg: #f1f5f9;
@@ -1464,7 +1464,7 @@ window.__SUPABASE_CONFIG__ = {
     <div class="hero-top-line">
       <h1>嘉诺撒圣心学校私立部（坚道34号）· 跨方案精选收藏与中介推荐总表</h1>
       <div class="hero-right-group">
-        <span class="hero-badge">V18.0 单表整合精选版 · 紫底区分中介盘 · 默认总账升序</span>
+        <span class="hero-badge">V19.0 12条真实校车拆解版 · 紫底区分中介盘 · 默认总账升序</span>
         <button type="button" class="cloud-mini-btn" style="background:rgba(16,185,129,0.32);border-color:rgba(110,231,183,0.6);" onclick="refreshListingsFeed(true)" title="同步全网最新上下架状态与租金变动">🔄 刷新房源</button>
         <span class="cloud-pill">
           <span class="cloud-dot syncing" id="cloudDot"></span>
@@ -1589,7 +1589,7 @@ window.__SUPABASE_CONFIG__ = {
       <!-- 7 School Bus Routes & Fees (Directly BELOW the Map!) -->
       <div class="legend-panel" id="legendPanel">
         <div class="legend-title" style="margin-bottom:0;">
-          <span>2026-2027 圣心校车7大彩色线路与费用（点击线路单独高亮）</span>
+          <span>2026-2027 圣心校车 12 条真实子线路与费用（点击单独高亮）</span>
           <button class="icon-toggle-btn" type="button" onclick="toggleLegendPanel()">
             <svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><polyline points="5 8 10 13 15 8"></polyline></svg>
             <span id="legendBtnLabel">隐藏路线</span>
@@ -1669,99 +1669,169 @@ const SCHOOL_COORD = { lng: 114.15299, lat: 22.28050, name: "嘉诺撒圣心学�
 const WEST_KLN_COORD = { lng: 114.1650, lat: 22.3038, name: "香港西九龙高铁站" };
 const OLYMPIC_MTR_COORD = { lng: 114.1602, lat: 22.3180, name: "港铁奥运站(奥海城)" };
 
-// ==================== 2. 7条官方校车彩色路线及站点真实GPS ====================
+// ==================== 2. 12条万景官方校车真实拆分子线路及站点GPS ====================
 const BUS_ROUTES = {
   "WALK": {
-    id: "WALK", name: "半山纯步行免校车圈", feeText: "$0（步行3–10分钟）", color: "#0f766e",
+    id: "WALK", name: "半山纯步行免校车圈", feeText: "$0（步行1–10分钟）", color: "#0f766e",
     stops: [
       { name: "坚道/些利街/英辉台", lng: 114.1515, lat: 22.2810 },
       { name: "般咸道28号", lng: 114.1459, lat: 22.2839 }
     ]
   },
-  "CW": {
-    id: "CW", name: "中区·上环·西营盘线", feeText: "$1,120/月（最便宜·10–13分）", color: "#10b981",
+  "R01_SSW": {
+    id: "R01_SSW", name: "① 柴湾·小西湾·杏花邨车(15站)", feeText: "$1,605/月（杏花邨直上东廊）", color: "#16a34a",
     stops: [
-      { name: "德辅道西均益二期", lng: 114.13828, lat: 22.28783 },
-      { name: "德辅道西朝光街/兆安大厦", lng: 114.14145, lat: 22.28813 },
-      { name: "大道西荷李活道口(日日鮮)", lng: 114.14506, lat: 22.28675 },
-      { name: "大道中马百良/伟利商场", lng: 114.14950, lat: 22.28560 },
-      { name: "荷李活华庭", lng: 114.15119, lat: 22.28421 },
-      { name: "中环机铁香港站", lng: 114.15800, lat: 22.28490 },
+      { name: "环翠道/柴湾站/富欣", lng: 114.24200, lat: 22.26450 },
+      { name: "小西湾蓝湾半岛外(-8站)", lng: 114.25085, lat: 22.26628 },
+      { name: "雅丽阁/柴湾警宿·海德园(-4站)", lng: 114.24350, lat: 22.26780 },
+      { name: "杏花邨街市(-1站上东廊)", lng: 114.24049, lat: 22.27805 },
+      { name: "经东区走廊高速直达", lng: 114.17500, lat: 22.28650 },
       { name: "圣心学校(坚道34号)", lng: 114.15299, lat: 22.28050 }
     ]
   },
-  "WEST": {
-    id: "WEST", name: "西区线(坚尼地城·石塘咀·般咸道)", feeText: "$1,120–1,135/月（12–20分）", color: "#2563eb",
+  "R02_SWH": {
+    id: "R02_SWH", name: "② 西湾河·鰂鱼涌·康怡车(12站)", feeText: "$1,445/月（东廊20–25分）", color: "#0891b2",
     stops: [
-      { name: "吉席街泓都/加多近街", lng: 114.12637, lat: 22.28344 },
-      { name: "卑路乍街再辉大厦", lng: 114.13012, lat: 22.28272 },
-      { name: "石塘咀市政大厦", lng: 114.13605, lat: 22.28572 },
-      { name: "般咸道颖章大厦(宁养台)", lng: 114.14086, lat: 22.28442 },
-      { name: "般咸道正街口/宝威阁", lng: 114.14580, lat: 22.28420 },
-      { name: "圣心学校(坚道34号)", lng: 114.15299, lat: 22.28050 }
-    ]
-  },
-  "ML": {
-    id: "ML", name: "西半山线(蒲飞路·宝翠园·干德道)", feeText: "$1,120–1,295/月（注:满20人开）", color: "#8b5cf6",
-    stops: [
-      { name: "蒲飞路翰林轩", lng: 114.13023, lat: 22.28159 },
-      { name: "宝翠园1,3,6座", lng: 114.13267, lat: 22.28474 },
-      { name: "旭龢道/列堤顿道", lng: 114.14340, lat: 22.28310 },
-      { name: "罗便臣道殷桦花园", lng: 114.14934, lat: 22.28168 },
-      { name: "干德道沿途", lng: 114.15070, lat: 22.27937 },
-      { name: "圣心学校(坚道34号)", lng: 114.15299, lat: 22.28050 }
-    ]
-  },
-  "WC": {
-    id: "WC", name: "湾仔·铜锣湾·大坑·北角半山线", feeText: "$1,135–1,495/月（12–22分）", color: "#f59e0b",
-    stops: [
-      { name: "宝马山/云景道/励德邨", lng: 114.19790, lat: 22.28670 },
-      { name: "炮台山道富泽花园", lng: 114.19369, lat: 22.28758 },
-      { name: "大坑道光明台/铜锣湾道浣纱街", lng: 114.19280, lat: 22.27750 },
-      { name: "怡和街/轩尼诗道宝灵顿道", lng: 114.18028, lat: 22.27844 },
-      { name: "湾仔中旅社/夏巴油站", lng: 114.17293, lat: 22.27739 },
-      { name: "湾仔卫兰轩(分域街)", lng: 114.16896, lat: 22.27758 },
-      { name: "圣心学校(坚道34号)", lng: 114.15299, lat: 22.28050 }
-    ]
-  },
-  "NP": {
-    id: "NP", name: "北角·炮台山专线", feeText: "$1,375/月（东廊直达18–23分）", color: "#ef4444",
-    stops: [
-      { name: "七姊妹道/丹拿道", lng: 114.20250, lat: 22.29080 },
-      { name: "渣华道北角汇/和富中心", lng: 114.19850, lat: 22.29250 },
-      { name: "英皇道新都城/北角城中心", lng: 114.19620, lat: 22.29050 },
-      { name: "电气道元气寿司/留仙街口", lng: 114.19180, lat: 22.28500 },
-      { name: "经东区走廊/中环湾仔绕道", lng: 114.16800, lat: 22.28450 },
-      { name: "圣心学校(坚道34号)", lng: 114.15299, lat: 22.28050 }
-    ]
-  },
-  "EAST": {
-    id: "EAST", name: "太古城·康怡·西湾河·小西湾线", feeText: "$1,445–1,605/月（东廊22–35分）", color: "#06b6d4",
-    stops: [
-      { name: "小西湾蓝湾半岛", lng: 114.25085, lat: 22.26628 },
-      { name: "柴湾/杏花邨街市", lng: 114.24049, lat: 22.27805 },
-      { name: "筲箕湾爱东商场/天悦", lng: 114.22777, lat: 22.28086 },
-      { name: "西湾河嘉亨湾·逸涛湾", lng: 114.22459, lat: 22.28508 },
-      { name: "太古城(华山阁/汇丰/金枫阁)", lng: 114.21734, lat: 22.28676 },
-      { name: "康怡花园(B,D,G,K,Q座)", lng: 114.21518, lat: 22.28384 },
-      { name: "鰂鱼涌新威园/北角官小", lng: 114.21189, lat: 22.28580 },
+      { name: "爱东商场/峻峰花园", lng: 114.22777, lat: 22.28086 },
+      { name: "西湾河嘉亨湾·逸涛湾(-8站)", lng: 114.22459, lat: 22.28508 },
+      { name: "鰂鱼涌新威园/北角官小(-5站)", lng: 114.21189, lat: 22.28580 },
+      { name: "基利路逸桦园(-4站)", lng: 114.21350, lat: 22.28480 },
+      { name: "康怡花园B,D,G,K,Q座(-1站)", lng: 114.21518, lat: 22.28384 },
       { name: "经东区走廊高速直达", lng: 114.17500, lat: 22.28600 },
       { name: "圣心学校(坚道34号)", lng: 114.15299, lat: 22.28050 }
     ]
   },
-  "SOUTH": {
-    id: "SOUTH", name: "南区线(黄竹坑·海怡·香港仔·置富)", feeText: "$1,445–1,605/月（20–32分）", color: "#ec4899",
+  "R03_TKS": {
+    id: "R03_TKS", name: "③ 筲箕湾耀东·太古城车(11站)", feeText: "$1,445–1,605/月（太古6专站）", color: "#0284c7",
     stops: [
-      { name: "海怡半岛(2,5,13,16,18,31座)", lng: 114.14870, lat: 22.24393 },
-      { name: "鸭脷洲深湾轩/悦海华庭", lng: 114.15850, lat: 22.24371 },
-      { name: "黄竹坑晋环对面", lng: 114.16884, lat: 22.24631 },
-      { name: "香港仔中心/田湾", lng: 114.15459, lat: 22.24789 },
-      { name: "华富邨/置富花园(1,8,9,15座)", lng: 114.13928, lat: 22.25549 },
+      { name: "筲箕湾天悦/耀东/兴东", lng: 114.22400, lat: 22.27700 },
+      { name: "太古城雅莲阁/圣安娜", lng: 114.21950, lat: 22.28580 },
+      { name: "太古城华山阁/汇丰/金枫阁", lng: 114.21734, lat: 22.28676 },
+      { name: "经东区走廊高速直达", lng: 114.17500, lat: 22.28620 },
+      { name: "圣心学校(坚道34号)", lng: 114.15299, lat: 22.28050 }
+    ]
+  },
+  "R04_NP": {
+    id: "R04_NP", name: "④ 北角区专线(13站)", feeText: "$1,375/月（17–23分直达）", color: "#ef4444",
+    stops: [
+      { name: "歌顿道/电气道/城市花园", lng: 114.19220, lat: 22.28600 },
+      { name: "和富中心/渣华道北角汇(-8站)", lng: 114.19850, lat: 22.29230 },
+      { name: "七姊妹道/丹拿道港运城(-6站)", lng: 114.20250, lat: 22.29080 },
+      { name: "英皇道新都城/北角城中心(-2站)", lng: 114.19620, lat: 22.29030 },
+      { name: "英皇道留仙街口(-1站)", lng: 114.19210, lat: 22.28420 },
+      { name: "经中环湾仔绕道直达", lng: 114.16800, lat: 22.28480 },
+      { name: "圣心学校(坚道34号)", lng: 114.15299, lat: 22.28050 }
+    ]
+  },
+  "R05_WC": {
+    id: "R05_WC", name: "⑤ 北角半山·铜锣湾·湾仔线(17站)", feeText: "$1,135–1,495/月（最后8站10–16分）", color: "#f59e0b",
+    stops: [
+      { name: "宝马山/云景道/大坑道", lng: 114.19790, lat: 22.28670 },
+      { name: "炮台山道富泽/豪廷峰(-9站)", lng: 114.19369, lat: 22.28758 },
+      { name: "怡和街/轩尼诗道宝灵顿道(-6站)", lng: 114.18028, lat: 22.27844 },
+      { name: "湾仔中旅社/夏巴油站(-3站)", lng: 114.17293, lat: 22.27739 },
+      { name: "湾仔卫兰轩分域街(-1站)", lng: 114.16896, lat: 22.27758 },
+      { name: "圣心学校(坚道34号)", lng: 114.15299, lat: 22.28050 }
+    ]
+  },
+  "R06_CH": {
+    id: "R06_CH", name: "⑥ 中环香港站·上环荷李活道(7站)", feeText: "$1,120/月（最便宜·7–10分）", color: "#10b981",
+    stops: [
+      { name: "中环机铁香港站(奥运接驳)", lng: 114.15800, lat: 22.28490 },
+      { name: "大道中马百良/伟利商场", lng: 114.14950, lat: 22.28560 },
+      { name: "大道西荷李活道口(日日鮮)", lng: 114.14506, lat: 22.28675 },
+      { name: "荷李活华庭/荷李活道公园", lng: 114.15119, lat: 22.28421 },
+      { name: "圣心学校(坚道34号)", lng: 114.15299, lat: 22.28050 }
+    ]
+  },
+  "R07_SYP": {
+    id: "R07_SYP", name: "⑦ 西营盘德辅道西短途车(5站)", feeText: "$1,120/月（仅5站·10–13分）", color: "#14b8a6",
+    stops: [
+      { name: "德辅道西均益二期", lng: 114.13828, lat: 22.28783 },
+      { name: "德辅道西朝光街口/兆安大厦", lng: 114.14145, lat: 22.28813 },
+      { name: "东边街永亨/修打兰街潮州会馆", lng: 114.14780, lat: 22.28780 },
+      { name: "圣心学校(坚道34号)", lng: 114.15299, lat: 22.28050 }
+    ]
+  },
+  "R08_KT": {
+    id: "R08_KT", name: "⑧ 西环·石塘咀·坚尼地城车(11站)", feeText: "$1,120–1,135/月（泓都/广丰台最后2站）", color: "#2563eb",
+    stops: [
+      { name: "大道西通泰/石塘咀市政大厦", lng: 114.13605, lat: 22.28572 },
+      { name: "卑路乍街再辉大厦/日本城", lng: 114.13012, lat: 22.28272 },
+      { name: "吉席街泓都/加多近街(-2站)", lng: 114.12637, lat: 22.28344 },
+      { name: "第三街广丰台/圣安多尼堂(-1站)", lng: 114.14320, lat: 22.28560 },
+      { name: "圣心学校(坚道34号)", lng: 114.15299, lat: 22.28050 }
+    ]
+  },
+  "R09_BON": {
+    id: "R09_BON", name: "⑨ 般咸道·柏道半山短途车(5站)", feeText: "$1,120/月（仅5站·5–8分）", color: "#6366f1",
+    stops: [
+      { name: "般咸道颖章大厦(宁养台)", lng: 114.14086, lat: 22.28442 },
+      { name: "柏道嘉丽苑/豫苑巴士站", lng: 114.14340, lat: 22.28425 },
+      { name: "般咸道正街口/柏道宝威阁", lng: 114.14580, lat: 22.28420 },
+      { name: "圣心学校(坚道34号)", lng: 114.15299, lat: 22.28050 }
+    ]
+  },
+  "R10_ML": {
+    id: "R10_ML", name: "⑩ 西半山线(蒲飞路·宝翠园·干德道)", feeText: "$1,120–1,295/月（注:满20人开）", color: "#8b5cf6",
+    stops: [
+      { name: "蒲飞路翰林轩/学士台", lng: 114.13023, lat: 22.28159 },
+      { name: "宝翠园1,3,6座", lng: 114.13267, lat: 22.28474 },
+      { name: "旭龢道/列堤顿道", lng: 114.14340, lat: 22.28310 },
+      { name: "罗便臣道殷桦花园/干德道", lng: 114.14934, lat: 22.28168 },
+      { name: "圣心学校(坚道34号)", lng: 114.15299, lat: 22.28050 }
+    ]
+  },
+  "R11_ALC": {
+    id: "R11_ALC", name: "⑪ 南区A：黄竹坑·鸭脷洲·海怡车(12站)", feeText: "$1,540–1,605/月（海怡后直飞）", color: "#db2777",
+    stops: [
+      { name: "黄竹坑晋环对面/南涛阁", lng: 114.16884, lat: 22.24631 },
+      { name: "鸭脷洲深湾轩/悦海华庭(-6站)", lng: 114.15850, lat: 22.24371 },
+      { name: "海怡半岛(31,18,16,13,5,2座)", lng: 114.14870, lat: 22.24393 },
+      { name: "经薄扶林道直飞学校", lng: 114.13300, lat: 22.27500 },
+      { name: "圣心学校(坚道34号)", lng: 114.15299, lat: 22.28050 }
+    ]
+  },
+  "R12_POK": {
+    id: "R12_POK", name: "⑫ 南区B：香港仔·华富·置富·薄扶林(16站)", feeText: "$1,445–1,495/月（最后7站12–20分）", color: "#e11d48",
+    stops: [
+      { name: "香港仔中心/逸港居/田湾", lng: 114.15459, lat: 22.24789 },
+      { name: "华富邨/华贵邨", lng: 114.13928, lat: 22.25250 },
+      { name: "置富花园(1,8,9,15座)", lng: 114.13850, lat: 22.25780 },
       { name: "薄扶林花园/摩星岭路口", lng: 114.13300, lat: 22.27500 },
       { name: "圣心学校(坚道34号)", lng: 114.15299, lat: 22.28050 }
     ]
   }
 };
+
+function resolveRouteId(it) {
+  if (!it) return "R06_CH";
+  const raw = it.routeId || "";
+  if (BUS_ROUTES[raw]) return raw;
+  const txt = `${it.name || ""} ${it.addr || ""} ${it.stopName || ""} ${it.zone || ""}`;
+  if (raw === "WALK") return "WALK";
+  if (raw === "NP") return "R04_NP";
+  if (raw === "WC") return "R05_WC";
+  if (raw === "ML") return "R10_ML";
+  if (raw === "EAST") {
+    if (/太古城|耀东|兴东|天悦/.test(txt)) return "R03_TKS";
+    if (/小西湾|蓝湾|柴湾|海德园|杏花/.test(txt)) return "R01_SSW";
+    return "R02_SWH";
+  }
+  if (raw === "CW") {
+    if (/均益|朝光|兆安|东边街|修打兰/.test(txt) && !/伟利/.test(txt)) return "R07_SYP";
+    return "R06_CH";
+  }
+  if (raw === "WEST") {
+    if (/般咸|柏道|颖章|宝威阁|嘉丽苑|豫苑/.test(txt) && !/第三街/.test(txt)) return "R09_BON";
+    return "R08_KT";
+  }
+  if (raw === "SOUTH") {
+    if (/香港仔|田湾|华富|华贵|置富|薄扶林/.test(txt) && !/海怡|深湾轩|黄竹坑|晋环|扬海/.test(txt)) return "R12_POK";
+    return "R11_ALC";
+  }
+  return "R06_CH";
+}
 
 // ==================== 3. 全港岛 46 套真实在租房源数据库（均带真实GPS与直达URL） ====================
 const LISTINGS = [
@@ -3223,6 +3293,84 @@ const UNIFIED_LISTINGS = [
     wkMins: 16, wkDesc: "<span class='commute-fast'>16分到西九龙(0换乘)</span>：走4分搭 <strong>970一站入西隧→柯士甸站</strong>",
     portal: "美联物业", agency: "美联推荐 M150239484", url: "https://www.midland.com.hk/zh-hk/list/rent?keywords=M150239484",
     schemes: ["agent"], defaultStarred: true
+  },
+  // --- C. V19.0 新增：对标「尚翘峰」26年内泳池会所+梗厨+最后5~10站严选盘（含第⑪车深湾轩回归！） ---
+  {
+    id: "u-SQ10522", starKey: "https://www.squarefoot.com.hk/rent/apartment/property-10522",
+    name: "深湾轩 3座高层（第⑪车分车回归！新鸿基游艇海景515呎）", zone: "南区海怡", addr: "鸭脷洲径3号（利东站步6分·新鸿基海景泳池会所）",
+    lng: 114.15850, lat: 22.24371, routeId: "R11_ALC", stopName: "⑪车：鸭脷洲深湾轩专站(-6站)",
+    rooms: "正2房+梗厨", helperType: "515呎宽敞2房梗厨（泳池会所）", size: 515, age: 21, rent: 24500, busFee: 1540, schoolMins: 26,
+    tier: "S", badge: "⑪车分车回归·$24.5k海景", rank: 6,
+    schoolDesc: "<strong>⑪车「鸭脷洲深湾轩」门口原地落车</strong>（$1,540·收完海怡直飞学校约26分！）",
+    wkMins: 24, wkDesc: "24分到西九龙：利东站2站8分到金钟（兼顾湾仔24h皇岗跨境巴）",
+    portal: "Squarefoot", agency: "SQF #10522", url: "https://www.squarefoot.com.hk/rent/apartment/property-10522",
+    schemes: ["schoolOnly", "dual"], defaultStarred: false
+  },
+  {
+    id: "u-SQ63820", starKey: "https://www.squarefoot.com.hk/rent/apartment/property-63820",
+    name: "泓都 2座中层（东南490呎·尚翘峰海景姊妹盘$27.5k！）", zone: "坚尼地城海旁", addr: "坚弥地城新海旁38号（新世界+市建局·泳池会所）",
+    lng: 114.12637, lat: 22.28344, routeId: "R08_KT", stopName: "⑧车：吉席街泓都(-2站)",
+    rooms: "正2房+梗厨", helperType: "490呎标准2房梗厨（室外泳池会所）", size: 490, age: 21, rent: 27500, busFee: 1135, schoolMins: 14,
+    tier: "S", badge: "⑧车倒数第2站·海景会所", rank: 7,
+    schoolDesc: "<strong>⑧车「吉席街泓都」倒数第2站原地落车！</strong>（$1,135·上车仅停1站即奔学校约14分）",
+    wkMins: 18, wkDesc: "<span class='commute-fast'>18分到西九龙</span>：门口971/水街970X穿西隧；2站地铁到上环信德跨境巴",
+    portal: "Squarefoot", agency: "SQF #63820", url: "https://www.squarefoot.com.hk/rent/apartment/property-63820",
+    schemes: ["dual", "schoolOnly"], defaultStarred: false
+  },
+  {
+    id: "u-SQ23353", starKey: "https://www.squarefoot.com.hk/rent/apartment/property-23353",
+    name: "尚翘峰 1座中层（东南492呎·比$28.8k盘更优！）", zone: "湾仔", addr: "湾仔道3号 / 皇后大道东258号（室外泳池会所）",
+    lng: 114.17363, lat: 22.27542, routeId: "R05_WC", stopName: "⑤车：湾仔中旅社(-3站)",
+    rooms: "正2房+梗厨", helperType: "492呎东南中层2房梗厨", size: 492, age: 20, rent: 28000, busFee: 1135, schoolMins: 13,
+    tier: "S", badge: "⑤车-3站·尚翘峰最低$28k", rank: 9,
+    schoolDesc: "<strong>⑤车「湾仔中旅社/夏巴油站」倒数第3站</strong>（$1,135·13分到校）",
+    wkMins: 22, wkDesc: "步行8分达<strong>湾仔24h皇岗快线/史钊域道中港通</strong>；22分达西九龙",
+    portal: "Squarefoot", agency: "SQF #23353", url: "https://www.squarefoot.com.hk/rent/apartment/property-23353",
+    schemes: ["dual", "schoolOnly"], defaultStarred: false
+  },
+  {
+    id: "u-SQ25441", starKey: "https://www.squarefoot.com.hk/rent/apartment/property-25441",
+    name: "高逸华轩 高层（434呎·全网唯一3万内真2房！）", zone: "坚尼地城海旁", addr: "坚弥地城新海旁28号（长实海景·室内恒温泳池）",
+    lng: 114.12755, lat: 22.28365, routeId: "R08_KT", stopName: "⑧车：吉席街泓都/加多近街(-2站)",
+    rooms: "正2房+梗厨", helperType: "434呎高层真2房梗厨（室内泳池会所）", size: 434, age: 26, rent: 30000, busFee: 1135, schoolMins: 14,
+    tier: "A", badge: "唯一3万内真2房·室内泳池", rank: 16,
+    schoolDesc: "<strong>⑧车倒数第2站原地落车</strong>（$1,135·约14分到校）",
+    wkMins: 18, wkDesc: "<span class='commute-fast'>18分到西九龙</span>：西隧巴士直达；2站地铁到上环信德跨境巴",
+    portal: "Squarefoot", agency: "SQF #25441", url: "https://www.squarefoot.com.hk/rent/apartment/property-25441",
+    schemes: ["dual", "schoolOnly"], defaultStarred: false
+  },
+  {
+    id: "u-DKB652", starKey: "https://hk.centanet.com/findproperty/detail/%e5%98%89%e4%ba%a8%e7%81%a3_dkb652",
+    name: "嘉亨湾 6座（527呎2房梗厨·②车专站双泳池仅$24k！）", zone: "北角/太古/西湾河", addr: "西湾河太康街38号（恒基临海双泳池旗舰会所）",
+    lng: 114.22459, lat: 22.28508, routeId: "R02_SWH", stopName: "②车：嘉亨湾·逸涛湾专站(-8站)",
+    rooms: "正2房+梗厨", helperType: "527呎宽敞两房梗厨（双泳池会所）", size: 527, age: 21, rent: 24000, busFee: 1445, schoolMins: 24,
+    tier: "S", badge: "②车专站·双泳池$24k!", rank: 5,
+    schoolDesc: "<strong>②车「嘉亨湾、逸涛湾」门口原地落车</strong>（$1,445·东廊24分到校）",
+    wkMins: 34, wkDesc: "港铁3站7分钟到<strong>北角渣华道中港通跨境巴</strong>直达深圳湾",
+    portal: "中原地产", agency: "中原实盘 DKB652", url: "https://hk.centanet.com/findproperty/detail/%E5%98%89%E4%BA%A8%E7%81%A3_DKB652",
+    schemes: ["schoolOnly"], defaultStarred: false
+  },
+  {
+    id: "u-DJC438", starKey: "https://hk.centanet.com/findproperty/detail/%e9%80%b8%e6%bf%a4%e7%81%a3_djc438",
+    name: "逸涛湾 夏池轩2座低层B（太古+新鸿基561呎大2房梗厨！）", zone: "北角/太古/西湾河", addr: "西湾河太安街28号（25年临海泳池名盘）",
+    lng: 114.22360, lat: 22.28445, routeId: "R02_SWH", stopName: "②车：嘉亨湾·逸涛湾专站(-8站)",
+    rooms: "大2房+梗厨", helperType: "561呎太古大两房梗厨（泳池会所）", size: 561, age: 25, rent: 27800, busFee: 1445, schoolMins: 24,
+    tier: "S", badge: "②车专站·太古561呎大2房", rank: 12,
+    schoolDesc: "<strong>②车「嘉亨湾、逸涛湾」门口原地落车</strong>（$1,445·东廊24分到校）",
+    wkMins: 34, wkDesc: "港铁3站到<strong>北角渣华道跨境巴站</strong>过海去深圳湾",
+    portal: "中原地产", agency: "中原实盘 DJC438", url: "https://hk.centanet.com/findproperty/detail/%E9%80%B8%E6%BF%A4%E7%81%A3_DJC438",
+    schemes: ["schoolOnly", "helper"], defaultStarred: false
+  },
+  {
+    id: "u-DRH783", starKey: "https://hk.centanet.com/findproperty/detail/%e6%b5%b7%e5%be%b7%e5%9c%92_drh783",
+    name: "海德园 1期 3座低层E室（太古1年全新！537呎梗厨大2房）", zone: "北角/太古/西湾河", addr: "柴湾常安街99号（太古全新泳池会所·认准537呎+梗厨则）",
+    lng: 114.24395, lat: 22.26619, routeId: "R01_SSW", stopName: "①车：柴湾警宿/雅丽阁(-4站)",
+    rooms: "大2房+梗厨", helperType: "537呎太古全新独立梗厨两房（另有573呎2房套DRH828 $28k）", size: 537, age: 1, rent: 23800, busFee: 1605, schoolMins: 27,
+    tier: "S", badge: "①车-4站·太古1年全新$23.8k", rank: 6,
+    schoolDesc: "<strong>①车倒数第4站原地落车</strong>（$1,605·仅经杏花邨即直飞东廊约27分到校！）",
+    wkMins: 36, wkDesc: "接驳杏花邨/柴湾港铁→北角渣华道跨境巴士站",
+    portal: "中原地产", agency: "中原实盘 DRH783", url: "https://hk.centanet.com/findproperty/detail/%E6%B5%B7%E5%BE%B7%E5%9C%92_DRH783",
+    schemes: ["schoolOnly"], defaultStarred: false
   }
 ];
 
@@ -3233,7 +3381,7 @@ function getActivePool() {
 // ==================== 4. 状态管理 + 永久防丢收藏 + Supabase 多人实时云协同引擎 ====================
 const APP_ID = "shcsps-rent";
 const SHARED_NS_PREFIX = "shcsps_rent::";
-const SCHEMA_VER = 18;
+const SCHEMA_VER = 19;
 const CLOUD_PASS_KEY = `collab_pass_${APP_ID}_v1`; // NEVER bump _v1 so saved login persists across updates
 const CLOUD_VIEW_KEY = `collab_view_${APP_ID}_v1`;
 const CLOUD_ROWS_CACHE_KEY = `collab_rows_cache_${APP_ID}_v1`; // NEVER bump _v1 so offline cache persists
@@ -4166,7 +4314,7 @@ function drawMap() {
   });
 
   const selectedItem = getActivePool().find(x => x.id === state.selectedId);
-  const highlightRouteId = state.activeRoute || (selectedItem ? selectedItem.routeId : null);
+  const highlightRouteId = state.activeRoute || (selectedItem ? resolveRouteId(selectedItem) : null);
 
   // Draw BOTH Tung Chung Line (Olympic -> West Kln -> HK Stn) AND Western Harbour Crossing corridors on Unified Map!
   {
@@ -4282,7 +4430,7 @@ function drawFivePointStar(ctx, cx, cy, spikes, outerR, innerR) {
   visibleRows.forEach(it => {
     if (it.id === state.selectedId || isItemStarred(it)) return;
     const p = project(it.lng, it.lat);
-    const rtColor = (BUS_ROUTES[it.routeId] || BUS_ROUTES.CW).color;
+    const rtColor = (BUS_ROUTES[resolveRouteId(it)] || BUS_ROUTES.R06_CH).color;
     ctx.save();
     ctx.fillStyle = rtColor;
     ctx.strokeStyle = "#ffffff";
@@ -4333,7 +4481,7 @@ function drawFivePointStar(ctx, cx, cy, spikes, outerR, innerR) {
   // Draw Selected Property Highlight + Connector
   if (selectedItem) {
     const pSel = project(selectedItem.lng, selectedItem.lat);
-    const rt = BUS_ROUTES[selectedItem.routeId] || BUS_ROUTES.CW;
+    const rt = BUS_ROUTES[resolveRouteId(selectedItem)] || BUS_ROUTES.R06_CH;
 
     // Dashed connector from selected property to School (if walk) or nearest stop on route
     let nearestStop = SCHOOL_COORD;
@@ -4675,7 +4823,7 @@ canvasWrapEl.addEventListener("wheel", e => {
 function renderLegend() {
   const box = document.getElementById("routeLegendList");
   const selectedItem = getActivePool().find(x => x.id === state.selectedId);
-  const hi = state.activeRoute || (selectedItem ? selectedItem.routeId : null);
+  const hi = state.activeRoute || (selectedItem ? resolveRouteId(selectedItem) : null);
 
   box.innerHTML = Object.values(BUS_ROUTES).filter(r => r.id !== "WALK").map(rt => {
     const cls = hi ? (hi === rt.id ? "active-route" : "dimmed") : "";
@@ -4918,15 +5066,20 @@ function buildModeControls() {
         <option value="M:18">≤ 18 分钟</option>
         <option value="M:25">≤ 25 分钟</option>
       </optgroup>
-      <optgroup label="── 官方校车路线 ──">
+      <optgroup label="── 官方12条真实校车子线路 ──">
         <option value="RT:WALK">免校车纯步行 ($0)</option>
-        <option value="RT:CW">中上环/西营盘/香港站 ($1,120)</option>
-        <option value="RT:WEST">西区线 ($1,120–1,135)</option>
-        <option value="RT:ML">西半山线 ($1,120–1,295)</option>
-        <option value="RT:WC">湾仔/炮台山半山线</option>
-        <option value="RT:NP">北角专线 ($1,375)</option>
-        <option value="RT:EAST">太古/康怡/嘉亨湾线</option>
-        <option value="RT:SOUTH">南区海怡线</option>
+        <option value="RT:R06_CH">⑥ 中环香港站·荷李活道(7站·$1,120)</option>
+        <option value="RT:R07_SYP">⑦ 西营盘德辅道西(5站·$1,120)</option>
+        <option value="RT:R08_KT">⑧ 坚尼地城·石塘咀(11站·$1,120/1,135)</option>
+        <option value="RT:R09_BON">⑨ 般咸道·柏道短途(5站·$1,120)</option>
+        <option value="RT:R10_ML">⑩ 西半山线(8站·满20人开)</option>
+        <option value="RT:R05_WC">⑤ 湾仔·铜锣湾·宝马山线(17站)</option>
+        <option value="RT:R04_NP">④ 北角区专线(13站·$1,375)</option>
+        <option value="RT:R02_SWH">② 西湾河·鰂鱼涌·康怡车(12站·$1,445)</option>
+        <option value="RT:R03_TKS">③ 筲箕湾耀东·太古城车(11站)</option>
+        <option value="RT:R01_SSW">① 柴湾·小西湾·杏花邨车(15站·$1,605)</option>
+        <option value="RT:R11_ALC">⑪ 南区A：黄竹坑·深湾轩·海怡(12站)</option>
+        <option value="RT:R12_POK">⑫ 南区B：香港仔·置富·薄扶林(16站)</option>
       </optgroup>
     </select>
   `;
@@ -5145,7 +5298,7 @@ function matchesCommonFilters(it) {
     if (state.helperFilter === "STD2" && !(hTxt.includes("2房") && it.size < 500 && !/储物/.test(hTxt))) return false;
   }
 
-  if (state.routeFilter !== "ALL" && it.routeId !== state.routeFilter) return false;
+  if (state.routeFilter !== "ALL" && resolveRouteId(it) !== state.routeFilter) return false;
   if (it.schoolMins > state.maxSchoolMins) return false;
   if ((it.wkMins || 99) > state.maxWkMins) return false;
   if (state.portalFilter !== "ALL" && !(it.portal || "").includes(state.portalFilter)) return false;
@@ -5192,7 +5345,7 @@ function renderSingleRowHtml(it, isObsoleteDrawer = false) {
   const ageHtml = it.age <= 10 ? `<span class="tag tag-new">${it.age === 0 ? "0年全新" : it.age + "年新"}</span>` : `${it.age}年`;
   const totalCost = it.rent + it.busFee;
   const totalStr = it.busFee > 0 ? `总账 $${totalCost.toLocaleString()} (含校车)` : `总账 $${totalCost.toLocaleString()} ($0校车)`;
-  const rt = BUS_ROUTES[it.routeId] || BUS_ROUTES.CW;
+  const rt = BUS_ROUTES[resolveRouteId(it)] || BUS_ROUTES.R06_CH;
   let agClass = "ag-centa";
   if ((it.portal || "").includes("美联")) agClass = "ag-midland";
   else if ((it.portal || "").includes("28Hse")) agClass = "ag-28hse";
