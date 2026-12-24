@@ -3,7 +3,7 @@
 <head>
 <meta charset="UTF-8" />
 <meta name="viewport" content="width=device-width, initial-scale=1.0, minimum-scale=0.15, maximum-scale=5.0, user-scalable=yes" />
-<title>嘉诺撒圣心私立部 · 精选收藏与中介推荐总表（多人实时云协同版 V21.0 · 极简灰线与弧角拖拽缩放）</title>
+<title>嘉诺撒圣心私立部 · 精选收藏总表 × 官方校车地铁楼盘图（多人实时云协同版 V22.0）</title>
 <style>
   :root {
     --bg: #f1f5f9;
@@ -1479,6 +1479,70 @@
       max-height: none !important;
     }
   }
+
+  /* Top Page Switcher Tabs (V22.0 Dual-Page Workspace) */
+  .top-page-tabs {
+    display: inline-flex;
+    align-items: center;
+    gap: 5px;
+    margin-top: 8px;
+    padding: 3.5px;
+    border-radius: 10px;
+    background: rgba(15, 23, 42, 0.45);
+    border: 1px solid rgba(255, 255, 255, 0.20);
+  }
+
+  .top-page-tab {
+    border: none;
+    background: transparent;
+    color: #cbd5e1;
+    font-family: inherit;
+    font-size: 12.2px;
+    font-weight: 800;
+    padding: 5.5px 14px;
+    border-radius: 7px;
+    cursor: pointer;
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    transition: all 0.15s ease;
+  }
+
+  .top-page-tab:hover {
+    color: #ffffff;
+    background: rgba(255, 255, 255, 0.10);
+  }
+
+  .top-page-tab.active {
+    background: #ffffff;
+    color: #0f172a;
+    box-shadow: 0 2px 8px rgba(15, 23, 42, 0.25);
+  }
+
+  .top-page-tab .tab-pill-tag {
+    font-size: 10px;
+    font-weight: 800;
+    padding: 1px 6px;
+    border-radius: 999px;
+    background: rgba(255, 255, 255, 0.18);
+    color: #fde047;
+  }
+
+  .top-page-tab.active .tab-pill-tag {
+    background: #dbeafe;
+    color: #1d4ed8;
+  }
+
+  .bus-map-iframe {
+    width: 100%;
+    height: calc(100vh - 102px);
+    min-height: 620px;
+    border: 1px solid var(--border-strong);
+    border-radius: 12px;
+    background: #FAF5EC;
+    display: block;
+    box-shadow: 0 4px 16px rgba(15, 23, 42, 0.08);
+  }
 </style>
 </head>
 <body>
@@ -1533,9 +1597,9 @@ window.__SUPABASE_CONFIG__ = {
 
   <div class="hero">
     <div class="hero-top-line">
-      <h1>嘉诺撒圣心学校私立部（坚道34号）· 跨方案精选收藏与中介推荐总表</h1>
+      <h1>嘉诺撒圣心学校私立部（坚道34号）· 选房协同与校车通勤双视图系统</h1>
       <div class="hero-right-group">
-        <span class="hero-badge">V21.0 12条真实校车线 · 三向灰线弧角拖拽地图 · 默认总账升序</span>
+        <span class="hero-badge">V22.0 双页切换版 · 132站核准校车地铁楼盘图 · 默认总账升序</span>
         <button type="button" class="cloud-mini-btn" style="background:rgba(16,185,129,0.32);border-color:rgba(110,231,183,0.6);" onclick="refreshListingsFeed(true)" title="同步全网最新上下架状态与租金变动">🔄 刷新房源</button>
         <span class="cloud-pill">
           <span class="cloud-dot syncing" id="cloudDot"></span>
@@ -1545,7 +1609,19 @@ window.__SUPABASE_CONFIG__ = {
         </span>
       </div>
     </div>
+    <div class="top-page-tabs" role="tablist">
+      <button type="button" class="top-page-tab active" id="topTabBtnRent" onclick="switchTopPageTab('rent')">
+        <span>📋 严选房源与多人协同总表</span>
+        <span class="tab-pill-tag">实时云同步</span>
+      </button>
+      <button type="button" class="top-page-tab" id="topTabBtnMap" onclick="switchTopPageTab('map')">
+        <span>🗺️ 校车 × 地铁 × 关注楼盘全图（2026-2027）</span>
+        <span class="tab-pill-tag">12段132站核准</span>
+      </button>
+    </div>
   </div>
+
+  <div id="pageViewRent" style="display:flex;flex-direction:column;gap:7px;">
 
   <!-- Concise Top Explanation of All 6 Schemes (Click any card to filter unified table; click again to cancel!) -->
   <div class="insight-wrap" id="insightWrap">
@@ -1711,9 +1787,32 @@ window.__SUPABASE_CONFIG__ = {
 
   </div>
 
+  </div><!-- /#pageViewRent -->
+
+  <div id="pageViewBusMap" style="display:none;width:100%;">
+    <iframe id="busMapIframe" class="bus-map-iframe" data-src="school_bus_map.html?v=22.0" title="嘉诺撒圣心学校私立部 · 校车 × 地铁 × 关注楼盘地图 2026-2027"></iframe>
+  </div>
+
 </div>
 
 <script>
+function switchTopPageTab(tab) {
+  const isMap = tab === "map";
+  document.getElementById("pageViewRent").style.display = isMap ? "none" : "flex";
+  document.getElementById("pageViewBusMap").style.display = isMap ? "block" : "none";
+  document.getElementById("topTabBtnRent").classList.toggle("active", !isMap);
+  document.getElementById("topTabBtnMap").classList.toggle("active", isMap);
+  if (isMap) {
+    const ifr = document.getElementById("busMapIframe");
+    if (ifr && !ifr.getAttribute("src")) {
+      ifr.setAttribute("src", ifr.getAttribute("data-src"));
+    } else if (ifr && ifr.contentWindow) {
+      try { ifr.contentWindow.dispatchEvent(new Event("resize")); } catch (e) {}
+    }
+  } else {
+    setTimeout(() => { if (typeof resizeCanvas === "function") resizeCanvas(); }, 30);
+  }
+}
 // ==================== 1. 真实地理轮廓（香港岛 + 鸭脷洲 + 九龙半岛 WGS84 坐标） ====================
 const HK_ISLAND_POLY = [
   [114.1264,22.2834],[114.1292,22.2856],[114.1314,22.2859],[114.1373,22.2893],
@@ -3459,7 +3558,7 @@ function getActivePool() {
 // ==================== 4. 状态管理 + 永久防丢收藏 + Supabase 多人实时云协同引擎 ====================
 const APP_ID = "shcsps-rent";
 const SHARED_NS_PREFIX = "shcsps_rent::";
-const SCHEMA_VER = 21;
+const SCHEMA_VER = 22;
 const CLOUD_PASS_KEY = `collab_pass_${APP_ID}_v1`; // NEVER bump _v1 so saved login persists across updates
 const CLOUD_VIEW_KEY = `collab_view_${APP_ID}_v1`;
 const CLOUD_ROWS_CACHE_KEY = `collab_rows_cache_${APP_ID}_v1`; // NEVER bump _v1 so offline cache persists
