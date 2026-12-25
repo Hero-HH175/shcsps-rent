@@ -1,13 +1,13 @@
 {
-  "updatedAt": "2026-12-25 13:52",
-  "scannedTotal": 3613,
+  "updatedAt": "2026-12-25 23:40",
+  "scannedTotal": 3604,
   "offMarketKeys": [
     "https://hk.centanet.com/findproperty/detail/%e6%9d%8f%e8%8a%b1%e9%82%a8_dgd930",
     "https://hk.centanet.com/findproperty/detail/%e6%9d%8f%e8%8a%b1%e9%82%a8_dge382",
     "https://hk.centanet.com/findproperty/detail/%e6%9f%8f%e6%99%af%e7%81%a3_svr715"
   ],
   "priceUpdates": {
-    "https://hk.centanet.com/findproperty/detail/%e5%98%89%e4%ba%a8%e7%81%a3_dkb652": 27000,
+    "https://hk.centanet.com/findproperty/detail/%e5%ad%b8%e5%a3%ab%e8%87%ba_lin000": 31000,
     "https://hk.centanet.com/findproperty/detail/%e6%b5%b7%e5%be%b7%e5%9c%92_drh828": 28000
   },
   "newListings": [
@@ -83,7 +83,7 @@
       "modes": [
         "olympic"
       ],
-      "name": "浪澄湾 8座（A室 2房）",
+      "name": "浪澄湾 8座（中层 A室 2房）",
       "zone": "奥运海滨(穿梭巴+步8分)",
       "addr": "奥运 海輝道8号（距奥运站步行约8分钟）",
       "lng": 114.15621300000001,
@@ -210,6 +210,39 @@
       "firstSeenAt": "2026-12-22 23:33"
     },
     {
+      "id": "new-oly-SWK020",
+      "starKey": "https://hk.centanet.com/findproperty/detail/%e5%90%9b%e5%8c%af%e6%b8%af_swk020",
+      "modes": [
+        "olympic"
+      ],
+      "name": "君汇港 名汇 (3座)（中层 F室 2房）",
+      "zone": "奥运站天桥直连(1-6分)",
+      "addr": "奥运 深旺道8号（距奥运站步行约7分钟）",
+      "lng": 114.159329,
+      "lat": 22.321879,
+      "routeId": "CW",
+      "stopName": "奥运站→香港站接$1,120校车",
+      "mtrWalk": 7,
+      "rooms": "大2房",
+      "helperType": "541呎阔绰两房梗厨",
+      "size": 541,
+      "age": 20,
+      "rent": 30000,
+      "busFee": 1120,
+      "schoolMins": 22,
+      "olyRank": 12,
+      "olyTier": "C",
+      "olyBadge": "541呎大2房新盘",
+      "schoolDesc": "<strong>步行7分进奥运站→东涌线2站5分香港站→接$1,120官方校车</strong>",
+      "wkMins": 15,
+      "wkDesc": "<span class='commute-fast'>15分到西九龙站</span>：奥运站东涌线1站2分直达九龙站",
+      "portal": "中原地产",
+      "agency": "中原实时新盘 SWK020",
+      "url": "https://hk.centanet.com/findproperty/detail/%E5%90%9B%E5%8C%AF%E6%B8%AF_SWK020",
+      "isNew": true,
+      "firstSeenAt": "2026-12-25 23:40"
+    },
+    {
       "id": "new-oly-SWK423",
       "starKey": "https://hk.centanet.com/findproperty/detail/%e5%90%9b%e5%8c%af%e6%b8%af_swk423",
       "modes": [
@@ -241,39 +274,6 @@
       "url": "https://hk.centanet.com/findproperty/detail/%E5%90%9B%E5%8C%AF%E6%B8%AF_SWK423",
       "isNew": true,
       "firstSeenAt": "2026-12-23 23:45"
-    },
-    {
-      "id": "new-oly-SIB779",
-      "starKey": "https://hk.centanet.com/findproperty/detail/%e5%b8%9d%e5%b3%af%e8%b1%aa%e8%8b%91_sib779",
-      "modes": [
-        "olympic"
-      ],
-      "name": "帝峯豪苑（低层 D室 3房 (1套房)）",
-      "zone": "奥运站天桥直连(1-6分)",
-      "addr": "奥运 斧山道183号（距奥运站步行约7分钟）",
-      "lng": 114.207693,
-      "lat": 22.340662,
-      "routeId": "CW",
-      "stopName": "奥运站→香港站接$1,120校车",
-      "mtrWalk": 7,
-      "rooms": "正3房",
-      "helperType": "独立有窗第3房住菲佣",
-      "size": 844,
-      "age": 26,
-      "rent": 34000,
-      "busFee": 1120,
-      "schoolMins": 22,
-      "olyRank": 12,
-      "olyTier": "N",
-      "olyBadge": "正3房新上架",
-      "schoolDesc": "<strong>步行7分进奥运站→东涌线2站5分香港站→接$1,120官方校车</strong>",
-      "wkMins": 15,
-      "wkDesc": "<span class='commute-fast'>15分到西九龙站</span>：奥运站东涌线1站2分直达九龙站",
-      "portal": "中原地产",
-      "agency": "中原实时新盘 SIB779",
-      "url": "https://hk.centanet.com/findproperty/detail/%E5%B8%9D%E5%B3%AF%E8%B1%AA%E8%8B%91_SIB779",
-      "isNew": true,
-      "firstSeenAt": "2026-12-22 23:33"
     },
     {
       "id": "new-hk-TIS574",
@@ -962,6 +962,39 @@
       "url": "https://hk.centanet.com/findproperty/detail/%E6%B5%B7%E6%80%A1%E5%8D%8A%E5%B3%B6_TJB332",
       "isNew": true,
       "firstSeenAt": "2026-12-24 23:39"
+    },
+    {
+      "id": "new-oly-SIB779",
+      "starKey": "https://hk.centanet.com/findproperty/detail/%e5%b8%9d%e5%b3%af%e8%b1%aa%e8%8b%91_sib779",
+      "modes": [
+        "olympic"
+      ],
+      "name": "帝峯豪苑（低层 D室 3房 (1套房)）",
+      "zone": "奥运站天桥直连(1-6分)",
+      "addr": "奥运 斧山道183号（距奥运站步行约7分钟）",
+      "lng": 114.207693,
+      "lat": 22.340662,
+      "routeId": "CW",
+      "stopName": "奥运站→香港站接$1,120校车",
+      "mtrWalk": 7,
+      "rooms": "正3房",
+      "helperType": "独立有窗第3房住菲佣",
+      "size": 844,
+      "age": 26,
+      "rent": 34000,
+      "busFee": 1120,
+      "schoolMins": 22,
+      "olyRank": 12,
+      "olyTier": "N",
+      "olyBadge": "正3房新上架",
+      "schoolDesc": "<strong>步行7分进奥运站→东涌线2站5分香港站→接$1,120官方校车</strong>",
+      "wkMins": 15,
+      "wkDesc": "<span class='commute-fast'>15分到西九龙站</span>：奥运站东涌线1站2分直达九龙站",
+      "portal": "中原地产",
+      "agency": "中原实时新盘 SIB779",
+      "url": "https://hk.centanet.com/findproperty/detail/%E5%B8%9D%E5%B3%AF%E8%B1%AA%E8%8B%91_SIB779",
+      "isNew": true,
+      "firstSeenAt": "2026-12-22 23:33"
     },
     {
       "id": "new-oly-SUM307",
