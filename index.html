@@ -3,7 +3,7 @@
 <head>
 <meta charset="UTF-8" />
 <meta name="viewport" content="width=device-width, initial-scale=1.0, minimum-scale=0.15, maximum-scale=5.0, user-scalable=yes" />
-<title>嘉诺撒圣心私立部 · 1.校车地铁楼盘图 ⇄ 2.严选房源总表 ⇄ 3.小四早间作息指南（V25.0 价格核验版）</title>
+<title>嘉诺撒圣心私立部 · 1.校车地铁楼盘图 ⇄ 2.严选房源总表 ⇄ 3.小四早间作息指南（V26.0 复选筛选版）</title>
 <style>
   :root {
     --bg: #f1f5f9;
@@ -818,6 +818,159 @@
     border-color: #2563eb;
     color: #1e40af;
     font-weight: 800;
+  }
+
+  /* V26.0 Multi-Select Popover Dropdowns in Table Header */
+  .ms-btn {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 2px;
+    width: 100%;
+    max-width: 100%;
+    min-width: 0;
+    font-family: inherit;
+    font-size: 9.6px;
+    font-weight: 600;
+    padding: 2.5px 4px;
+    border: 1px solid var(--border-strong);
+    border-radius: 4px;
+    background: #ffffff;
+    color: var(--sub);
+    cursor: pointer;
+    outline: none;
+    text-align: left;
+    transition: border-color 0.12s, background 0.12s;
+  }
+
+  .ms-btn:hover {
+    border-color: var(--blue);
+    color: var(--ink);
+  }
+
+  .ms-btn.active-filter {
+    background: #dbeafe;
+    border-color: #2563eb;
+    color: #1e40af;
+    font-weight: 800;
+  }
+
+  .ms-btn-txt {
+    flex: 1;
+    min-width: 0;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+  }
+
+  .ms-caret {
+    flex-shrink: 0;
+    font-size: 8.5px;
+    opacity: 0.75;
+  }
+
+  .ms-portal-menu {
+    position: fixed;
+    z-index: 9850;
+    min-width: 205px;
+    max-width: 275px;
+    max-height: min(430px, 74vh);
+    overflow-y: auto;
+    background: #ffffff;
+    border: 1px solid #94a3b8;
+    border-radius: 9px;
+    box-shadow: 0 12px 32px rgba(15, 23, 42, 0.22);
+    padding: 6px;
+    font-size: 11.5px;
+    color: var(--ink);
+    display: none;
+  }
+
+  .ms-portal-menu.open {
+    display: block;
+  }
+
+  .ms-menu-top {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 6px;
+    padding: 2px 4px 6px;
+    border-bottom: 1px solid var(--border);
+    margin-bottom: 4px;
+    position: sticky;
+    top: -6px;
+    background: #ffffff;
+    z-index: 2;
+  }
+
+  .ms-menu-title {
+    font-size: 11px;
+    font-weight: 800;
+    color: var(--ink);
+  }
+
+  .ms-menu-actions {
+    display: inline-flex;
+    gap: 4px;
+  }
+
+  .ms-act-btn {
+    border: 1px solid var(--border-strong);
+    background: #f8fafc;
+    color: var(--sub);
+    font-size: 10px;
+    font-weight: 700;
+    padding: 1.5px 6px;
+    border-radius: 4px;
+    cursor: pointer;
+  }
+
+  .ms-act-btn:hover {
+    border-color: var(--blue);
+    color: var(--blue);
+    background: #eff6ff;
+  }
+
+  .ms-sec-hdr {
+    font-size: 10px;
+    font-weight: 800;
+    color: var(--muted);
+    padding: 5px 5px 2px;
+    letter-spacing: 0.2px;
+  }
+
+  .ms-opt {
+    display: flex;
+    align-items: center;
+    gap: 6px;
+    padding: 4px 6px;
+    border-radius: 5px;
+    cursor: pointer;
+    user-select: none;
+    line-height: 1.28;
+    font-size: 11.2px;
+    font-weight: 600;
+    color: var(--ink);
+  }
+
+  .ms-opt:hover {
+    background: #f1f5f9;
+  }
+
+  .ms-opt.checked {
+    background: #eff6ff;
+    color: #1d4ed8;
+    font-weight: 800;
+  }
+
+  .ms-opt input {
+    margin: 0;
+    width: 13px;
+    height: 13px;
+    accent-color: #1d4ed8;
+    cursor: pointer;
+    flex-shrink: 0;
   }
 
   .star-col {
@@ -2099,7 +2252,7 @@ window.__SUPABASE_CONFIG__ = {
     <div class="hero-top-line">
       <h1>嘉诺撒圣心学校私立部（坚道34号）· 校车地铁楼盘图 &amp; 多人协同选房 &amp; 早间作息指南</h1>
       <div class="hero-right-group">
-        <span class="hero-badge">V25.0 书签三页版 · 新增全网实时价格核验与新旧价对比列</span>
+        <span class="hero-badge">V26.0 书签三页版 · 表头多选复选筛选 · 实时价格核验列</span>
         <button type="button" class="cloud-mini-btn" style="background:rgba(16,185,129,0.32);border-color:rgba(110,231,183,0.6);" onclick="refreshListingsFeed(true)" title="同步全网最新上下架状态与租金变动">🔄 刷新房源</button>
         <span class="cloud-pill">
           <span class="cloud-dot syncing" id="cloudDot"></span>
@@ -4347,7 +4500,7 @@ function getActivePool() {
 // ==================== 4. 状态管理 + 永久防丢收藏 + Supabase 多人实时云协同引擎 ====================
 const APP_ID = "shcsps-rent";
 const SHARED_NS_PREFIX = "shcsps_rent::";
-const SCHEMA_VER = 25;
+const SCHEMA_VER = 26;
 const CLOUD_PASS_KEY = `collab_pass_${APP_ID}_v1`; // NEVER bump _v1 so saved login persists across updates
 const CLOUD_VIEW_KEY = `collab_view_${APP_ID}_v1`;
 const CLOUD_ROWS_CACHE_KEY = `collab_rows_cache_${APP_ID}_v1`; // NEVER bump _v1 so offline cache persists
@@ -4505,22 +4658,32 @@ function savePersonalViewPrefs() {
 
 const savedView = loadPersonalViewPrefs();
 
+function createEmptyMsSets() {
+  return {
+    zones: new Set(),
+    zoneFlags: new Set(),
+    schemes: new Set(),
+    schemeFlags: new Set(),
+    rooms: new Set(),
+    ages: new Set(),
+    rents: new Set(),
+    priceDiffs: new Set(),
+    helpers: new Set(),
+    schoolMins: new Set(),
+    routes: new Set(),
+    wkMins: new Set(),
+    portals: new Set(),
+    portalFlags: new Set()
+  };
+}
+
 let state = {
   mode: "unified",
-  onlyStarred: false, // Toggled by clicking "藏" in table first row!
-  schemeFilter: "ALL", // Filter by scheme card or header dropdown!
+  onlyStarred: false,
+  ms: createEmptyMsSets(),
   tier: "ALL_MAIN",
-  zone: "ALL",
-  roomFilter: "ALL",
-  maxAge: 99,
-  customCap: 0, // 0 = show all curated shortlist items (no artificial cap!)
-  helperFilter: "ALL",
-  routeFilter: "ALL",
-  maxSchoolMins: 99,
-  maxWkMins: 99,
-  portalFilter: "ALL",
   q: "",
-  sort: "total_asc", // Always default to Rent + School Bus Fee ascending!
+  sort: "total_asc",
   activeRoute: null,
   selectedId: "ag-AA2200360",
   mapCardMinimized: false,
@@ -4543,14 +4706,13 @@ function getItemSchemes(it) {
 
 function toggleSchemeCardFilter(schemeMode, ev) {
   if (ev) ev.stopPropagation();
-  const targetVal = "M:" + schemeMode;
-  state.schemeFilter = (state.schemeFilter === targetVal) ? "ALL" : targetVal;
-  const sel = document.getElementById("hfScheme");
-  if (sel) sel.value = state.schemeFilter;
-  if (schemeMode === "olympic" && state.schemeFilter !== "ALL") {
-    zoomPreset("olympic");
-  } else if (state.schemeFilter !== "ALL" && schemeMode === "agent") {
-    zoomPreset("core");
+  const s = state.ms.schemes;
+  if (s.has(schemeMode)) {
+    s.delete(schemeMode);
+  } else {
+    s.add(schemeMode);
+    if (schemeMode === "olympic") zoomPreset("olympic");
+    else if (schemeMode === "agent") zoomPreset("core");
   }
   syncHeaderControlsUI();
   renderAll();
@@ -5998,19 +6160,10 @@ function toggleRoute(rid) {
 
 function resetFilterStateForMode() {
   state.onlyStarred = false;
-  state.schemeFilter = "ALL";
+  state.ms = createEmptyMsSets();
   state.tier = "ALL_MAIN";
-  state.zone = "ALL";
-  state.roomFilter = "ALL";
-  state.maxAge = 99;
-  state.customCap = 0;
-  state.priceDiffFilter = "ALL";
-  state.helperFilter = "ALL";
-  state.routeFilter = "ALL";
-  state.maxSchoolMins = 99;
-  state.maxWkMins = 99;
-  state.portalFilter = "ALL";
   state.sort = "total_asc";
+  closeMsMenu();
 }
 
 function switchMode() {
@@ -6034,67 +6187,414 @@ function resetAllHeaderFilters() {
   renderAll();
 }
 
-function onHeaderSelectChange(kind, val) {
-  if (kind === "zoneTier") {
-    if (val === "ALL") {
-      state.zone = "ALL";
-      state.tier = "ALL_MAIN";
-    } else if (val.startsWith("Z:")) {
-      state.zone = val.slice(2);
-      state.tier = "ALL_MAIN";
-    } else if (val.startsWith("T:")) {
-      state.tier = val.slice(2);
-      state.zone = "ALL";
-    }
-  } else if (kind === "roomAge") {
-    if (val === "ALL") {
-      state.roomFilter = "ALL";
-      state.maxAge = 99;
-    } else if (val.startsWith("R:")) {
-      state.roomFilter = val.slice(2);
-      state.maxAge = 99;
-    } else if (val.startsWith("A:")) {
-      state.maxAge = parseInt(val.slice(2), 10) || 99;
-      state.roomFilter = "ALL";
-    }
-  } else if (kind === "priceSort") {
-    if (val.startsWith("SORT:")) {
-      state.sort = val.slice(5);
-    } else if (val.startsWith("CAP:")) {
-      state.customCap = parseInt(val.slice(4), 10) || 0;
-    }
-  } else if (kind === "priceDiff") {
-    state.priceDiffFilter = val;
-  } else if (kind === "helper") {
-    state.helperFilter = val;
-  } else if (kind === "route") {
-    state.routeFilter = val;
-  } else if (kind === "school") {
-    if (val === "ALL") {
-      state.maxSchoolMins = 99;
-      state.routeFilter = "ALL";
-    } else if (val.startsWith("M:")) {
-      state.maxSchoolMins = parseInt(val.slice(2), 10) || 99;
-      state.routeFilter = "ALL";
-    } else if (val.startsWith("RT:")) {
-      state.routeFilter = val.slice(3);
-      state.maxSchoolMins = 99;
-    }
-  } else if (kind === "scheme") {
-    state.schemeFilter = val;
-  } else if (kind === "wk") {
-    state.maxWkMins = val === "ALL" ? 99 : (parseInt(val, 10) || 99);
-  } else if (kind === "portal") {
-    if (val === "TRASH") {
-      state.tier = "TRASH";
-      state.portalFilter = "ALL";
-    } else {
-      if (state.tier === "TRASH") state.tier = "ALL_MAIN";
-      state.portalFilter = val;
-    }
+// ==================== V26.0 Floating Multi-Select Header Dropdown Engine ====================
+const MS_COL_SCHEMA = {
+  zoneTier: {
+    title: "屋苑 / 片区筛选（可多选）",
+    defaultText: "全部精选片区",
+    sections: [
+      {
+        header: "地理位置（满足任一勾选）",
+        setKey: "zones",
+        options: [
+          ["西半山/中上环", "西半山 / 般咸道 / 上环"],
+          ["西营盘/石塘咀/港大", "西营盘 / 石塘咀 / 港大"],
+          ["坚尼地城海旁", "坚尼地城海旁"],
+          ["湾仔", "湾仔大道东"],
+          ["北角/太古/西湾河", "北角 / 康怡 / 嘉亨湾"],
+          ["南区海怡", "南区（深湾轩/海怡）"],
+          ["九龙奥运站", "九龙奥运站地铁圈"]
+        ]
+      },
+      {
+        header: "跟进状态 / 扩展盘源",
+        setKey: "zoneFlags",
+        options: [
+          ["FOLLOW", "📞 仅看待约看 / 重点谈"],
+          ["INC_NEW", "🔥 并入全网新抓候选盘"]
+        ]
+      }
+    ]
+  },
+  scheme: {
+    title: "所属方案筛选（可多选）",
+    defaultText: "全部方案",
+    sections: [
+      {
+        header: "按方案复选（满足任一）",
+        setKey: "schemes",
+        options: [
+          ["agent", "🤝 中介推荐"],
+          ["dual", "方案一 · 2房双核"],
+          ["schoolOnly", "方案二 · 2房陪读"],
+          ["helper", "方案三 · 菲佣陪读"],
+          ["helperDual", "方案四 · 港岛三核"],
+          ["olympic", "方案五 · 奥运地铁"]
+        ]
+      },
+      {
+        header: "附加筛选条件",
+        setKey: "schemeFlags",
+        options: [
+          ["SELF_ONLY", "⭐ 排除纯中介单列盘"],
+          ["MULTI2", "★ 跨≥2方案重合优选"],
+          ["MULTI3", "🔥 跨≥3方案全能盘"]
+        ]
+      }
+    ]
+  },
+  roomAge: {
+    title: "户型与楼龄（可多选组合）",
+    defaultText: "全部户型/楼龄",
+    sections: [
+      {
+        header: "按户型复选（满足任一）",
+        setKey: "rooms",
+        options: [
+          ["3BR", "正3房 / 3房1套"],
+          ["MAID", "带原生工人 / 储物室"],
+          ["BIG2", "大两房 (≥500呎)"],
+          ["STD2", "标准两房 (<500呎)"]
+        ]
+      },
+      {
+        header: "按楼龄段复选（满足任一）",
+        setKey: "ages",
+        options: [
+          ["0_18", "0–18 年（全新/半新楼）"],
+          ["19_26", "19–26 年（千禧屋苑）"],
+          ["27_34", "27–34 年（成熟屋苑）"],
+          ["35_PLUS", "35 年以上（传统名盘）"]
+        ]
+      }
+    ]
+  },
+  priceSort: {
+    title: "排序与月租区间（区间可多选）",
+    defaultText: "总账低→高",
+    sortOptions: [
+      ["total_asc", "总账: 低→高 (默认)"],
+      ["rent_asc", "净月租: 低→高"],
+      ["rank", "综合推荐度置顶"],
+      ["school_asc", "到校时间: 快→慢"],
+      ["wk_asc", "去西九龙: 快→慢"],
+      ["age_asc", "楼龄: 新→旧"],
+      ["size_desc", "面积: 大→小"]
+    ],
+    sections: [
+      {
+        header: "月租区间复选（满足任一）",
+        setKey: "rents",
+        options: [
+          ["LE25", "≤ HK$25,000"],
+          ["25_28", "HK$25,001 – $28,000"],
+          ["28_30", "HK$28,001 – $30,000"],
+          ["30_33", "HK$30,001 – $33,000"],
+          ["GT33", "> HK$33,000"]
+        ]
+      }
+    ]
+  },
+  priceDiff: {
+    title: "价格变动 / 核验状态（可多选）",
+    defaultText: "全部核验状态",
+    sections: [
+      {
+        header: "核验状态复选（满足任一）",
+        setKey: "priceDiffs",
+        options: [
+          ["MISMATCH", "⚠️ 报价不符 / 外网更低"],
+          ["DOWN", "📉 业主已降价"],
+          ["UP", "📈 业主调涨"],
+          ["WARN", "🔒 仅内盘 / 下架 / 另费"],
+          ["OK", "✅ 官网实价一致"]
+        ]
+      }
+    ]
+  },
+  helper: {
+    title: "菲佣居住安置（可多选）",
+    defaultText: "全部空间类型",
+    sections: [
+      {
+        header: "安置方式复选（满足任一）",
+        setKey: "helpers",
+        options: [
+          ["3BR", "独立第3房 (正3房)"],
+          ["MAID", "原生工人房 / 储物房"],
+          ["BIG2", "大梗厨两房 (≥500呎)"],
+          ["STD2", "标准两房 (子母床)"]
+        ]
+      }
+    ]
+  },
+  school: {
+    title: "上学耗时与12条校车线（可多选）",
+    defaultText: "全部耗时/校车",
+    sections: [
+      {
+        header: "门到校耗时段（满足任一）",
+        setKey: "schoolMins",
+        options: [
+          ["LE6", "≤ 6 分钟 (极近步行)"],
+          ["7_12", "7 – 12 分钟"],
+          ["13_18", "13 – 18 分钟"],
+          ["19_25", "19 – 25 分钟"],
+          ["GT25", "> 25 分钟"]
+        ]
+      },
+      {
+        header: "官方12条真实校车子线（可多选）",
+        setKey: "routes",
+        options: [
+          ["WALK", "免校车纯步行 ($0)"],
+          ["R06_CH", "⑥ 中环香港站·荷李活道"],
+          ["R07_SYP", "⑦ 西营盘德辅道西(5站)"],
+          ["R08_KT", "⑧ 坚尼地城·石塘咀"],
+          ["R09_BON", "⑨ 般咸道·柏道短途(5站)"],
+          ["R10_ML", "⑩ 西半山线(满20人开)"],
+          ["R05_WC", "⑤ 湾仔·铜锣湾·宝马山"],
+          ["R04_NP", "④ 北角区专线($1,375)"],
+          ["R02_SWH", "② 西湾河·鰂鱼涌·康怡"],
+          ["R03_TKS", "③ 筲箕湾耀东·太古城"],
+          ["R01_SSW", "① 柴湾·小西湾·杏花邨"],
+          ["R11_ALC", "⑪ 南区A:黄竹坑·深湾轩·海怡"],
+          ["R12_POK", "⑫ 南区B:香港仔·置富·薄扶林"]
+        ]
+      }
+    ]
+  },
+  wk: {
+    title: "去西九龙→深圳耗时（可多选）",
+    defaultText: "全部通勤耗时",
+    sections: [
+      {
+        header: "去西九龙站耗时段（满足任一）",
+        setKey: "wkMins",
+        options: [
+          ["LE14", "≤ 14 分钟 (奥运极速)"],
+          ["15_18", "15 – 18 分钟 (西隧0换乘)"],
+          ["19_22", "19 – 22 分钟 (扶梯香港站)"],
+          ["23_28", "23 – 28 分钟"],
+          ["GT28", "> 28 分钟"]
+        ]
+      }
+    ]
+  },
+  portal: {
+    title: "中介来源与回收站（可多选）",
+    defaultText: "全部中介来源",
+    sections: [
+      {
+        header: "房源平台复选（满足任一）",
+        setKey: "portals",
+        options: [
+          ["美联", "美联物业"],
+          ["中原", "中原地产"],
+          ["28Hse", "28Hse 香港屋网"],
+          ["Squarefoot", "Squarefoot 5平方"]
+        ]
+      },
+      {
+        header: "已删房源管理",
+        setKey: "portalFlags",
+        options: [
+          ["TRASH", "🗑️ 查看已删回收站"]
+        ]
+      }
+    ]
   }
+};
+
+let OPEN_MS_COL = null;
+
+function ensureMsPortalEl() {
+  let el = document.getElementById("msPortalMenu");
+  if (!el) {
+    el = document.createElement("div");
+    el.id = "msPortalMenu";
+    el.className = "ms-portal-menu";
+    el.addEventListener("click", e => e.stopPropagation());
+    document.body.appendChild(el);
+  }
+  return el;
+}
+
+function closeMsMenu() {
+  OPEN_MS_COL = null;
+  const el = document.getElementById("msPortalMenu");
+  if (el) el.classList.remove("open");
+}
+
+window.addEventListener("click", () => {
+  if (OPEN_MS_COL) closeMsMenu();
+});
+window.addEventListener("keydown", e => {
+  if (e.key === "Escape" && OPEN_MS_COL) closeMsMenu();
+});
+
+function getMsButtonSummary(colKey) {
+  const cfg = MS_COL_SCHEMA[colKey];
+  if (!cfg) return { text: "全部", active: false };
+  const pickedLabels = [];
+  (cfg.sections || []).forEach(sec => {
+    const s = state.ms[sec.setKey];
+    sec.options.forEach(([val, lbl]) => {
+      if (s && s.has(val)) pickedLabels.push(lbl.replace(/^[^\u4e00-\u9fa5A-Za-z0-9≤>]+/, "").trim());
+    });
+  });
+
+  if (colKey === "priceSort") {
+    const sortLblMap = {
+      total_asc: "总账低→高", rent_asc: "净租低→高", rank: "推荐置顶",
+      school_asc: "上学快→慢", wk_asc: "高铁快→慢", age_asc: "楼龄新→旧", size_desc: "面积大→小"
+    };
+    const sTxt = sortLblMap[state.sort] || "总账低→高";
+    if (pickedLabels.length === 0) {
+      return { text: sTxt, active: state.sort !== "total_asc" };
+    }
+    return {
+      text: pickedLabels.length === 1 ? `${pickedLabels[0]}·${sTxt}` : `选${pickedLabels.length}档·${sTxt}`,
+      active: true
+    };
+  }
+
+  if (pickedLabels.length === 0) {
+    return { text: cfg.defaultText, active: false };
+  }
+  if (pickedLabels.length === 1) {
+    return { text: pickedLabels[0], active: true };
+  }
+  return { text: `已选 ${pickedLabels.length} 项`, active: true };
+}
+
+function renderOpenMsMenuContent() {
+  if (!OPEN_MS_COL) return;
+  const cfg = MS_COL_SCHEMA[OPEN_MS_COL];
+  const menu = ensureMsPortalEl();
+  if (!cfg) return;
+
+  let html = `
+    <div class="ms-menu-top">
+      <span class="ms-menu-title">${cfg.title}</span>
+      <span class="ms-menu-actions">
+        <button type="button" class="ms-act-btn" onclick="selectAllInMsCol('${OPEN_MS_COL}')">全选</button>
+        <button type="button" class="ms-act-btn" onclick="clearMsCol('${OPEN_MS_COL}')">清空</button>
+        <button type="button" class="ms-act-btn" onclick="closeMsMenu()">✕</button>
+      </span>
+    </div>
+  `;
+
+  if (cfg.sortOptions) {
+    html += `<div class="ms-sec-hdr">排序方式（单选）</div>`;
+    cfg.sortOptions.forEach(([sVal, sLbl]) => {
+      const ck = state.sort === sVal;
+      html += `
+        <label class="ms-opt ${ck ? "checked" : ""}" onclick="setMsSort('${sVal}', event)">
+          <input type="radio" name="msSortRadio" ${ck ? "checked" : ""} />
+          <span>${sLbl}</span>
+        </label>
+      `;
+    });
+  }
+
+  (cfg.sections || []).forEach(sec => {
+    const setObj = state.ms[sec.setKey];
+    let trashSuffix = "";
+    html += `<div class="ms-sec-hdr">${sec.header}</div>`;
+    sec.options.forEach(([val, lbl]) => {
+      const ck = setObj && setObj.has(val);
+      let dispLbl = lbl;
+      if (val === "TRASH") {
+        const tCnt = UNIFIED_LISTINGS.filter(isItemDeleted).length;
+        dispLbl = tCnt > 0 ? `🗑️ 查看已删回收站 (${tCnt})` : lbl;
+      }
+      html += `
+        <label class="ms-opt ${ck ? "checked" : ""}" onclick="toggleMsOption('${sec.setKey}', '${val}', event)">
+          <input type="checkbox" ${ck ? "checked" : ""} />
+          <span>${dispLbl}</span>
+        </label>
+      `;
+    });
+  });
+
+  menu.innerHTML = html;
+}
+
+function openMsDropdown(colKey, btnEl, ev) {
+  if (ev) ev.stopPropagation();
+  if (OPEN_MS_COL === colKey) {
+    closeMsMenu();
+    return;
+  }
+  OPEN_MS_COL = colKey;
+  const menu = ensureMsPortalEl();
+  renderOpenMsMenuContent();
+  menu.classList.add("open");
+
+  const rect = btnEl.getBoundingClientRect();
+  const mw = Math.max(215, menu.offsetWidth || 235);
+  const mh = menu.offsetHeight || 280;
+  let left = rect.left;
+  if (left + mw > window.innerWidth - 10) {
+    left = Math.max(8, window.innerWidth - mw - 10);
+  }
+  let top = rect.bottom + 4;
+  if (top + mh > window.innerHeight - 10 && rect.top > mh + 20) {
+    top = rect.top - mh - 4;
+  }
+  menu.style.left = `${Math.round(left)}px`;
+  menu.style.top = `${Math.round(top)}px`;
+}
+
+function toggleMsOption(setKey, val, ev) {
+  if (ev) { ev.preventDefault(); ev.stopPropagation(); }
+  const s = state.ms[setKey];
+  if (!s) return;
+  if (s.has(val)) s.delete(val);
+  else s.add(val);
+  state.tier = state.ms.portalFlags.has("TRASH") ? "TRASH" : "ALL_MAIN";
+  renderOpenMsMenuContent();
   syncHeaderControlsUI();
   renderAll();
+}
+
+function setMsSort(sortVal, ev) {
+  if (ev) { ev.preventDefault(); ev.stopPropagation(); }
+  state.sort = sortVal;
+  renderOpenMsMenuContent();
+  syncHeaderControlsUI();
+  renderAll();
+}
+
+function selectAllInMsCol(colKey) {
+  const cfg = MS_COL_SCHEMA[colKey];
+  if (!cfg) return;
+  // Select all main filter options in the first section (avoid auto-checking TRASH!)
+  const firstSec = (cfg.sections || [])[0];
+  if (firstSec && state.ms[firstSec.setKey]) {
+    firstSec.options.forEach(([v]) => state.ms[firstSec.setKey].add(v));
+  }
+  renderOpenMsMenuContent();
+  syncHeaderControlsUI();
+  renderAll();
+}
+
+function clearMsCol(colKey) {
+  const cfg = MS_COL_SCHEMA[colKey];
+  if (!cfg) return;
+  (cfg.sections || []).forEach(sec => {
+    if (state.ms[sec.setKey]) state.ms[sec.setKey].clear();
+  });
+  if (colKey === "priceSort") state.sort = "total_asc";
+  state.tier = state.ms.portalFlags.has("TRASH") ? "TRASH" : "ALL_MAIN";
+  renderOpenMsMenuContent();
+  syncHeaderControlsUI();
+  renderAll();
+}
+
+function hasAnyMsFilterActive() {
+  return Object.values(state.ms).some(s => s && s.size > 0);
 }
 
 function syncHeaderControlsUI() {
@@ -6103,29 +6603,37 @@ function syncHeaderControlsUI() {
   if (thStar) thStar.classList.toggle("star-th-active", !!state.onlyStarred);
   if (thStarIcon) thStarIcon.textContent = state.onlyStarred ? "★" : "☆";
 
-  // Sync top 6-scheme cards active highlight
   document.querySelectorAll("#schemeGuideGrid .sg-card").forEach(card => {
     const sm = card.getAttribute("data-sm");
-    card.classList.toggle("active", state.schemeFilter === ("M:" + sm));
+    card.classList.toggle("active", state.ms.schemes.has(sm));
   });
 
-  document.querySelectorAll("#tableHead .th-sel").forEach(sel => {
-    const id = sel.id;
-    let isAct = false;
-    if (id === "hfPriceSort") {
-      isAct = state.sort !== "total_asc" || state.customCap !== 0;
-    } else {
-      isAct = sel.value !== "ALL";
-    }
-    sel.classList.toggle("active-filter", isAct);
+  Object.keys(MS_COL_SCHEMA).forEach(colKey => {
+    const btn = document.getElementById("msBtn-" + colKey);
+    if (!btn) return;
+    const sum = getMsButtonSummary(colKey);
+    const txtSpan = btn.querySelector(".ms-btn-txt");
+    if (txtSpan) txtSpan.textContent = sum.text;
+    btn.title = `${MS_COL_SCHEMA[colKey].title}：${sum.text}`;
+    btn.classList.toggle("active-filter", sum.active);
   });
 
-  const anyFilter = state.onlyStarred || state.schemeFilter !== "ALL" || state.tier !== "ALL_MAIN" || state.zone !== "ALL" ||
-    state.roomFilter !== "ALL" || state.maxAge !== 99 || state.customCap !== 0 || (state.priceDiffFilter && state.priceDiffFilter !== "ALL") ||
-    state.helperFilter !== "ALL" || state.routeFilter !== "ALL" ||
-    state.maxSchoolMins !== 99 || state.maxWkMins !== 99 || state.portalFilter !== "ALL" || !!state.q;
+  const anyFilter = state.onlyStarred || hasAnyMsFilterActive() || state.sort !== "total_asc" || !!state.q;
   const rBtn = document.getElementById("resetFiltersBtn");
   if (rBtn) rBtn.style.display = anyFilter ? "inline-flex" : "none";
+}
+
+function renderMsThCell(colKey, labelTxt, widthPct) {
+  const sum = getMsButtonSummary(colKey);
+  return `
+    <th style="width:${widthPct};">
+      <span class="th-label">${labelTxt}</span>
+      <button type="button" id="msBtn-${colKey}" class="ms-btn ${sum.active ? "active-filter" : ""}" onclick="openMsDropdown('${colKey}', this, event)">
+        <span class="ms-btn-txt">${sum.text}</span>
+        <span class="ms-caret">▾</span>
+      </button>
+    </th>
+  `;
 }
 
 function buildModeControls() {
@@ -6138,173 +6646,21 @@ function buildModeControls() {
     </th>
   `;
 
-  const schemeSelHtml = `
-    <span class="th-label">所属方案</span>
-    <select id="hfScheme" class="th-sel" onclick="event.stopPropagation()" onchange="onHeaderSelectChange('scheme', this.value)">
-      <option value="ALL">全部方案</option>
-      <option value="M:agent">🤝 中介推荐 (全部)</option>
-      <option value="SELF_ONLY">⭐ 仅自选收藏(不含纯中介)</option>
-      <option value="MULTI2">★ 跨≥2方案重合优选</option>
-      <option value="MULTI3">🔥 跨≥3方案全能盘</option>
-      <optgroup label="── 按单个方案筛选 ──">
-        <option value="M:dual">方案一 · 2房双核</option>
-        <option value="M:schoolOnly">方案二 · 2房陪读</option>
-        <option value="M:helper">方案三 · 菲佣陪读</option>
-        <option value="M:helperDual">方案四 · 港岛三核</option>
-        <option value="M:olympic">方案五 · 奥运地铁</option>
-      </optgroup>
-    </select>
-  `;
-
-  const roomAgeSelHtml = `
-    <span class="th-label">户型·面积·楼龄</span>
-    <select id="hfRoomAge" class="th-sel" onclick="event.stopPropagation()" onchange="onHeaderSelectChange('roomAge', this.value)">
-      <option value="ALL">全部户型/楼龄</option>
-      <optgroup label="── 按户型筛选 ──">
-        <option value="R:3BR">正3房 / 3房套</option>
-        <option value="R:MAID">带原生工人/储物室</option>
-        <option value="R:BIG2">大两房 (≥500呎)</option>
-        <option value="R:2BR">全部两房</option>
-      </optgroup>
-      <optgroup label="── 按楼龄上限 ──">
-        <option value="A:18">≤ 18 年半新楼</option>
-        <option value="A:26">≤ 26 年千禧屋苑</option>
-        <option value="A:34">≤ 34 年屋苑</option>
-        <option value="A:40">≤ 40 年传统名盘</option>
-      </optgroup>
-    </select>
-  `;
-
-  const priceSortSelHtml = `
-    <span class="th-label">月租 / 总账 ↑</span>
-    <select id="hfPriceSort" class="th-sel" onclick="event.stopPropagation()" onchange="onHeaderSelectChange('priceSort', this.value)">
-      <option value="SORT:total_asc" selected>总账低→高(默认)</option>
-      <optgroup label="── 切换排序方式 ──">
-        <option value="SORT:rent_asc">净月租: 低→高</option>
-        <option value="SORT:rank">综合推荐度置顶</option>
-        <option value="SORT:school_asc">到校时间: 快→慢</option>
-        <option value="SORT:wk_asc">去西九龙: 快→慢</option>
-        <option value="SORT:age_asc">楼龄: 新→旧</option>
-        <option value="SORT:size_desc">面积: 大→小</option>
-      </optgroup>
-      <optgroup label="── 按月租上限筛选 ──">
-        <option value="CAP:0">不限预算 (显示全部)</option>
-        <option value="CAP:26000">月租 ≤ $26,000</option>
-        <option value="CAP:28500">月租 ≤ $28,500</option>
-        <option value="CAP:30000">月租 ≤ $30,000</option>
-        <option value="CAP:33000">月租 ≤ $33,000</option>
-      </optgroup>
-    </select>
-  `;
-
-  const priceDiffSelHtml = `
-    <span class="th-label">价格变动 / 核验</span>
-    <select id="hfPriceDiff" class="th-sel" onclick="event.stopPropagation()" onchange="onHeaderSelectChange('priceDiff', this.value)">
-      <option value="ALL">全部核验状态</option>
-      <option value="ANY_DIFF">⚡ 有变动 / 报价不符</option>
-      <option value="CHEAPER">📉 降价 / 外网更低</option>
-      <option value="UP">📈 业主调涨</option>
-      <option value="WARN">⚠️ 仅内盘 / 下架 / 另费</option>
-      <option value="OK">✅ 官网实价一致</option>
-    </select>
-  `;
-
-  const helperSelHtml = `
-    <span class="th-label">菲佣居住安置</span>
-    <select id="hfHelper" class="th-sel" onclick="event.stopPropagation()" onchange="onHeaderSelectChange('helper', this.value)">
-      <option value="ALL">全部空间类型</option>
-      <option value="3BR">独立第3房 (正3房)</option>
-      <option value="MAID">原生工人房 / 储物房</option>
-      <option value="BIG2">大梗厨两房 (≥500呎)</option>
-      <option value="STD2">标准两房 (子母床)</option>
-    </select>
-  `;
-
-  const schoolSelHtml = `
-    <span class="th-label">女儿去圣心(校车/步行)</span>
-    <select id="hfSchool" class="th-sel" onclick="event.stopPropagation()" onchange="onHeaderSelectChange('school', this.value)">
-      <option value="ALL">全部耗时/校车线</option>
-      <optgroup label="── 门到校时间 ──">
-        <option value="M:6">≤ 6 分钟 (极近步行)</option>
-        <option value="M:12">≤ 12 分钟</option>
-        <option value="M:18">≤ 18 分钟</option>
-        <option value="M:25">≤ 25 分钟</option>
-      </optgroup>
-      <optgroup label="── 官方12条真实校车子线路 ──">
-        <option value="RT:WALK">免校车纯步行 ($0)</option>
-        <option value="RT:R06_CH">⑥ 中环香港站·荷李活道(7站·$1,120)</option>
-        <option value="RT:R07_SYP">⑦ 西营盘德辅道西(5站·$1,120)</option>
-        <option value="RT:R08_KT">⑧ 坚尼地城·石塘咀(11站·$1,120/1,135)</option>
-        <option value="RT:R09_BON">⑨ 般咸道·柏道短途(5站·$1,120)</option>
-        <option value="RT:R10_ML">⑩ 西半山线(8站·满20人开)</option>
-        <option value="RT:R05_WC">⑤ 湾仔·铜锣湾·宝马山线(17站)</option>
-        <option value="RT:R04_NP">④ 北角区专线(13站·$1,375)</option>
-        <option value="RT:R02_SWH">② 西湾河·鰂鱼涌·康怡车(12站·$1,445)</option>
-        <option value="RT:R03_TKS">③ 筲箕湾耀东·太古城车(11站)</option>
-        <option value="RT:R01_SSW">① 柴湾·小西湾·杏花邨车(15站·$1,605)</option>
-        <option value="RT:R11_ALC">⑪ 南区A：黄竹坑·深湾轩·海怡(12站)</option>
-        <option value="RT:R12_POK">⑫ 南区B：香港仔·置富·薄扶林(16站)</option>
-      </optgroup>
-    </select>
-  `;
-
-  const wkSelHtml = `
-    <span class="th-label">爸爸去西九龙→深圳</span>
-    <select id="hfWK" class="th-sel" onclick="event.stopPropagation()" onchange="onHeaderSelectChange('wk', this.value)">
-      <option value="ALL">全部通勤耗时</option>
-      <option value="14">≤ 14 分钟 (奥运极速)</option>
-      <option value="18">≤ 18 分钟 (西隧0换乘)</option>
-      <option value="22">≤ 22 分钟 (扶梯香港站)</option>
-      <option value="28">≤ 28 分钟</option>
-    </select>
-  `;
-
-  const portalSelHtml = `
-    <span class="th-label">来源与操作</span>
-    <select id="hfPortal" class="th-sel" onclick="event.stopPropagation()" onchange="onHeaderSelectChange('portal', this.value)">
-      <option value="ALL">全部中介来源</option>
-      <option value="美联物业">只看 美联物业</option>
-      <option value="中原地产">只看 中原地产</option>
-      <option value="28Hse">只看 28Hse</option>
-      <option value="Squarefoot">只看 Squarefoot</option>
-      <option value="TRASH" id="optTrashCount">🗑️ 已删回收站</option>
-    </select>
-  `;
-
   document.getElementById("tableHead").innerHTML = `
     <tr>
       ${starThHtml}
-      <th style="width:15.2%;">
-        <span class="th-label">屋苑 / 所属片区</span>
-        <select id="hfZoneTier" class="th-sel" onclick="event.stopPropagation()" onchange="onHeaderSelectChange('zoneTier', this.value)">
-          <option value="ALL">全部精选片区</option>
-          <optgroup label="── 按地理位置筛选 ──">
-            <option value="Z:西半山/中上环">西半山 / 般咸道 / 上环</option>
-            <option value="Z:西营盘/石塘咀/港大">西营盘 / 石塘咀 / 港大</option>
-            <option value="Z:坚尼地城海旁">坚尼地城海旁</option>
-            <option value="Z:湾仔">湾仔大道东</option>
-            <option value="Z:北角/太古/西湾河">北角 / 康怡 / 嘉亨湾</option>
-            <option value="Z:南区海怡">南区海怡半岛</option>
-            <option value="Z:九龙奥运站">九龙奥运站地铁圈</option>
-          </optgroup>
-          <optgroup label="── 跟进状态 / 扩展候选 ──">
-            <option value="T:FOLLOW">📞 待约看 / 重点谈</option>
-            <option value="T:NEW_ONLY">🔥 查看全网新抓候选盘</option>
-          </optgroup>
-        </select>
-      </th>
-      <th style="width:8.0%;">${schemeSelHtml}</th>
-      <th style="width:9.6%;">${roomAgeSelHtml}</th>
-      <th style="width:9.8%;">${priceSortSelHtml}</th>
-      <th style="width:10.8%;">${priceDiffSelHtml}</th>
-      <th style="width:9.6%;">${helperSelHtml}</th>
-      <th style="width:13.2%;">${schoolSelHtml}</th>
-      <th style="width:11.6%;">${wkSelHtml}</th>
-      <th style="width:9.2%;">${portalSelHtml}</th>
+      ${renderMsThCell("zoneTier", "屋苑 / 所属片区", "15.2%")}
+      ${renderMsThCell("scheme", "所属方案", "8.0%")}
+      ${renderMsThCell("roomAge", "户型·面积·楼龄", "9.6%")}
+      ${renderMsThCell("priceSort", "月租 / 总账 ↑", "9.8%")}
+      ${renderMsThCell("priceDiff", "价格变动 / 核验", "10.8%")}
+      ${renderMsThCell("helper", "菲佣居住安置", "9.6%")}
+      ${renderMsThCell("school", "女儿去圣心(校车/步行)", "13.2%")}
+      ${renderMsThCell("wk", "爸爸去西九龙→深圳", "11.6%")}
+      ${renderMsThCell("portal", "来源与操作", "9.2%")}
     </tr>
   `;
 
-  state.sort = "total_asc";
   updateTabCounts();
   syncHeaderControlsUI();
   updateStarPillCount();
@@ -6366,14 +6722,9 @@ function getItemRank(it) {
 }
 
 function updateStarPillCount() {
-  const pool = state.tier === "NEW_ONLY" ? [...UNIFIED_LISTINGS, ...CRAWLED_NEW_CANDIDATES] : UNIFIED_LISTINGS;
+  const pool = state.ms.zoneFlags.has("INC_NEW") ? [...UNIFIED_LISTINGS, ...CRAWLED_NEW_CANDIDATES] : UNIFIED_LISTINGS;
   const activePool = pool.filter(x => !isItemDeleted(x));
   const starCnt = activePool.filter(isItemStarred).length;
-  const trashCnt = pool.filter(isItemDeleted).length;
-  const trashOpt = document.getElementById("optTrashCount");
-  if (trashOpt) {
-    trashOpt.textContent = trashCnt > 0 ? `🗑️ 已删回收站 (${trashCnt})` : "🗑️ 已删回收站";
-  }
   const thStar = document.getElementById("thStarToggle");
   if (thStar) {
     thStar.title = state.onlyStarred
@@ -6413,11 +6764,14 @@ function cycleItemStatus(starKey, btn, ev) {
   if (tr) tr.classList.toggle("row-pass", next === "pass");
   updateStarPillCount();
   pushCloudFieldNow(starKey, "status", next, false);
-  if (state.tier === "FOLLOW") renderAll();
+  if (state.ms.zoneFlags.has("FOLLOW")) renderAll();
 }
 
 function getBaseWorkingPool() {
-  return state.tier === "NEW_ONLY" ? CRAWLED_NEW_CANDIDATES : UNIFIED_LISTINGS;
+  if (state.ms.zoneFlags.has("INC_NEW")) {
+    return [...UNIFIED_LISTINGS, ...CRAWLED_NEW_CANDIDATES];
+  }
+  return UNIFIED_LISTINGS;
 }
 
 function getItemAuditMeta(it) {
@@ -6449,63 +6803,114 @@ function getItemAuditMeta(it) {
 
 function matchesCommonFilters(it) {
   const isDel = isItemDeleted(it);
-  if (state.tier === "TRASH") return isDel;
+  const inTrash = state.ms.portalFlags.has("TRASH");
+  if (inTrash) return isDel;
   if (isDel) return false;
 
   if (state.onlyStarred && !isItemStarred(it)) return false;
 
-  if (state.schemeFilter !== "ALL") {
-    const schemes = getItemSchemes(it);
-    if (state.schemeFilter === "SELF_ONLY" && it.isAgentRec) return false;
-    if (state.schemeFilter === "MULTI2" && schemes.length < 2) return false;
-    if (state.schemeFilter === "MULTI3" && schemes.length < 3) return false;
-    if (state.schemeFilter.startsWith("M:")) {
-      const reqMode = state.schemeFilter.slice(2);
-      if (!schemes.some(s => s.mode === reqMode)) return false;
-    }
+  // 1. Zones & Follow-up Flags
+  if (state.ms.zones.size > 0 && !state.ms.zones.has(it.zone)) return false;
+  if (state.ms.zoneFlags.has("FOLLOW") && !["ask", "viewed", "top"].includes(getItemStatus(it))) return false;
+
+  // 2. Schemes & Scheme Flags
+  const schemes = getItemSchemes(it);
+  const nonAgCnt = schemes.filter(s => s.mode !== "agent").length;
+  if (state.ms.schemes.size > 0) {
+    if (!schemes.some(s => state.ms.schemes.has(s.mode))) return false;
   }
+  if (state.ms.schemeFlags.has("SELF_ONLY") && it.isAgentRec) return false;
+  if (state.ms.schemeFlags.has("MULTI2") && nonAgCnt < 2) return false;
+  if (state.ms.schemeFlags.has("MULTI3") && nonAgCnt < 3) return false;
 
-  const effectiveCap = state.customCap > 0 ? state.customCap : 999999;
-  if (it.rent > effectiveCap) return false;
-
-  if (state.tier === "FOLLOW" && !["ask", "viewed", "top"].includes(getItemStatus(it))) return false;
-  if (state.tier === "NEW_ONLY" && !it.isNew) return false;
-  if (state.zone !== "ALL" && it.zone !== state.zone) return false;
-
-  if (state.roomFilter !== "ALL") {
+  // 3. Rooms & Age Bands
+  if (state.ms.rooms.size > 0) {
     const rmTxt = (it.rooms || "") + " " + (it.helperType || "");
-    if (state.roomFilter === "3BR" && !/[34]房/.test(rmTxt)) return false;
-    if (state.roomFilter === "MAID" && !/(工人|储物)/.test(rmTxt)) return false;
-    if (state.roomFilter === "BIG2" && !(rmTxt.includes("2房") && it.size >= 500)) return false;
-    if (state.roomFilter === "2BR" && !rmTxt.includes("2房")) return false;
+    let rmOk = false;
+    if (state.ms.rooms.has("3BR") && /[34]房/.test(rmTxt)) rmOk = true;
+    if (state.ms.rooms.has("MAID") && /(工人|储物)/.test(rmTxt)) rmOk = true;
+    if (state.ms.rooms.has("BIG2") && rmTxt.includes("2房") && it.size >= 500) rmOk = true;
+    if (state.ms.rooms.has("STD2") && rmTxt.includes("2房") && it.size < 500) rmOk = true;
+    if (!rmOk) return false;
   }
 
-  if (it.age > state.maxAge) return false;
-
-  if (state.helperFilter !== "ALL") {
-    const hTxt = (it.rooms || "") + " " + (it.helperType || "");
-    if (state.helperFilter === "3BR" && !(/第3房|[34]房/.test(hTxt))) return false;
-    if (state.helperFilter === "MAID" && !/(原生|工人房|储物)/.test(hTxt)) return false;
-    if (state.helperFilter === "BIG2" && !(hTxt.includes("2房") && (it.size >= 500 || /可设工人|隔间/.test(hTxt)))) return false;
-    if (state.helperFilter === "STD2" && !(hTxt.includes("2房") && it.size < 500 && !/储物/.test(hTxt))) return false;
+  if (state.ms.ages.size > 0) {
+    const a = it.age || 0;
+    let ageOk = false;
+    if (state.ms.ages.has("0_18") && a <= 18) ageOk = true;
+    if (state.ms.ages.has("19_26") && a >= 19 && a <= 26) ageOk = true;
+    if (state.ms.ages.has("27_34") && a >= 27 && a <= 34) ageOk = true;
+    if (state.ms.ages.has("35_PLUS") && a >= 35) ageOk = true;
+    if (!ageOk) return false;
   }
 
-  if (state.priceDiffFilter && state.priceDiffFilter !== "ALL") {
+  // 4. Rent Brackets
+  if (state.ms.rents.size > 0) {
+    const r = it.rent || 0;
+    let rentOk = false;
+    if (state.ms.rents.has("LE25") && r <= 25000) rentOk = true;
+    if (state.ms.rents.has("25_28") && r > 25000 && r <= 28000) rentOk = true;
+    if (state.ms.rents.has("28_30") && r > 28000 && r <= 30000) rentOk = true;
+    if (state.ms.rents.has("30_33") && r > 30000 && r <= 33000) rentOk = true;
+    if (state.ms.rents.has("GT33") && r > 33000) rentOk = true;
+    if (!rentOk) return false;
+  }
+
+  // 5. Price Diff / Audit Status
+  if (state.ms.priceDiffs.size > 0) {
     const am = getItemAuditMeta(it);
-    if (state.priceDiffFilter === "ANY_DIFF" && am.kind === "OK") return false;
-    if (state.priceDiffFilter === "CHEAPER" && !["MISMATCH", "DOWN"].includes(am.kind)) return false;
-    if (state.priceDiffFilter === "UP" && am.kind !== "UP") return false;
-    if (state.priceDiffFilter === "WARN" && am.kind !== "WARN") return false;
-    if (state.priceDiffFilter === "OK" && am.kind !== "OK") return false;
+    if (!state.ms.priceDiffs.has(am.kind)) return false;
   }
 
-  if (state.routeFilter !== "ALL" && resolveRouteId(it) !== state.routeFilter) return false;
-  if (it.schoolMins > state.maxSchoolMins) return false;
-  if ((it.wkMins || 99) > state.maxWkMins) return false;
-  if (state.portalFilter !== "ALL" && !(it.portal || "").includes(state.portalFilter)) return false;
+  // 6. Helper Space
+  if (state.ms.helpers.size > 0) {
+    const hTxt = (it.rooms || "") + " " + (it.helperType || "");
+    let hOk = false;
+    if (state.ms.helpers.has("3BR") && /第3房|[34]房/.test(hTxt)) hOk = true;
+    if (state.ms.helpers.has("MAID") && /(原生|工人房|储物)/.test(hTxt)) hOk = true;
+    if (state.ms.helpers.has("BIG2") && hTxt.includes("2房") && (it.size >= 500 || /可设工人|隔间/.test(hTxt))) hOk = true;
+    if (state.ms.helpers.has("STD2") && hTxt.includes("2房") && it.size < 500 && !/储物/.test(hTxt)) hOk = true;
+    if (!hOk) return false;
+  }
+
+  // 7. School Mins & School Bus Routes
+  if (state.ms.schoolMins.size > 0) {
+    const sm = it.schoolMins || 0;
+    let smOk = false;
+    if (state.ms.schoolMins.has("LE6") && sm <= 6) smOk = true;
+    if (state.ms.schoolMins.has("7_12") && sm >= 7 && sm <= 12) smOk = true;
+    if (state.ms.schoolMins.has("13_18") && sm >= 13 && sm <= 18) smOk = true;
+    if (state.ms.schoolMins.has("19_25") && sm >= 19 && sm <= 25) smOk = true;
+    if (state.ms.schoolMins.has("GT25") && sm > 25) smOk = true;
+    if (!smOk) return false;
+  }
+
+  if (state.ms.routes.size > 0 && !state.ms.routes.has(resolveRouteId(it))) return false;
+
+  // 8. West Kowloon Commute Mins
+  if (state.ms.wkMins.size > 0) {
+    const wm = it.wkMins || 99;
+    let wmOk = false;
+    if (state.ms.wkMins.has("LE14") && wm <= 14) wmOk = true;
+    if (state.ms.wkMins.has("15_18") && wm >= 15 && wm <= 18) wmOk = true;
+    if (state.ms.wkMins.has("19_22") && wm >= 19 && wm <= 22) wmOk = true;
+    if (state.ms.wkMins.has("23_28") && wm >= 23 && wm <= 28) wmOk = true;
+    if (state.ms.wkMins.has("GT28") && wm > 28) wmOk = true;
+    if (!wmOk) return false;
+  }
+
+  // 9. Portals
+  if (state.ms.portals.size > 0) {
+    const pStr = it.portal || "";
+    let pOk = false;
+    state.ms.portals.forEach(pKey => {
+      if (pStr.includes(pKey)) pOk = true;
+    });
+    if (!pOk) return false;
+  }
 
   if (state.q) {
-    const hay = (it.name + " " + it.addr + " " + it.stopName + " " + it.schoolDesc + " " + (it.helperType || "") + " " + (it.wkDesc || "") + " " + it.agency + " " + getItemNote(it)).toLowerCase();
+    const hay = (it.name + " " + it.addr + " " + it.stopName + " " + it.schoolDesc + " " + (it.helperType || "") + " " + (it.wkDesc || "") + " " + it.agency + " " + (it.auditNote || "") + " " + getItemNote(it)).toLowerCase();
     if (!hay.includes(state.q.toLowerCase())) return false;
   }
   return true;
@@ -6590,7 +6995,7 @@ function renderSingleRowHtml(it, isObsoleteDrawer = false) {
     <div class="scheme-pills-wrap">
       ${nonAgentSchemes.length >= 2 ? `<span class="multi-scheme-count">跨 ${nonAgentSchemes.length} 方案优选</span>` : ""}
       ${getItemSchemes(it).map(sc => `
-        <span class="scheme-chip ${sc.cls} ${state.schemeFilter === ("M:" + sc.mode) ? "is-cur-mode" : ""}" onclick="toggleSchemeCardFilter('${sc.mode}', event)" title="点击筛选【${sc.short}】">${sc.short}</span>
+        <span class="scheme-chip ${sc.cls} ${state.ms.schemes.has(sc.mode) ? "is-cur-mode" : ""}" onclick="toggleSchemeCardFilter('${sc.mode}', event)" title="点击复选/取消【${sc.short}】">${sc.short}</span>
       `).join("")}
     </div>
   `;
