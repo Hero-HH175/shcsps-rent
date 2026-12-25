@@ -1,12 +1,13 @@
 {
-  "updatedAt": "2026-12-25 05:16",
-  "scannedTotal": 3606,
+  "updatedAt": "2026-12-25 13:52",
+  "scannedTotal": 3613,
   "offMarketKeys": [
     "https://hk.centanet.com/findproperty/detail/%e6%9d%8f%e8%8a%b1%e9%82%a8_dgd930",
     "https://hk.centanet.com/findproperty/detail/%e6%9d%8f%e8%8a%b1%e9%82%a8_dge382",
     "https://hk.centanet.com/findproperty/detail/%e6%9f%8f%e6%99%af%e7%81%a3_svr715"
   ],
   "priceUpdates": {
+    "https://hk.centanet.com/findproperty/detail/%e5%98%89%e4%ba%a8%e7%81%a3_dkb652": 27000,
     "https://hk.centanet.com/findproperty/detail/%e6%b5%b7%e5%be%b7%e5%9c%92_drh828": 28000
   },
   "newListings": [
