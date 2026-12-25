@@ -3,7 +3,7 @@
 <head>
 <meta charset="UTF-8" />
 <meta name="viewport" content="width=device-width, initial-scale=1.0, minimum-scale=0.15, maximum-scale=5.0, user-scalable=yes" />
-<title>嘉诺撒圣心私立部 · 1.校车地铁楼盘图 ⇄ 2.严选房源协同总表（V23.0）</title>
+<title>嘉诺撒圣心私立部 · 1.校车地铁楼盘图 ⇄ 2.严选房源总表 ⇄ 3.小四早间作息指南（V24.0）</title>
 <style>
   :root {
     --bg: #f1f5f9;
@@ -1480,7 +1480,7 @@
     }
   }
 
-  /* Document Folder Bookmark Tabs + Seamless Connected Sheet (V23.0) */
+  /* Document Folder Bookmark Tabs + Seamless Connected Sheet (V24.0) */
   .doc-folder-wrap {
     display: flex;
     flex-direction: column;
@@ -1491,7 +1491,8 @@
     --sheet-border: #94a3b8;
   }
 
-  .doc-folder-wrap.mode-rent {
+  .doc-folder-wrap.mode-rent,
+  .doc-folder-wrap.mode-schedule {
     --sheet-bg: #f8fafc;
   }
 
@@ -1502,6 +1503,7 @@
     padding: 0 12px 0 0;
     position: relative;
     z-index: 12;
+    flex-wrap: wrap;
   }
 
   .doc-bookmark-tab {
@@ -1544,6 +1546,10 @@
     box-shadow: inset 0 4px 0 #1d4ed8, 0 -3px 10px rgba(15, 23, 42, 0.08);
   }
 
+  .doc-bookmark-tab.tab-3.active {
+    box-shadow: inset 0 4px 0 #059669, 0 -3px 10px rgba(15, 23, 42, 0.08);
+  }
+
   .bm-num {
     width: 24px;
     height: 24px;
@@ -1569,6 +1575,11 @@
     box-shadow: 0 0 0 2px rgba(29, 78, 216, 0.20);
   }
 
+  .doc-bookmark-tab.tab-3.active .bm-num {
+    background: #059669;
+    box-shadow: 0 0 0 2px rgba(5, 150, 105, 0.22);
+  }
+
   .bm-sub {
     font-size: 10.5px;
     font-weight: 800;
@@ -1588,6 +1599,11 @@
     color: #1d4ed8;
   }
 
+  .doc-bookmark-tab.tab-3.active .bm-sub {
+    background: #dcfce7;
+    color: #065f46;
+  }
+
   .doc-sheet {
     position: relative;
     z-index: 5;
@@ -1601,6 +1617,361 @@
   .doc-folder-wrap.mode-rent .doc-sheet {
     border-radius: 0 12px 12px 12px;
     padding: 8px;
+  }
+
+  .doc-folder-wrap.mode-schedule .doc-sheet {
+    border-radius: 0 12px 12px 12px;
+    padding: 16px 18px 28px;
+  }
+
+  /* ==================== Scoped Styles for Tab 3: P.4 Morning Schedule & School Bus Guide ==================== */
+  #pageViewSchedule {
+    max-width: 1080px;
+    margin: 0 auto;
+    width: 100%;
+    line-height: 1.6;
+    font-size: 13.8px;
+    color: #0f172a;
+  }
+
+  #pageViewSchedule .sch-banner {
+    background: linear-gradient(135deg, #0f172a 0%, #1e3a8a 48%, #831843 100%);
+    color: #ffffff;
+    border-radius: 14px;
+    padding: 22px 24px;
+    box-shadow: 0 8px 24px rgba(15, 23, 42, 0.12);
+    margin-bottom: 16px;
+  }
+
+  #pageViewSchedule .sch-banner-top {
+    display: flex;
+    justify-content: space-between;
+    align-items: flex-start;
+    gap: 14px;
+    flex-wrap: wrap;
+  }
+
+  #pageViewSchedule .sch-banner h2 {
+    margin: 4px 0 6px;
+    font-size: 21px;
+    line-height: 1.32;
+    font-weight: 800;
+  }
+
+  #pageViewSchedule .sch-banner p {
+    margin: 0;
+    color: rgba(248, 250, 252, 0.88);
+    font-size: 13px;
+    max-width: 760px;
+  }
+
+  #pageViewSchedule .sch-badge {
+    display: inline-block;
+    padding: 3px 10px;
+    border-radius: 999px;
+    background: rgba(255, 255, 255, 0.16);
+    border: 1px solid rgba(255, 255, 255, 0.28);
+    font-size: 11.5px;
+    font-weight: 700;
+  }
+
+  #pageViewSchedule .sch-print-btn {
+    background: rgba(255, 255, 255, 0.16);
+    color: #ffffff;
+    border: 1px solid rgba(255, 255, 255, 0.35);
+    padding: 7px 14px;
+    border-radius: 8px;
+    font-size: 12.2px;
+    font-weight: 700;
+    cursor: pointer;
+    white-space: nowrap;
+  }
+  #pageViewSchedule .sch-print-btn:hover { background: rgba(255, 255, 255, 0.28); }
+
+  #pageViewSchedule .sch-kpi-grid {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 10px;
+    margin-top: 16px;
+  }
+
+  #pageViewSchedule .sch-kpi {
+    background: rgba(255, 255, 255, 0.11);
+    border: 1px solid rgba(255, 255, 255, 0.2);
+    border-radius: 10px;
+    padding: 10px 13px;
+  }
+
+  #pageViewSchedule .sch-kpi .k-lbl {
+    font-size: 11.2px;
+    color: #fde047;
+    font-weight: 700;
+    margin-bottom: 2px;
+  }
+
+  #pageViewSchedule .sch-kpi .k-val {
+    font-size: 17px;
+    font-weight: 800;
+    color: #ffffff;
+  }
+
+  #pageViewSchedule .sch-kpi .k-sub {
+    font-size: 11.5px;
+    color: rgba(248, 250, 252, 0.85);
+    margin-top: 2px;
+  }
+
+  #pageViewSchedule .sch-card {
+    background: #ffffff;
+    border: 1px solid #e2e8f0;
+    border-radius: 13px;
+    padding: 20px 22px;
+    margin-bottom: 16px;
+    box-shadow: 0 2px 8px rgba(15, 23, 42, 0.03);
+  }
+
+  #pageViewSchedule .sch-card-head {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 10px;
+    flex-wrap: wrap;
+    border-bottom: 1px solid #e2e8f0;
+    padding-bottom: 10px;
+    margin-bottom: 14px;
+  }
+
+  #pageViewSchedule .sch-card-title {
+    display: flex;
+    align-items: center;
+    gap: 9px;
+    margin: 0;
+    font-size: 16px;
+    font-weight: 800;
+    color: #0f172a;
+  }
+
+  #pageViewSchedule .sch-step {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    width: 25px;
+    height: 25px;
+    border-radius: 7px;
+    background: #9d174d;
+    color: #ffffff;
+    font-size: 12.5px;
+    font-weight: 800;
+    flex-shrink: 0;
+  }
+
+  #pageViewSchedule .sch-chip {
+    display: inline-block;
+    padding: 2.5px 9px;
+    border-radius: 999px;
+    font-size: 11.5px;
+    font-weight: 700;
+    white-space: nowrap;
+  }
+  #pageViewSchedule .sch-chip-rose { background: #fdf2f8; color: #9d174d; border: 1px solid #fbcfe8; }
+  #pageViewSchedule .sch-chip-navy { background: #eff6ff; color: #1e3a8a; border: 1px solid #bfdbfe; }
+  #pageViewSchedule .sch-chip-emerald { background: #ecfdf5; color: #065f46; border: 1px solid #6ee7b7; }
+  #pageViewSchedule .sch-chip-amber { background: #fffbeb; color: #92400e; border: 1px solid #fcd34d; }
+
+  #pageViewSchedule .sch-timeline {
+    position: relative;
+    padding-left: 24px;
+    margin: 8px 0 2px;
+  }
+
+  #pageViewSchedule .sch-timeline::before {
+    content: "";
+    position: absolute;
+    left: 7px;
+    top: 8px;
+    bottom: 8px;
+    width: 2px;
+    background: linear-gradient(180deg, #9d174d 0%, #1e3a8a 100%);
+  }
+
+  #pageViewSchedule .sch-tl-item {
+    position: relative;
+    padding: 10px 14px;
+    margin-bottom: 9px;
+    background: #f8fafc;
+    border: 1px solid #e2e8f0;
+    border-radius: 10px;
+    display: grid;
+    grid-template-columns: 150px 1fr;
+    gap: 14px;
+    align-items: start;
+  }
+
+  #pageViewSchedule .sch-tl-item.is-key {
+    background: #fdf2f8;
+    border-color: #fbcfe8;
+  }
+
+  #pageViewSchedule .sch-tl-item::before {
+    content: "";
+    position: absolute;
+    left: -22px;
+    top: 15px;
+    width: 10px;
+    height: 10px;
+    border-radius: 50%;
+    background: #ffffff;
+    border: 3px solid #9d174d;
+  }
+
+  #pageViewSchedule .sch-tl-time {
+    font-weight: 800;
+    font-size: 13.8px;
+    color: #831843;
+  }
+  #pageViewSchedule .sch-tl-time small {
+    display: block;
+    font-weight: 600;
+    font-size: 11.2px;
+    color: #64748b;
+    margin-top: 2px;
+  }
+  #pageViewSchedule .sch-tl-body strong {
+    color: #0f172a;
+    font-size: 13.8px;
+  }
+  #pageViewSchedule .sch-tl-body p {
+    margin: 3px 0 0;
+    color: #334155;
+    font-size: 13px;
+  }
+
+  #pageViewSchedule .sch-filter-bar {
+    display: flex;
+    gap: 7px;
+    flex-wrap: wrap;
+    margin-bottom: 12px;
+  }
+
+  #pageViewSchedule .sch-filter-btn {
+    border: 1px solid #cbd5e1;
+    background: #f8fafc;
+    color: #334155;
+    padding: 5px 12px;
+    border-radius: 999px;
+    font-size: 12.2px;
+    font-weight: 700;
+    cursor: pointer;
+    transition: all 0.14s ease;
+  }
+  #pageViewSchedule .sch-filter-btn:hover { border-color: #1e3a8a; color: #1e3a8a; }
+  #pageViewSchedule .sch-filter-btn.active {
+    background: #1e3a8a;
+    color: #ffffff;
+    border-color: #1e3a8a;
+  }
+
+  #pageViewSchedule .sch-table-wrap {
+    overflow-x: auto;
+    border: 1px solid #e2e8f0;
+    border-radius: 10px;
+  }
+
+  #pageViewSchedule table.sch-table {
+    width: 100%;
+    table-layout: auto;
+    border-collapse: collapse;
+    font-size: 13px;
+  }
+
+  #pageViewSchedule table.sch-table thead th {
+    position: static;
+    background: #f1f5f9;
+    color: #0f172a;
+    font-weight: 800;
+    font-size: 12.8px;
+    padding: 10px 12px;
+    border-bottom: 1px solid #cbd5e1;
+    box-shadow: none;
+    white-space: nowrap;
+    vertical-align: middle;
+  }
+
+  #pageViewSchedule table.sch-table tbody tr {
+    cursor: default;
+  }
+  #pageViewSchedule table.sch-table tbody tr:hover {
+    background: #f8fafc !important;
+  }
+
+  #pageViewSchedule table.sch-table tbody td {
+    padding: 10px 12px;
+    border-bottom: 1px solid #e2e8f0;
+    color: #334155;
+    font-size: 12.8px;
+    line-height: 1.5;
+    vertical-align: top;
+  }
+  #pageViewSchedule table.sch-table tbody tr:last-child td { border-bottom: none; }
+
+  #pageViewSchedule .sch-routine-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 12px;
+  }
+
+  #pageViewSchedule .sch-routine-box {
+    border: 1px solid #e2e8f0;
+    border-radius: 11px;
+    padding: 15px;
+    background: #ffffff;
+  }
+  #pageViewSchedule .sch-routine-box h3 {
+    margin: 0 0 8px;
+    font-size: 14.5px;
+    color: #0f172a;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 6px;
+  }
+  #pageViewSchedule .sch-routine-box ul {
+    margin: 0;
+    padding-left: 18px;
+    color: #334155;
+    font-size: 12.8px;
+  }
+  #pageViewSchedule .sch-routine-box li { margin-bottom: 6px; }
+
+  #pageViewSchedule .sch-callout {
+    background: #fffbeb;
+    border: 1px solid #fcd34d;
+    color: #92400e;
+    border-radius: 10px;
+    padding: 13px 16px;
+    margin-top: 14px;
+    font-size: 12.8px;
+    line-height: 1.58;
+  }
+
+  #pageViewSchedule .sch-sources {
+    font-size: 11.8px;
+    color: #64748b;
+    margin-top: 14px;
+    padding-top: 10px;
+    border-top: 1px dashed #e2e8f0;
+  }
+  #pageViewSchedule .sch-sources a {
+    color: #1e3a8a;
+    text-decoration: none;
+  }
+  #pageViewSchedule .sch-sources a:hover { text-decoration: underline; }
+
+  @media (max-width: 780px) {
+    .doc-folder-wrap.mode-schedule .doc-sheet { padding: 10px 10px 20px; }
+    #pageViewSchedule .sch-kpi-grid { grid-template-columns: repeat(2, 1fr); }
+    #pageViewSchedule .sch-routine-grid { grid-template-columns: 1fr; }
+    #pageViewSchedule .sch-tl-item { grid-template-columns: 1fr; gap: 3px; }
   }
 
   .bus-map-iframe {
@@ -1666,9 +2037,9 @@ window.__SUPABASE_CONFIG__ = {
 
   <div class="hero" style="padding:8px 14px;">
     <div class="hero-top-line">
-      <h1>嘉诺撒圣心学校私立部（坚道34号）· 校车地铁楼盘图 &amp; 多人协同选房系统</h1>
+      <h1>嘉诺撒圣心学校私立部（坚道34号）· 校车地铁楼盘图 &amp; 多人协同选房 &amp; 早间作息指南</h1>
       <div class="hero-right-group">
-        <span class="hero-badge">V23.0 书签双页版 · 默认1号全图 · 2号协同总表</span>
+        <span class="hero-badge">V24.0 书签三页版 · 1号全图 · 2号选房总表 · 3号小四作息</span>
         <button type="button" class="cloud-mini-btn" style="background:rgba(16,185,129,0.32);border-color:rgba(110,231,183,0.6);" onclick="refreshListingsFeed(true)" title="同步全网最新上下架状态与租金变动">🔄 刷新房源</button>
         <span class="cloud-pill">
           <span class="cloud-dot syncing" id="cloudDot"></span>
@@ -1693,11 +2064,16 @@ window.__SUPABASE_CONFIG__ = {
         <span>严选房源与多人协同总表</span>
         <span class="bm-sub">实时云同步</span>
       </button>
+      <button type="button" class="doc-bookmark-tab tab-3" id="topTabBtnSchedule" onclick="switchTopPageTab('schedule')">
+        <span class="bm-num">3</span>
+        <span>小四早间作息与校车到校指南</span>
+        <span class="bm-sub">7:40打钟·早读早祷</span>
+      </button>
     </div>
 
     <div class="doc-sheet" id="docSheet">
       <div id="pageViewBusMap" style="display:block;width:100%;">
-        <iframe id="busMapIframe" class="bus-map-iframe" src="school_bus_map.html?v=23.0" data-src="school_bus_map.html?v=23.0" title="嘉诺撒圣心学校私立部 · 校车 × 地铁 × 关注楼盘地图 2026-2027"></iframe>
+        <iframe id="busMapIframe" class="bus-map-iframe" src="school_bus_map.html?v=24.0" data-src="school_bus_map.html?v=24.0" title="嘉诺撒圣心学校私立部 · 校车 × 地铁 × 关注楼盘地图 2026-2027"></iframe>
       </div>
 
       <div id="pageViewRent" style="display:none;flex-direction:column;gap:7px;">
@@ -1867,6 +2243,244 @@ window.__SUPABASE_CONFIG__ = {
   </div>
 
       </div><!-- /#pageViewRent -->
+
+      <div id="pageViewSchedule" style="display:none;">
+        <div class="sch-banner">
+          <div class="sch-banner-top">
+            <div>
+              <span class="sch-badge">嘉诺撒圣心学校私立部 · SHCSPS（香港中环坚道34号）</span>
+              <h2>四年级（P.4）早间作息、校车到校时间与晨间活动全指南</h2>
+              <p>综合 2026–2027 官网最新校政文件、《2025/2026 学校报告》、《2026–2027 万景校车路线表》及教育王国（EduKingdom）在校家长实测整理</p>
+            </div>
+            <button type="button" class="sch-print-btn" onclick="window.print()">打印本页 / 存为 PDF</button>
+          </div>
+          <div class="sch-kpi-grid">
+            <div class="sch-kpi">
+              <div class="k-lbl">校车抵校时段</div>
+              <div class="k-val">7:15 – 7:30 a.m.</div>
+              <div class="k-sub">避开半山坚道 7:30 后早高峰</div>
+            </div>
+            <div class="sch-kpi">
+              <div class="k-lbl">早读开启 / 进班</div>
+              <div class="k-val">7:20 a.m.</div>
+              <div class="k-sub">放下书包、交齐功课、安静早读</div>
+            </div>
+            <div class="sch-kpi">
+              <div class="k-lbl">正式打钟（迟到线）</div>
+              <div class="k-val">7:40 a.m.</div>
+              <div class="k-sub">点名 + 早祷 + 早会/早读（30分钟）</div>
+            </div>
+            <div class="sch-kpi">
+              <div class="k-lbl">第一节正课 — 放学</div>
+              <div class="k-val">8:10 – 12:45</div>
+              <div class="k-sub">周一至五6堂课｜长周六 12:00 放学</div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Card 1 -->
+        <div class="sch-card">
+          <div class="sch-card-head">
+            <h3 class="sch-card-title"><span class="sch-step">1</span> 四年级早上几点上课？（打钟时间 vs 第一堂正课时间）</h3>
+            <span class="sch-chip sch-chip-rose">全校上午半日制 · 6天循环周（Cycle Day 1–6）</span>
+          </div>
+          <p style="margin:0 0 10px;color:#334155;font-size:13.2px;">
+            圣心私小一至六年级（含四年级）全校统一实行<strong>上午半日制</strong>及<strong>周六长短周（平均每周上课 5.5 天）</strong>。家长需特别区分<strong>「7:40 a.m. 官方打钟上学时间」</strong>与<strong>「8:10 a.m. 第一堂学科正课时间」</strong>：
+          </p>
+          <div class="sch-timeline">
+            <div class="sch-tl-item">
+              <div class="sch-tl-time">7:15 – 7:30 a.m.<small>校车落车 / 校门开放</small></div>
+              <div class="sch-tl-body">
+                <strong>校巴及保姆车分批抵达坚道 34 号校门</strong>
+                <p>学生步入校园直返四年级课室（若担任高年级风纪/服务岗则前往当值），整理桌面并向科长交齐功课及《学生手册》。</p>
+              </div>
+            </div>
+            <div class="sch-tl-item">
+              <div class="sch-tl-time">7:20 – 7:40 a.m.<small>课前安顿 + 早读启动</small></div>
+              <div class="sch-tl-body">
+                <strong>官方早读课前段（周二至周五）</strong>
+                <p>官网图书科明确规定 7:20 起即为早读时段，已安顿好的学生拿出自备中/英文课外读物或课室借阅图书安静阅读。</p>
+              </div>
+            </div>
+            <div class="sch-tl-item is-key">
+              <div class="sch-tl-time">7:40 a.m. 整<small>正式打钟 · 考勤红线</small></div>
+              <div class="sch-tl-body">
+                <strong>学校官方规定上学时间（晚于 7:40 计迟到）</strong>
+                <p>打钟后进入 <strong>7:40 – 8:10 a.m.（共 30 分钟）</strong>晨间集体培育时段：全校早祷、点名、周一早会/升旗礼，或周二至周五延续早读与班主任时间。</p>
+              </div>
+            </div>
+            <div class="sch-tl-item">
+              <div class="sch-tl-time">8:10 a.m. – 12:45 p.m.<small>周一至周五正课</small></div>
+              <div class="sch-tl-body">
+                <strong>每天 6 节正课（每节 40 分钟）＋ 2 个小息</strong>
+                <p>设有一个<strong>长小息（约 20 分钟）</strong>可下礼堂/有盖操场活动、吃自备三明治或水果，以及一个<strong>短小息（约 10–15 分钟）</strong>留课室喝水、去洗手间。校内无小食部，但<strong>小三或以上允许使用校内自动饮品机</strong>。</p>
+              </div>
+            </div>
+            <div class="sch-tl-item">
+              <div class="sch-tl-time">7:40 a.m. – 12:00 n.n.<small>隔周「长周星期六」</small></div>
+              <div class="sch-tl-body">
+                <strong>长周周六上 4 节课（每节 50 分钟），不跟 Cycle 循环周</strong>
+                <p>长周周六主要上中、英、数主科（部分周六为学校活动/家长讲座日）；短周周六全校放假。</p>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Card 2 -->
+        <div class="sch-card">
+          <div class="sch-card-head">
+            <h3 class="sch-card-title"><span class="sch-step">2</span> 校车一般几点到校？（各区上车时间与 2026–27 收费）</h3>
+            <span class="sch-chip sch-chip-navy">官方校巴：万景旅游汽车有限公司（服务港岛 · 详见1号Tab地图）</span>
+          </div>
+          <p style="margin:0 0 12px;color:#334155;font-size:13.2px;">
+            半山坚道、罗便臣道一带名校密集，7:30 a.m. 后路段极易拥堵，因此万景官方大巴及跨海保姆车均排定在 <strong>早上 7:15 – 7:30 a.m. 抵达坚道 34 号校门落车</strong>（与 1 号书签校车地图 12 条路线完全对应）：
+          </p>
+          <div class="sch-filter-bar" id="schBusFilterBar">
+            <button type="button" class="sch-filter-btn active" onclick="filterSchBusZone('all', this)">全部区域</button>
+            <button type="button" class="sch-filter-btn" onclick="filterSchBusZone('central', this)">中区 / 上环 / 西营盘 / 西半山</button>
+            <button type="button" class="sch-filter-btn" onclick="filterSchBusZone('wanchai', this)">湾仔 / 铜锣湾 / 北角半山 / 北角</button>
+            <button type="button" class="sch-filter-btn" onclick="filterSchBusZone('east', this)">太古城 / 筲箕湾 / 杏花邨 / 小西湾</button>
+            <button type="button" class="sch-filter-btn" onclick="filterSchBusZone('south', this)">南区（薄扶林 / 置富 / 海怡 / 黄竹坑）</button>
+            <button type="button" class="sch-filter-btn" onclick="filterSchBusZone('kowloon', this)">九龙 / 奥运 / 将军澳（地铁接驳或保姆车）</button>
+          </div>
+          <div class="sch-table-wrap">
+            <table class="sch-table" id="schBusTimeTable">
+              <thead>
+                <tr>
+                  <th>居住板块</th>
+                  <th>交通方式</th>
+                  <th>代表上车站点（摘自 26–27 路线表）</th>
+                  <th>预计早上上车时间</th>
+                  <th>预计抵校时间</th>
+                  <th>2026–27 月费</th>
+                </tr>
+              </thead>
+              <tbody>
+                <tr data-schzone="central">
+                  <td><strong>中环 / 上环 / 西营盘</strong></td>
+                  <td><span class="sch-chip sch-chip-navy">万景官方大巴</span></td>
+                  <td>中环机铁香港站（放学落环球大厦）、荷李活华庭、德辅道西均益二期</td>
+                  <td><strong>7:05 – 7:12 a.m.</strong><br><small style="color:#64748b">（香港站实测约 7:05–7:10）</small></td>
+                  <td>7:20 – 7:28 a.m.</td>
+                  <td>HK$1,120 / 月</td>
+                </tr>
+                <tr data-schzone="central">
+                  <td><strong>西区 / 西半山</strong></td>
+                  <td><span class="sch-chip sch-chip-navy">万景官方大巴</span></td>
+                  <td>泓都、宝翠园、般咸道嘉丽苑、干德道、罗便臣道殷桦花园/雍景台</td>
+                  <td><strong>6:55 – 7:12 a.m.</strong></td>
+                  <td>7:20 – 7:30 a.m.</td>
+                  <td>HK$1,120 – $1,295 / 月</td>
+                </tr>
+                <tr data-schzone="wanchai">
+                  <td><strong>湾仔 / 铜锣湾 / 大坑</strong></td>
+                  <td><span class="sch-chip sch-chip-navy">万景官方大巴</span></td>
+                  <td>湾仔中旅社/卫兰轩、轩尼诗道、怡和街恒生、铜锣湾道、光明台</td>
+                  <td><strong>6:55 – 7:08 a.m.</strong></td>
+                  <td>7:18 – 7:28 a.m.</td>
+                  <td>HK$1,135 – $1,495 / 月</td>
+                </tr>
+                <tr data-schzone="wanchai">
+                  <td><strong>炮台山 / 宝马山 / 北角</strong></td>
+                  <td><span class="sch-chip sch-chip-navy">万景官方大巴</span></td>
+                  <td>富泽花园、云景道、宝马山花园、城市花园、和富中心、北角汇、新都城</td>
+                  <td><strong>6:48 – 7:02 a.m.</strong></td>
+                  <td>7:15 – 7:28 a.m.</td>
+                  <td>HK$1,375 – $1,495 / 月</td>
+                </tr>
+                <tr data-schzone="east">
+                  <td><strong>鲗鱼涌 / 康怡 / 太古城 / 西湾河</strong></td>
+                  <td><span class="sch-chip sch-chip-navy">万景官方大巴</span></td>
+                  <td>康怡花园、逸桦园、太古城（雅莲阁/华山阁/金枫阁）、嘉亨湾、鲤景湾</td>
+                  <td><strong>6:42 – 6:56 a.m.</strong></td>
+                  <td>7:15 – 7:28 a.m.</td>
+                  <td>HK$1,445 / 月</td>
+                </tr>
+                <tr data-schzone="east">
+                  <td><strong>筲箕湾 / 杏花邨 / 柴湾 / 小西湾</strong></td>
+                  <td><span class="sch-chip sch-chip-navy">万景官方大巴</span></td>
+                  <td>爱东商场、天悦广场、杏花邨、蓝湾半岛、富欣花园</td>
+                  <td><strong>6:30 – 6:48 a.m.</strong></td>
+                  <td>7:15 – 7:28 a.m.</td>
+                  <td>HK$1,445 – $1,605 / 月</td>
+                </tr>
+                <tr data-schzone="south">
+                  <td><strong>薄扶林 / 置富 / 华富 / 田湾</strong></td>
+                  <td><span class="sch-chip sch-chip-navy">万景官方大巴</span></td>
+                  <td>薄扶林花园、置富花园、华富邨、华贵邨、田湾滙贤大厦</td>
+                  <td><strong>6:45 – 7:00 a.m.</strong></td>
+                  <td>7:18 – 7:28 a.m.</td>
+                  <td>HK$1,445 – $1,480 / 月</td>
+                </tr>
+                <tr data-schzone="south">
+                  <td><strong>香港仔 / 海怡半岛 / 鸭脷洲 / 黄竹坑</strong></td>
+                  <td><span class="sch-chip sch-chip-navy">万景官方大巴</span></td>
+                  <td>香港仔中心、海怡半岛、深湾轩、悦海华庭、黄竹坑晋环对面</td>
+                  <td><strong>6:35 – 6:50 a.m.</strong></td>
+                  <td>7:18 – 7:28 a.m.</td>
+                  <td>HK$1,495 – $1,605 / 月</td>
+                </tr>
+                <tr data-schzone="kowloon">
+                  <td><strong>九龙奥运站 / 西九龙 / 将军澳</strong></td>
+                  <td><span class="sch-chip sch-chip-amber">私人保姆车 / 东涌线接香港站校车</span></td>
+                  <td>① 私人保姆车直达（如四小龙碧海蓝天实测 6:45 上车）；② 奥运站乘东涌线 2 站 5 分钟抵香港站接 7:05 万景校巴</td>
+                  <td><strong>6:45 – 6:55 a.m.</strong></td>
+                  <td>7:15 – 7:28 a.m.</td>
+                  <td>保姆车议定 / 香港站线 HK$1,120</td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+        </div>
+
+        <!-- Card 3 -->
+        <div class="sch-card" style="margin-bottom:0;">
+          <div class="sch-card-head">
+            <h3 class="sch-card-title"><span class="sch-step">3</span> 到校后、8:10 上第一堂课前一般做什么？</h3>
+            <span class="sch-chip sch-chip-emerald">7:20 – 8:10 a.m. 晨间 50 分钟全拆解</span>
+          </div>
+          <div class="sch-routine-grid">
+            <div class="sch-routine-box">
+              <h3><span>① 进班安顿与「一人一职」</span><span class="sch-chip sch-chip-rose">7:20 – 7:40</span></h3>
+              <ul>
+                <li><strong>交齐功课与手册</strong>：回四年级课室放下书包，按科把作业和《学生手册》交给科长/班长。</li>
+                <li><strong>校内服务当值</strong>：学校实行「一人一职」，如获选四年级风纪、「SUN心姐姐」或当值生，按轮值表就位服务。</li>
+                <li><strong>借阅课室图书</strong>：每个循环周班主任安排学生轮流借阅课室中英文图书。</li>
+              </ul>
+            </div>
+            <div class="sch-routine-box">
+              <h3><span>② 晨间「早读课」</span><span class="sch-chip sch-chip-navy">周二至周五 7:20–8:10</span></h3>
+              <ul>
+                <li><strong>官方固定早读</strong>：据学校图书科规定，周二至周五 7:20–8:10 为早读课时段。</li>
+                <li><strong>自备喜爱的书</strong>：每天从家里带一本喜爱的中/英文读物回校安静阅读（阅读量可记入公共图书馆阅读奖励册）。</li>
+                <li><strong>插班适应利器</strong>：对爱读英文原版章节书的孩子来说，每天以安静阅读开启校园生活，舒适而从容。</li>
+              </ul>
+            </div>
+            <div class="sch-routine-box">
+              <h3><span>③ 早祷、升旗礼与早会</span><span class="sch-chip sch-chip-emerald">7:40 – 8:10</span></h3>
+              <ul>
+                <li><strong>天主教早祷</strong>：7:40 打钟后全校早祷（高年级宗教小领袖协助领经、唱圣咏及每日训勉；非教友学生安静肃立尊重即可）。</li>
+                <li><strong>周一升旗礼与周会</strong>：举行每周升旗礼及「国旗下的讲话」，老师通过短片、角色扮演分享「仁爱尊重」等价值主题及颁奖。</li>
+                <li><strong>班主任时间与校园广播</strong>：点名、派发通告、收听校园广播（如「尊重之星 / 欣赏你点唱站」好人好事分享），8:10 准时开课。</li>
+              </ul>
+            </div>
+          </div>
+
+          <div class="sch-callout">
+            <strong>🎒 在校家长实战贴士（四年级书包必备 2 件小物）：</strong><br>
+            1. <strong>便携小息餐盒 + 保温水壶</strong>：孩子约 7:00 出门、12:45 放学到家约 1:15–1:30 p.m. 才吃午饭，务必准备一份易入口的能量小食（如半份三明治、迷你饭团、小面包或切块水果），在 <strong>20 分钟长小息</strong>时补充体力。<br>
+            2. <strong>一本轻便早读课外书 + 八达通/零钱</strong>：供周二至周五 7:20–8:10 早读课阅读；小三至小六高年级学生可使用校内自动饮品机。
+          </div>
+
+          <div class="sch-sources">
+            <strong>核验资料出处：</strong>
+            1. <a href="https://shcsps.edu.hk/CustomPage/paragraphGroup.aspx?webPageId=6&pageId=6&nnnid=9" target="_blank" rel="noopener">嘉诺撒圣心学校私立部 — 学校资料（上课模式与时间）</a> ｜
+            2. <a href="https://shcsps.edu.hk/CustomPage/paragraphGroup.aspx?webPageId=33&pageId=38&nnnid=41" target="_blank" rel="noopener">校本课程：图书科（早读课 7:20–8:10）</a> ｜
+            3. <a href="https://shcsps.edu.hk/CustomPage/48/25-26%20School%20report%20-%20%E4%BF%AE%E8%A8%82%E7%89%88.pdf" target="_blank" rel="noopener">《2025/2026 学校报告》</a> ｜
+            4. 《2026–2027 校车路线表》（万景旅游汽车有限公司）及教育王国（EduKingdom）圣心私小专区家长实测帖。
+          </div>
+        </div>
+      </div><!-- /#pageViewSchedule -->
     </div><!-- /.doc-sheet -->
   </div><!-- /.doc-folder-wrap -->
 
@@ -1875,12 +2489,21 @@ window.__SUPABASE_CONFIG__ = {
 <script>
 function switchTopPageTab(tab) {
   const isMap = tab === "map";
+  const isRent = tab === "rent";
+  const isSchedule = tab === "schedule";
   const wrap = document.getElementById("docFolderWrap");
-  if (wrap) wrap.classList.toggle("mode-rent", !isMap);
+  if (wrap) {
+    wrap.classList.toggle("mode-rent", isRent);
+    wrap.classList.toggle("mode-schedule", isSchedule);
+  }
   document.getElementById("pageViewBusMap").style.display = isMap ? "block" : "none";
-  document.getElementById("pageViewRent").style.display = isMap ? "none" : "flex";
+  document.getElementById("pageViewRent").style.display = isRent ? "flex" : "none";
+  const schEl = document.getElementById("pageViewSchedule");
+  if (schEl) schEl.style.display = isSchedule ? "block" : "none";
   document.getElementById("topTabBtnMap").classList.toggle("active", isMap);
-  document.getElementById("topTabBtnRent").classList.toggle("active", !isMap);
+  document.getElementById("topTabBtnRent").classList.toggle("active", isRent);
+  const schBtn = document.getElementById("topTabBtnSchedule");
+  if (schBtn) schBtn.classList.toggle("active", isSchedule);
   if (isMap) {
     const ifr = document.getElementById("busMapIframe");
     if (ifr && !ifr.getAttribute("src")) {
@@ -1888,9 +2511,21 @@ function switchTopPageTab(tab) {
     } else if (ifr && ifr.contentWindow) {
       try { ifr.contentWindow.dispatchEvent(new Event("resize")); } catch (e) {}
     }
-  } else {
+  } else if (isRent) {
     setTimeout(() => { if (typeof resizeCanvas === "function") resizeCanvas(); }, 30);
   }
+}
+
+function filterSchBusZone(zone, btnEl) {
+  const bar = document.getElementById("schBusFilterBar");
+  if (bar) {
+    bar.querySelectorAll(".sch-filter-btn").forEach(b => b.classList.remove("active"));
+  }
+  if (btnEl) btnEl.classList.add("active");
+  const rows = document.querySelectorAll("#schBusTimeTable tbody tr");
+  rows.forEach(r => {
+    r.style.display = (zone === "all" || r.getAttribute("data-schzone") === zone) ? "" : "none";
+  });
 }
 // ==================== 1. 真实地理轮廓（香港岛 + 鸭脷洲 + 九龙半岛 WGS84 坐标） ====================
 const HK_ISLAND_POLY = [
