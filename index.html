@@ -3,7 +3,7 @@
 <head>
 <meta charset="UTF-8" />
 <meta name="viewport" content="width=device-width, initial-scale=1.0, minimum-scale=0.15, maximum-scale=5.0, user-scalable=yes" />
-<title>嘉诺撒圣心私立部 · 1.校车地铁楼盘图 ⇄ 2.严选房源总表 ⇄ 3.小四早间作息指南（V24.0）</title>
+<title>嘉诺撒圣心私立部 · 1.校车地铁楼盘图 ⇄ 2.严选房源总表 ⇄ 3.小四早间作息指南（V25.0 价格核验版）</title>
 <style>
   :root {
     --bg: #f1f5f9;
@@ -923,6 +923,66 @@
 
   .price-num.price-agent {
     color: #6d28d9;
+  }
+
+  .old-price-line {
+    font-size: 10px;
+    color: #64748b;
+    margin-top: 1px;
+    line-height: 1.2;
+  }
+
+  .old-price-strike {
+    text-decoration: line-through;
+    color: #94a3b8;
+    font-weight: 700;
+  }
+
+  .pdiff-pill {
+    display: inline-flex;
+    align-items: center;
+    padding: 1.5px 5px;
+    border-radius: 4px;
+    font-size: 9.6px;
+    font-weight: 800;
+    line-height: 1.22;
+    margin-bottom: 2px;
+  }
+
+  .pdiff-mismatch {
+    background: #fef2f2;
+    color: #b91c1c;
+    border: 1px solid #f87171;
+  }
+
+  .pdiff-down {
+    background: #dcfce7;
+    color: #15803d;
+    border: 1px solid #4ade80;
+  }
+
+  .pdiff-up {
+    background: #ffedd5;
+    color: #c2410c;
+    border: 1px solid #fb923c;
+  }
+
+  .pdiff-warn {
+    background: #fef3c7;
+    color: #92400e;
+    border: 1px solid #fbbf24;
+  }
+
+  .pdiff-ok {
+    background: #f1f5f9;
+    color: #475569;
+    border: 1px solid #cbd5e1;
+  }
+
+  .pdiff-sub {
+    font-size: 9.7px;
+    color: var(--sub);
+    line-height: 1.28;
   }
 
   .multi-scheme-count {
@@ -2039,7 +2099,7 @@ window.__SUPABASE_CONFIG__ = {
     <div class="hero-top-line">
       <h1>嘉诺撒圣心学校私立部（坚道34号）· 校车地铁楼盘图 &amp; 多人协同选房 &amp; 早间作息指南</h1>
       <div class="hero-right-group">
-        <span class="hero-badge">V24.0 书签三页版 · 1号全图 · 2号选房总表 · 3号小四作息</span>
+        <span class="hero-badge">V25.0 书签三页版 · 新增全网实时价格核验与新旧价对比列</span>
         <button type="button" class="cloud-mini-btn" style="background:rgba(16,185,129,0.32);border-color:rgba(110,231,183,0.6);" onclick="refreshListingsFeed(true)" title="同步全网最新上下架状态与租金变动">🔄 刷新房源</button>
         <span class="cloud-pill">
           <span class="cloud-dot syncing" id="cloudDot"></span>
@@ -3958,6 +4018,7 @@ const UNIFIED_LISTINGS = [
     lng: 114.17364, lat: 22.27543, routeId: "WC", stopName: "湾仔中旅社/夏巴油站",
     rooms: "2房", helperType: "487呎两房梗厨（紧凑子母床）", size: 487, age: 20, rent: 28800, busFee: 1135, schoolMins: 15,
     tier: "A", badge: "湾仔20年平地大屋苑", rank: 18,
+    auditType: "WARN", auditBadge: "⚠️ 原链接已换盘", auditNote: "原挂$28,800；28Hse原ID已被代理改挂天后庄苑$23.8k（尚翘峰请看1座中层$28,000盘）",
     schoolDesc: "<strong>校车：湾仔中旅社</strong>（平走3分·$1,135·13–15分）或楼下23/40直达校门",
     wkMins: 24, wkDesc: "24分到西九龙（会展1站过海→红磡→柯士甸）",
     portal: "28Hse", agency: "铂森物业", url: "https://www.28hse.com.cn/rent/apartment/property-4148176",
@@ -4000,8 +4061,9 @@ const UNIFIED_LISTINGS = [
     id: "u-LAM199", starKey: "https://hk.centanet.com/findproperty/detail/%e7%a6%8f%e6%be%a4%e8%8a%b1%e5%9c%92_lam199",
     name: "福泽花园 B座 17楼3室（721呎正3房·自选与中介双重合！）", zone: "西半山/中上环", addr: "西半山西摩道11号（距圣心仅244米·1988年恒基）",
     lng: 114.15075, lat: 22.28123, routeId: "WALK", stopName: "纯平路步行4分钟免校车",
-    rooms: "正3房+大梗厨", helperType: "独立有窗第3房住菲佣（721呎阔绰）", size: 721, age: 38, rent: 31500, busFee: 0, schoolMins: 4,
+    rooms: "正3房+大梗厨", helperType: "独立有窗第3房住菲佣（721呎阔绰）", size: 721, age: 38, origRent: 33000, origLabel: "美联原叫", rent: 31500, busFee: 0, schoolMins: 4,
     tier: "B3", badge: "三核总冠军+美联同推", rank: 1, isAgentMerged: true,
+    auditType: "DOWN", auditBadge: "📉 已降 -$1,500", auditNote: "美联官网原叫$33,000 → 现与中原同步下调至$31,500(-4.5%)",
     schoolDesc: "<strong>纯平路步行4分钟进校门（立省$1,120校车费！）</strong>",
     wkMins: 20, wkDesc: "<span class='commute-fast'>20分到西九龙(0换乘)</span>：早顺下行扶梯滑进<strong>香港站→东涌线1站九龙站</strong>",
     portal: "中原+美联", agency: "中原 LAM199 / 美联 M100325205", url: "https://hk.centanet.com/findproperty/detail/%E7%A6%8F%E6%BE%A4%E8%8A%B1%E5%9C%92_LAM199",
@@ -4059,6 +4121,7 @@ const UNIFIED_LISTINGS = [
     lng: 114.15365, lat: 22.27995, routeId: "WALK", stopName: "下楼平走1分钟进校门",
     rooms: "2房1厕(向东南)", helperType: "436呎传统两房梗厨（无工人房·子母床）", size: 436, age: 39, rent: 25000, busFee: 0, schoolMins: 1,
     tier: "S", badge: "校门旁88米！1分钟到校", rank: 4, isAgentRec: true,
+    auditType: "OK", auditBadge: "✅ 双网核准一致", auditNote: "中原LAW777与美联M151864795官网实时挂牌均为$25,000",
     schoolDesc: "<strong>下楼平走 1 分钟(88米)即进坚道34号圣心校门！（立省每月$1,120校车费！）</strong>",
     wkMins: 19, wkDesc: "<span class='commute-fast'>19分到西九龙(0换乘)</span>：校门旁顺半山扶梯滑进<strong>香港站→东涌线1站九龙站</strong>",
     portal: "中原地产", agency: "中介推荐 LAW777", url: "https://hk.centanet.com/findproperty/detail/%E5%BB%A3%E5%A0%85%E5%A4%A7%E5%BB%88_LAW777",
@@ -4066,24 +4129,26 @@ const UNIFIED_LISTINGS = [
   },
   {
     id: "ag-AA2200360", starKey: "midland-aa2200360",
-    name: "天悦阁 02楼（般咸道65号·带储物房$23,000！）", zone: "西半山/中上环", addr: "西半山般咸道65号（1992年入伙·一梯一伙共23伙）",
+    name: "天悦阁 02楼（般咸道65号·带储物房·中介原报$23k / 外网挂$21k！）", zone: "西半山/中上环", addr: "西半山般咸道65号（1992年入伙·一梯一伙共23伙）",
     lng: 114.13940, lat: 22.28430, routeId: "WEST", stopName: "般咸道颖章大厦",
-    rooms: "2房1厅+储物房", helperType: "实拍图带储物房/杂物间（看房实测尺寸）", size: 422, age: 33, rent: 23000, busFee: 0, schoolMins: 6,
-    tier: "C", badge: "全场最低$23k·带储物房", rank: 5, isAgentRec: true,
+    rooms: "2房1厅+储物房", helperType: "实拍图带储物房/杂物间（看房实测尺寸）", size: 422, age: 33, origRent: 23000, origLabel: "中介原报", rent: 21000, busFee: 0, schoolMins: 6,
+    tier: "C", badge: "外网实挂仅$21k·带储物房", rank: 5, isAgentRec: true,
+    auditType: "MISMATCH", auditBadge: "⚠️ 外网低 -$2,000", auditNote: "中介内盘报$23,000；SQF #98375同厦低层公开挂牌仅$21,000！",
     schoolDesc: "<strong>门口般咸道小巴/巴士5分钟直达校门（省校车费！）</strong>；或颖章大厦校车$1,120",
     wkMins: 15, wkDesc: "<span class='commute-fast'>15分到西九龙(0换乘！)</span>：走3分西营盘邮局搭 <strong>970一站入西隧</strong>",
-    portal: "美联物业", agency: "美联推荐 AA2200360", url: "https://www.midland.com.hk/zh-hk/list/rent?keywords=AA2200360",
+    portal: "美联物业", agency: "美联AA2200360 / SQF#98375", url: "https://www.squarefoot.com.hk/rent/apartment/property-98375",
     schemes: ["agent", "dual", "schoolOnly"], defaultStarred: true
   },
   {
     id: "ag-AA1845080", starKey: "midland-aa1845080",
-    name: "翰庭轩 04楼 A室（坚道75号·美联$25,000梗厨盘）", zone: "西半山/中上环", addr: "西半山坚道75号（1999年恒基发展·距校仅260米！）",
+    name: "翰庭轩 04楼 A室（坚道75号·美联内盘$25,000梗厨盘）", zone: "西半山/中上环", addr: "西半山坚道75号（1999年恒基发展·距校仅260米！）",
     lng: 114.15189, lat: 22.28163, routeId: "WALK", stopName: "坚道平路步行4分钟",
     rooms: "2房1厅(梗厨)", helperType: "446呎梗厨两房（无工人房·子母床）", size: 446, age: 26, rent: 25000, busFee: 0, schoolMins: 4,
     tier: "S", badge: "坚道同街4分钟·$25k", rank: 6, isAgentRec: true,
+    auditType: "WARN", auditBadge: "🔒 仅内盘(外网无)", auditNote: "美联门店内盘报$25,000；外网目前无此户公开挂牌(外网仅剩681呎$50k及开厨盘$26.8k)",
     schoolDesc: "<strong>就在坚道同街！纯平路步行 4 分钟(260米)直进圣心校门（免校车费！）</strong>",
     wkMins: 20, wkDesc: "<span class='commute-fast'>20分到西九龙(0换乘)</span>：顺半山扶梯滑进香港站→东涌线1站九龙站",
-    portal: "美联物业", agency: "美联推荐 AA1845080", url: "https://www.midland.com.hk/zh-hk/list/rent?keywords=AA1845080",
+    portal: "美联物业", agency: "美联内盘 AA1845080", url: "https://www.midland.com.hk/zh-hk/estate/%E6%B8%AF%E5%B3%B6-%E4%B8%AD%E7%92%B0-%E4%B8%8A%E7%92%B0-%E7%BF%B0%E5%BA%AD%E8%BB%92-E12227",
     schemes: ["agent", "dual", "schoolOnly"], defaultStarred: true
   },
   {
@@ -4092,6 +4157,7 @@ const UNIFIED_LISTINGS = [
     lng: 114.15108, lat: 22.28145, routeId: "WALK", stopName: "纯平路步行4分钟",
     rooms: "2房1厕", helperType: "449呎两房梗厨（无工人房·子母床）", size: 449, age: 26, rent: 26500, busFee: 0, schoolMins: 4,
     tier: "A", badge: "18楼高层·距校225米", rank: 10, isAgentRec: true,
+    auditType: "OK", auditBadge: "✅ 双网核准一致", auditNote: "中原LIP979与SQF #78155官网实时挂牌均为$26,500",
     schoolDesc: "<strong>纯平路步行 4 分钟进校门（免$1,120校车费；比自选收藏盘高$500属18楼高层）</strong>",
     wkMins: 21, wkDesc: "21分到西九龙(0换乘)：顺下行扶梯→香港站→东涌线1站九龙站",
     portal: "中原地产", agency: "中介推荐 LIP979", url: "https://hk.centanet.com/findproperty/detail/%E8%94%9A%E6%99%B4%E8%BB%92_LIP979",
@@ -4103,6 +4169,7 @@ const UNIFIED_LISTINGS = [
     lng: 114.15193, lat: 22.28183, routeId: "WALK", stopName: "坚道平路步行4分钟",
     rooms: "2房1厕(开厨包家俬)", helperType: "446呎开放式厨房包全屋家俬（不可隔间）", size: 446, age: 27, rent: 26800, busFee: 0, schoolMins: 4,
     tier: "A", badge: "包家俬·注:不包管理费", rank: 11, isAgentRec: true,
+    auditType: "WARN", auditBadge: "⚠️ 另加差饷管理费", auditNote: "网页挂$26,800一致，但注明【不包差饷管理费】，隐性总价更高！",
     schoolDesc: "<strong>坚道平路走4分钟到校！</strong><em>避坑提醒：此盘写明不包差饷管理费，且11月同则中层A成交仅$23,500，可据此狠砍！</em>",
     wkMins: 20, wkDesc: "<span class='commute-fast'>20分到西九龙(0换乘)</span>：靠近半山自动扶梯直落香港站→1站九龙站",
     portal: "Squarefoot", agency: "屋企 Okay #78299(66158)", url: "https://www.squarefoot.com.hk/rent/apartment/property-78299",
@@ -4110,35 +4177,38 @@ const UNIFIED_LISTINGS = [
   },
   {
     id: "ag-AA2310023", starKey: "midland-aa2310023",
-    name: "蔚庭轩 07楼 B室（柏道18号·美联推荐中低层）", zone: "西半山/中上环", addr: "西半山柏道18号（1997年9月入伙·近The MVP）",
+    name: "蔚庭轩 07楼 B室（柏道18号·中介原报$28k / 美联官网实挂$26k！）", zone: "西半山/中上环", addr: "西半山柏道18号（1997年9月入伙·近The MVP）",
     lng: 114.14284, lat: 22.28423, routeId: "WEST", stopName: "般咸道宝威阁/颖章大厦",
-    rooms: "2房1厅(梗厨)", helperType: "446呎两房梗厨（无工人房·子母床）", size: 446, age: 29, rent: 28000, busFee: 0, schoolMins: 9,
-    tier: "A", badge: "07楼B室·平走10分到校", rank: 14, isAgentRec: true,
+    rooms: "2房1厅(梗厨)", helperType: "446呎两房梗厨（无工人房·子母床）", size: 446, age: 29, origRent: 28000, origLabel: "中介原报", rent: 26000, busFee: 0, schoolMins: 9,
+    tier: "A", badge: "官网实挂$26k低$2000！", rank: 14, isAgentRec: true,
+    auditType: "MISMATCH", auditBadge: "⚠️ 官网低 -$2,000", auditNote: "中介楼盘纸报$28,000；美联官网同户低层B室(M100158462)及SQF#92980实挂仅$26,000！",
     schoolDesc: "<strong>柏道接般咸道同海拔平走10–11分钟到校（省校车费）</strong>；或般咸道校车$1,120仅5分",
     wkMins: 18, wkDesc: "<span class='commute-fast'>18分到西九龙(0换乘)</span>：走5分薄扶林道搭 970 零停站入西隧",
-    portal: "美联物业", agency: "美联推荐 AA2310023", url: "https://www.midland.com.hk/zh-hk/list/rent?keywords=AA2310023",
+    portal: "美联物业", agency: "美联 M100158462(原AA2310023)", url: "https://www.midland.com.hk/zh-hk/property/%E6%B8%AF%E5%B3%B6-%E8%A5%BF%E5%8D%8A%E5%B1%B1-%E8%94%9A%E5%BA%AD%E8%BB%92%E4%BD%8E%E5%B1%A4B%E5%AE%A4-M100158462",
     schemes: ["agent", "dual", "schoolOnly"], defaultStarred: true
   },
   {
     id: "ag-LAT763", starKey: "centa-agent-lat763",
-    name: "蔚庭轩 16楼 C室（柏道18号高层·同价$28k优先选16楼！）", zone: "西半山/中上环", addr: "西半山柏道18号（16楼高层向西北·对比上方美联07楼同价！）",
+    name: "蔚庭轩 16楼 C室（柏道18号中高层·对比07楼B室$26k）", zone: "西半山/中上环", addr: "西半山柏道18号（16楼中高层向西北）",
     lng: 114.14290, lat: 22.28428, routeId: "WEST", stopName: "般咸道宝威阁/颖章大厦",
     rooms: "2房1厕(高层)", helperType: "446呎两房梗厨（无工人房·子母床）", size: 446, age: 29, rent: 28000, busFee: 0, schoolMins: 9,
-    tier: "A", badge: "16楼高层同价$28k更优！", rank: 13, isAgentRec: true,
-    schoolDesc: "<strong>柏道接般咸道平走10–11分钟到校（省校车费）</strong>· 与07楼B室同叫$28k但高出9层！",
+    tier: "A", badge: "16楼C室·美联在租$28k", rank: 13, isAgentRec: true,
+    auditType: "OK", auditBadge: "✅ 跨行核准一致", auditNote: "中原LAT763无外网；美联官网同户C室(M100149698)及SQF#78215实挂$28,000",
+    schoolDesc: "<strong>柏道接般咸道平走10–11分钟到校（省校车费）</strong>· 比低层B室($26k)高9层贵$2,000",
     wkMins: 18, wkDesc: "<span class='commute-fast'>18分到西九龙(0换乘)</span>：走5分薄扶林道搭 970 零停站入西隧",
-    portal: "中原地产", agency: "中介内盘 LAT763", url: "https://hk.centanet.com/findproperty/list/rent",
+    portal: "中原/美联", agency: "原LAT763 / 美联M100149698", url: "https://www.midland.com.hk/zh-hk/property/%E6%B8%AF%E5%B3%B6-%E8%A5%BF%E5%8D%8A%E5%B1%B1-%E8%94%9A%E5%BA%AD%E8%BB%92%E4%B8%AD%E5%B1%A4C%E5%AE%A4-M100149698",
     schemes: ["agent", "dual", "schoolOnly"], defaultStarred: true
   },
   {
     id: "ag-M100120347", starKey: "midland-m100120347",
-    name: "广丰台 2座 13楼E室（第三街163号·楼下即校车专站）", zone: "西营盘/石塘咀/港大", addr: "西营盘第三街163号（1993年入伙·带泳池停车场）",
+    name: "广丰台 2座 13楼E室（第三街163号·美联$27.5k vs 中原同座$27k）", zone: "西营盘/石塘咀/港大", addr: "西营盘第三街163号（1993年入伙·带泳池停车场）",
     lng: 114.14354, lat: 22.28568, routeId: "WEST", stopName: "第三街广丰台专站",
     rooms: "2房2厅(梗厨)", helperType: "465呎两房两厅梗厨（子母床方案）", size: 465, age: 33, rent: 27500, busFee: 1135, schoolMins: 12,
     tier: "A", badge: "门口广丰台校车专站", rank: 13, isAgentRec: true,
+    auditType: "MISMATCH", auditBadge: "↔️ 中原低 -$500", auditNote: "美联M100120347官网挂$27,500；但中原官网同座465呎(LIN216)现仅挂$27,000！",
     schoolDesc: "<strong>下楼即官方校车表点名「第三街广丰台」站（原地落车·$1,135/月·车程12分）</strong>",
     wkMins: 15, wkDesc: "<span class='commute-fast'>15分到西九龙(0换乘！)</span>：走2分薄扶林道/水街搭 <strong>970/971零停站过海</strong>",
-    portal: "美联物业", agency: "美联推荐 M100120347", url: "https://www.midland.com.hk/zh-hk/list/rent?keywords=M100120347",
+    portal: "美联物业", agency: "美联推荐 M100120347", url: "https://www.midland.com.hk/zh-hk/property/%E6%B8%AF%E5%B3%B6-%E8%A5%BF%E7%87%9F%E7%9B%A4-%E5%BB%A3%E8%B1%90%E5%8F%B02%E5%BA%A7%E4%B8%AD%E5%B1%A4E%E5%AE%A4-M100120347",
     schemes: ["agent", "dual", "schoolOnly"], defaultStarred: true
   },
   {
@@ -4147,9 +4217,10 @@ const UNIFIED_LISTINGS = [
     lng: 114.15087, lat: 22.28383, routeId: "CW", stopName: "荷李活华庭",
     rooms: "2房1厅(露台+工作台)", helperType: "443呎高层双露台梗厨（比$28k盘大43呎）", size: 443, age: 20, rent: 32000, busFee: 0, schoolMins: 8,
     tier: "S", badge: "19楼高层露台·对比$28k", rank: 16, isAgentRec: true,
+    auditType: "OK", auditBadge: "✅ 官网核准一致", auditNote: "美联官网M150017946实时挂牌$32,000一致（已修复单盘直达链接）",
     schoolDesc: "<strong>步行8–10分钟到校（省校车费）</strong>；或门口65米「荷李活华庭」校车($1,120·7分)",
     wkMins: 20, wkDesc: "20分到西九龙(0换乘)：连廊走11分香港站→东涌线1站九龙站(或文华里914)",
-    portal: "美联物业", agency: "美联推荐 M150017946", url: "https://www.midland.com.hk/zh-hk/list/rent?keywords=M150017946",
+    portal: "美联物业", agency: "美联推荐 M150017946", url: "https://www.midland.com.hk/zh-hk/property/%E6%B8%AF%E5%B3%B6-%E4%B8%AD%E7%92%B0-%E4%B8%8A%E7%92%B0-%E8%81%9A%E8%B3%A2%E5%B1%852%E5%BA%A7%E4%B8%AD%E5%B1%A4D%E5%AE%A4-M150017946",
     schemes: ["agent"], defaultStarred: true
   },
   {
@@ -4158,9 +4229,10 @@ const UNIFIED_LISTINGS = [
     lng: 114.15441, lat: 22.27959, routeId: "WALK", stopName: "纯步行3分钟进校门",
     rooms: "大2房1厅(露台+梗厨)", helperType: "511呎传统梗厨两房（对比隔壁兆景阁$24k）", size: 511, age: 33, rent: 32000, busFee: 0, schoolMins: 3,
     tier: "C", badge: "距校180米·33年连露台", rank: 15, isAgentRec: true,
+    auditType: "OK", auditBadge: "✅ 双网核准一致", auditNote: "美联M152001114与中原LAP670实时均挂$32,000（SQF另有一户报$35k）",
     schoolDesc: "<strong>明爱中心旁纯步行 3 分钟进校门（免$1,120校车费！）</strong>",
     wkMins: 19, wkDesc: "<span class='commute-fast'>19分到西九龙(0换乘)</span>：下坡/扶梯8分进中环/香港站→东涌线1站九龙站",
-    portal: "美联物业", agency: "美联 M152001114 (同盘LAP670)", url: "https://hk.centanet.com/findproperty/detail/%E7%99%BE%E9%BA%97%E8%8A%B1%E5%9C%92_LAP670",
+    portal: "美联物业", agency: "美联 M152001114 (同盘LAP670)", url: "https://www.midland.com.hk/zh-hk/property/%E6%B8%AF%E5%B3%B6-%E4%B8%AD%E7%92%B0-%E4%B8%8A%E7%92%B0-%E7%99%BE%E9%BA%97%E8%8A%B1%E5%9C%92%E4%BD%8E%E5%B1%A4A%E5%AE%A4-M152001114",
     schemes: ["agent", "helperDual", "helper"], defaultStarred: true
   },
   {
@@ -4169,9 +4241,10 @@ const UNIFIED_LISTINGS = [
     lng: 114.13205, lat: 22.28245, routeId: "ML", stopName: "蒲飞路学士台路口专站",
     rooms: "3房1套(2睡房+1套房)", helperType: "独立有窗第3房住菲佣（泳池大屋苑）", size: 649, age: 37, rent: 32800, busFee: 1235, schoolMins: 14,
     tier: "B3", badge: "美联报$32.8k比中原低!", rank: 8, isAgentRec: true,
+    auditType: "OK", auditBadge: "✅ 官网核准一致", auditNote: "美联官网M100477372实挂$32,800（比中原同座LIN000 $33,000低$200）",
     schoolDesc: "<strong>门口「蒲飞路学士台路口」专站原地落车</strong>（$1,235·13分）",
     wkMins: 18, wkDesc: "<span class='commute-fast'>18分到西九龙(0换乘)</span>：门口薄扶林道搭 <strong>970/970X两站入西隧</strong>",
-    portal: "美联物业", agency: "美联推荐 M100477372", url: "https://www.midland.com.hk/zh-hk/list/rent?keywords=M100477372",
+    portal: "美联物业", agency: "美联推荐 M100477372", url: "https://www.midland.com.hk/zh-hk/property/%E6%B8%AF%E5%B3%B6-%E5%A0%85%E5%B0%BC%E5%9C%B0%E5%9F%8E-%E5%AD%B8%E5%A3%AB%E8%87%BA1%E5%BA%A7%E9%AB%98%E5%B1%A4B%E5%AE%A4-M100477372",
     schemes: ["agent", "helperDual", "helper"], defaultStarred: true
   },
   {
@@ -4180,9 +4253,10 @@ const UNIFIED_LISTINGS = [
     lng: 114.14179, lat: 22.28436, routeId: "WEST", stopName: "般咸道颖章大厦",
     rooms: "大2房1套(露台+工作台)", helperType: "589呎罕有大两房套+梗厨工作平台", size: 589, age: 21, rent: 35000, busFee: 0, schoolMins: 7,
     tier: "N", badge: "21年会所589呎·试砍$32k", rank: 17, isAgentRec: true,
+    auditType: "WARN", auditBadge: "⚠️ 官网已下架", auditNote: "原报$35,000；美联官网M150239484已404下架（外网现仅剩414–424呎$26k–$32k）",
     schoolDesc: "<strong>门口1分钟般咸道：小巴/巴士5分钟直达校门</strong>（<em>提醒：同步放售盘须确认死约免睇楼</em>）",
     wkMins: 16, wkDesc: "<span class='commute-fast'>16分到西九龙(0换乘)</span>：走4分搭 <strong>970一站入西隧→柯士甸站</strong>",
-    portal: "美联物业", agency: "美联推荐 M150239484", url: "https://www.midland.com.hk/zh-hk/list/rent?keywords=M150239484",
+    portal: "美联物业", agency: "美联原推 M150239484(已下架)", url: "https://www.midland.com.hk/zh-hk/estate/%E6%B8%AF%E5%B3%B6-%E8%A5%BF%E7%87%9F%E7%9B%A4-%E8%8E%8A%E5%A3%AB%E6%98%8E%E5%BE%B7%E8%BB%92-E12632",
     schemes: ["agent"], defaultStarred: true
   },
   // --- C. V19.0 新增：对标「尚翘峰」26年内泳池会所+梗厨+最后5~10站严选盘（含第⑪车深湾轩回归！） ---
@@ -4232,10 +4306,11 @@ const UNIFIED_LISTINGS = [
   },
   {
     id: "u-DKB652", starKey: "https://hk.centanet.com/findproperty/detail/%e5%98%89%e4%ba%a8%e7%81%a3_dkb652",
-    name: "嘉亨湾 6座（527呎2房梗厨·②车专站双泳池仅$24k！）", zone: "北角/太古/西湾河", addr: "西湾河太康街38号（恒基临海双泳池旗舰会所）",
+    name: "嘉亨湾 6座（527呎2房梗厨·②车专站双泳池·原$24k涨至$27k）", zone: "北角/太古/西湾河", addr: "西湾河太康街38号（恒基临海双泳池旗舰会所）",
     lng: 114.22459, lat: 22.28508, routeId: "R02_SWH", stopName: "②车：嘉亨湾·逸涛湾专站(-8站)",
-    rooms: "正2房+梗厨", helperType: "527呎宽敞两房梗厨（双泳池会所）", size: 527, age: 21, rent: 24000, busFee: 1445, schoolMins: 24,
-    tier: "S", badge: "②车专站·双泳池$24k!", rank: 5,
+    rooms: "正2房+梗厨", helperType: "527呎宽敞两房梗厨（双泳池会所）", size: 527, age: 21, origRent: 24000, origLabel: "原挂牌", rent: 27000, busFee: 1445, schoolMins: 24,
+    tier: "S", badge: "②车专站·业主调涨+$3k", rank: 5,
+    auditType: "UP", auditBadge: "📈 涨 +$3,000", auditNote: "原挂$24,000 → 中原现调升至$27,000(+12.5%；另6座G室508呎仍$26k)",
     schoolDesc: "<strong>②车「嘉亨湾、逸涛湾」门口原地落车</strong>（$1,445·东廊24分到校）",
     wkMins: 34, wkDesc: "港铁3站7分钟到<strong>北角渣华道中港通跨境巴</strong>直达深圳湾",
     portal: "中原地产", agency: "中原实盘 DKB652", url: "https://hk.centanet.com/findproperty/detail/%E5%98%89%E4%BA%A8%E7%81%A3_DKB652",
@@ -4272,7 +4347,7 @@ function getActivePool() {
 // ==================== 4. 状态管理 + 永久防丢收藏 + Supabase 多人实时云协同引擎 ====================
 const APP_ID = "shcsps-rent";
 const SHARED_NS_PREFIX = "shcsps_rent::";
-const SCHEMA_VER = 23;
+const SCHEMA_VER = 25;
 const CLOUD_PASS_KEY = `collab_pass_${APP_ID}_v1`; // NEVER bump _v1 so saved login persists across updates
 const CLOUD_VIEW_KEY = `collab_view_${APP_ID}_v1`;
 const CLOUD_ROWS_CACHE_KEY = `collab_rows_cache_${APP_ID}_v1`; // NEVER bump _v1 so offline cache persists
@@ -4857,8 +4932,21 @@ function applyLiveFeedPayload(feed) {
   UNIFIED_LISTINGS.forEach(it => {
     const sk = getStarKey(it);
     if (priceUpdates[sk] && priceUpdates[sk] !== it.rent) {
-      it.prevRent = it.prevRent || it.rent;
+      if (!it.origRent) {
+        it.origRent = it.rent;
+        it.origLabel = "原挂牌";
+      }
+      const diff = priceUpdates[sk] - it.origRent;
       it.rent = priceUpdates[sk];
+      if (diff > 0) {
+        it.auditType = "UP";
+        it.auditBadge = `📈 涨 +$${diff.toLocaleString()}`;
+        it.auditNote = `原挂$${it.origRent.toLocaleString()} → 官网最新调至$${it.rent.toLocaleString()}`;
+      } else if (diff < 0) {
+        it.auditType = "DOWN";
+        it.auditBadge = `📉 降 -$${Math.abs(diff).toLocaleString()}`;
+        it.auditNote = `原挂$${it.origRent.toLocaleString()} → 官网最新降至$${it.rent.toLocaleString()}`;
+      }
       priceCnt++;
     }
   });
@@ -5916,6 +6004,7 @@ function resetFilterStateForMode() {
   state.roomFilter = "ALL";
   state.maxAge = 99;
   state.customCap = 0;
+  state.priceDiffFilter = "ALL";
   state.helperFilter = "ALL";
   state.routeFilter = "ALL";
   state.maxSchoolMins = 99;
@@ -5974,6 +6063,8 @@ function onHeaderSelectChange(kind, val) {
     } else if (val.startsWith("CAP:")) {
       state.customCap = parseInt(val.slice(4), 10) || 0;
     }
+  } else if (kind === "priceDiff") {
+    state.priceDiffFilter = val;
   } else if (kind === "helper") {
     state.helperFilter = val;
   } else if (kind === "route") {
@@ -6030,7 +6121,7 @@ function syncHeaderControlsUI() {
   });
 
   const anyFilter = state.onlyStarred || state.schemeFilter !== "ALL" || state.tier !== "ALL_MAIN" || state.zone !== "ALL" ||
-    state.roomFilter !== "ALL" || state.maxAge !== 99 || state.customCap !== 0 ||
+    state.roomFilter !== "ALL" || state.maxAge !== 99 || state.customCap !== 0 || (state.priceDiffFilter && state.priceDiffFilter !== "ALL") ||
     state.helperFilter !== "ALL" || state.routeFilter !== "ALL" ||
     state.maxSchoolMins !== 99 || state.maxWkMins !== 99 || state.portalFilter !== "ALL" || !!state.q;
   const rBtn = document.getElementById("resetFiltersBtn");
@@ -6106,6 +6197,18 @@ function buildModeControls() {
     </select>
   `;
 
+  const priceDiffSelHtml = `
+    <span class="th-label">价格变动 / 核验</span>
+    <select id="hfPriceDiff" class="th-sel" onclick="event.stopPropagation()" onchange="onHeaderSelectChange('priceDiff', this.value)">
+      <option value="ALL">全部核验状态</option>
+      <option value="ANY_DIFF">⚡ 有变动 / 报价不符</option>
+      <option value="CHEAPER">📉 降价 / 外网更低</option>
+      <option value="UP">📈 业主调涨</option>
+      <option value="WARN">⚠️ 仅内盘 / 下架 / 另费</option>
+      <option value="OK">✅ 官网实价一致</option>
+    </select>
+  `;
+
   const helperSelHtml = `
     <span class="th-label">菲佣居住安置</span>
     <select id="hfHelper" class="th-sel" onclick="event.stopPropagation()" onchange="onHeaderSelectChange('helper', this.value)">
@@ -6171,7 +6274,7 @@ function buildModeControls() {
   document.getElementById("tableHead").innerHTML = `
     <tr>
       ${starThHtml}
-      <th style="width:16.5%;">
+      <th style="width:15.2%;">
         <span class="th-label">屋苑 / 所属片区</span>
         <select id="hfZoneTier" class="th-sel" onclick="event.stopPropagation()" onchange="onHeaderSelectChange('zoneTier', this.value)">
           <option value="ALL">全部精选片区</option>
@@ -6190,13 +6293,14 @@ function buildModeControls() {
           </optgroup>
         </select>
       </th>
-      <th style="width:9%;">${schemeSelHtml}</th>
-      <th style="width:11%;">${roomAgeSelHtml}</th>
-      <th style="width:10.5%;">${priceSortSelHtml}</th>
-      <th style="width:11.5%;">${helperSelHtml}</th>
-      <th style="width:14.5%;">${schoolSelHtml}</th>
-      <th style="width:13%;">${wkSelHtml}</th>
-      <th style="width:10%;">${portalSelHtml}</th>
+      <th style="width:8.0%;">${schemeSelHtml}</th>
+      <th style="width:9.6%;">${roomAgeSelHtml}</th>
+      <th style="width:9.8%;">${priceSortSelHtml}</th>
+      <th style="width:10.8%;">${priceDiffSelHtml}</th>
+      <th style="width:9.6%;">${helperSelHtml}</th>
+      <th style="width:13.2%;">${schoolSelHtml}</th>
+      <th style="width:11.6%;">${wkSelHtml}</th>
+      <th style="width:9.2%;">${portalSelHtml}</th>
     </tr>
   `;
 
@@ -6316,6 +6420,33 @@ function getBaseWorkingPool() {
   return state.tier === "NEW_ONLY" ? CRAWLED_NEW_CANDIDATES : UNIFIED_LISTINGS;
 }
 
+function getItemAuditMeta(it) {
+  const offMkt = isItemOffMarket(it);
+  if (it.auditType === "MISMATCH") {
+    return { kind: "MISMATCH", cls: "pdiff-mismatch", badge: it.auditBadge || "⚠️ 报价不符", note: it.auditNote || "" };
+  }
+  if (it.auditType === "DOWN") {
+    return { kind: "DOWN", cls: "pdiff-down", badge: it.auditBadge || "📉 已降价", note: it.auditNote || "" };
+  }
+  if (it.auditType === "UP") {
+    return { kind: "UP", cls: "pdiff-up", badge: it.auditBadge || "📈 已涨价", note: it.auditNote || "" };
+  }
+  if (it.auditType === "WARN" || offMkt) {
+    return {
+      kind: "WARN",
+      cls: "pdiff-warn",
+      badge: it.auditBadge || "⚠️ 官网已下架",
+      note: it.auditNote || "原挂牌链接已下架或租出"
+    };
+  }
+  return {
+    kind: "OK",
+    cls: "pdiff-ok",
+    badge: it.auditBadge || "✅ 实价一致",
+    note: it.auditNote || `${it.portal || "官网"}实时挂牌无变动`
+  };
+}
+
 function matchesCommonFilters(it) {
   const isDel = isItemDeleted(it);
   if (state.tier === "TRASH") return isDel;
@@ -6357,6 +6488,15 @@ function matchesCommonFilters(it) {
     if (state.helperFilter === "MAID" && !/(原生|工人房|储物)/.test(hTxt)) return false;
     if (state.helperFilter === "BIG2" && !(hTxt.includes("2房") && (it.size >= 500 || /可设工人|隔间/.test(hTxt)))) return false;
     if (state.helperFilter === "STD2" && !(hTxt.includes("2房") && it.size < 500 && !/储物/.test(hTxt))) return false;
+  }
+
+  if (state.priceDiffFilter && state.priceDiffFilter !== "ALL") {
+    const am = getItemAuditMeta(it);
+    if (state.priceDiffFilter === "ANY_DIFF" && am.kind === "OK") return false;
+    if (state.priceDiffFilter === "CHEAPER" && !["MISMATCH", "DOWN"].includes(am.kind)) return false;
+    if (state.priceDiffFilter === "UP" && am.kind !== "UP") return false;
+    if (state.priceDiffFilter === "WARN" && am.kind !== "WARN") return false;
+    if (state.priceDiffFilter === "OK" && am.kind !== "OK") return false;
   }
 
   if (state.routeFilter !== "ALL" && resolveRouteId(it) !== state.routeFilter) return false;
@@ -6455,6 +6595,17 @@ function renderSingleRowHtml(it, isObsoleteDrawer = false) {
     </div>
   `;
 
+  const auditMeta = getItemAuditMeta(it);
+  const oldPriceHtml = (it.origRent && it.origRent !== it.rent)
+    ? `<div class="old-price-line">${it.origLabel || "原"} <span class="old-price-strike">HK$${it.origRent.toLocaleString()}</span></div>`
+    : "";
+  const priceDiffCellHtml = `
+    <td>
+      <span class="pdiff-pill ${auditMeta.cls}">${auditMeta.badge}</span>
+      <div class="pdiff-sub">${auditMeta.note}</div>
+    </td>
+  `;
+
   return `
     <tr id="row-${it.id}" class="tier-${itemTier} ${isSel} ${passCls} ${newCls} ${agentRowCls} ${offRowCls}" ${rowTitleAttr} onclick="selectRow('${it.id}')">
       <td class="star-col" style="vertical-align:middle;" onclick="event.stopPropagation()">
@@ -6483,8 +6634,10 @@ function renderSingleRowHtml(it, isObsoleteDrawer = false) {
       </td>
       <td>
         <div class="price-num ${it.isAgentRec ? "price-agent" : ""} ${offMkt ? "offmarket-strike" : ""}">HK$${it.rent.toLocaleString()}</div>
+        ${oldPriceHtml}
         <div class="price-sub">${totalStr}</div>
       </td>
+      ${priceDiffCellHtml}
       ${middleCols}
       <td onclick="event.stopPropagation()">
         <div class="agency-badge ${agClass}">${it.portal}</div>
