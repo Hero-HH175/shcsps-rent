@@ -3,7 +3,7 @@
 <head>
 <meta charset="UTF-8" />
 <meta name="viewport" content="width=device-width, initial-scale=1.0, minimum-scale=0.15, maximum-scale=5.0, user-scalable=yes" />
-<title>嘉诺撒圣心私立部 · 精选收藏总表 × 官方校车地铁楼盘图（多人实时云协同版 V22.0）</title>
+<title>嘉诺撒圣心私立部 · 1.校车地铁楼盘图 ⇄ 2.严选房源协同总表（V23.0）</title>
 <style>
   :root {
     --bg: #f1f5f9;
@@ -1480,68 +1480,137 @@
     }
   }
 
-  /* Top Page Switcher Tabs (V22.0 Dual-Page Workspace) */
-  .top-page-tabs {
-    display: inline-flex;
-    align-items: center;
-    gap: 5px;
-    margin-top: 8px;
-    padding: 3.5px;
-    border-radius: 10px;
-    background: rgba(15, 23, 42, 0.45);
-    border: 1px solid rgba(255, 255, 255, 0.20);
+  /* Document Folder Bookmark Tabs + Seamless Connected Sheet (V23.0) */
+  .doc-folder-wrap {
+    display: flex;
+    flex-direction: column;
+    gap: 0;
+    flex: 1;
+    margin-top: 2px;
+    --sheet-bg: #FAF5EC;
+    --sheet-border: #94a3b8;
   }
 
-  .top-page-tab {
-    border: none;
-    background: transparent;
-    color: #cbd5e1;
+  .doc-folder-wrap.mode-rent {
+    --sheet-bg: #f8fafc;
+  }
+
+  .doc-bookmark-bar {
+    display: flex;
+    align-items: flex-end;
+    gap: 6px;
+    padding: 0 12px 0 0;
+    position: relative;
+    z-index: 12;
+  }
+
+  .doc-bookmark-tab {
+    position: relative;
+    border: 2px solid #94a3b8;
+    border-bottom: none;
+    background: linear-gradient(180deg, #e2e8f0 0%, #cbd5e1 100%);
+    color: #334155;
     font-family: inherit;
-    font-size: 12.2px;
+    font-size: 13.5px;
     font-weight: 800;
-    padding: 5.5px 14px;
-    border-radius: 7px;
+    padding: 7px 18px 8px 14px;
+    border-radius: 11px 11px 0 0;
     cursor: pointer;
     display: inline-flex;
     align-items: center;
-    gap: 6px;
-    transition: all 0.15s ease;
+    gap: 8px;
+    margin-bottom: 0;
+    transition: background 0.14s ease, color 0.14s ease, padding 0.14s ease;
+    box-shadow: 0 -2px 6px rgba(15, 23, 42, 0.05);
   }
 
-  .top-page-tab:hover {
-    color: #ffffff;
-    background: rgba(255, 255, 255, 0.10);
-  }
-
-  .top-page-tab.active {
-    background: #ffffff;
+  .doc-bookmark-tab:hover:not(.active) {
+    background: linear-gradient(180deg, #eff6ff 0%, #dbeafe 100%);
+    border-color: #3b82f6;
     color: #0f172a;
-    box-shadow: 0 2px 8px rgba(15, 23, 42, 0.25);
   }
 
-  .top-page-tab .tab-pill-tag {
-    font-size: 10px;
+  .doc-bookmark-tab.active {
+    background: var(--sheet-bg);
+    color: #0f172a;
+    border-color: var(--sheet-border);
+    padding: 10px 22px 11px 16px;
+    margin-bottom: -2px;
+    z-index: 15;
+    box-shadow: inset 0 4px 0 #7A2638, 0 -3px 10px rgba(15, 23, 42, 0.08);
+  }
+
+  .doc-bookmark-tab.tab-2.active {
+    box-shadow: inset 0 4px 0 #1d4ed8, 0 -3px 10px rgba(15, 23, 42, 0.08);
+  }
+
+  .bm-num {
+    width: 24px;
+    height: 24px;
+    border-radius: 50%;
+    background: #475569;
+    color: #ffffff;
+    font-size: 13.5px;
+    font-weight: 900;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    flex-shrink: 0;
+    box-shadow: 0 1px 3px rgba(15, 23, 42, 0.25);
+  }
+
+  .doc-bookmark-tab.tab-1.active .bm-num {
+    background: #7A2638;
+    box-shadow: 0 0 0 2px rgba(122, 38, 56, 0.20);
+  }
+
+  .doc-bookmark-tab.tab-2.active .bm-num {
+    background: #1d4ed8;
+    box-shadow: 0 0 0 2px rgba(29, 78, 216, 0.20);
+  }
+
+  .bm-sub {
+    font-size: 10.5px;
     font-weight: 800;
-    padding: 1px 6px;
+    padding: 1.5px 7px;
     border-radius: 999px;
-    background: rgba(255, 255, 255, 0.18);
-    color: #fde047;
+    background: rgba(15, 23, 42, 0.09);
+    color: #475569;
   }
 
-  .top-page-tab.active .tab-pill-tag {
+  .doc-bookmark-tab.tab-1.active .bm-sub {
+    background: #F4E6D8;
+    color: #7A2638;
+  }
+
+  .doc-bookmark-tab.tab-2.active .bm-sub {
     background: #dbeafe;
     color: #1d4ed8;
   }
 
+  .doc-sheet {
+    position: relative;
+    z-index: 5;
+    background: var(--sheet-bg);
+    border: 2px solid var(--sheet-border);
+    border-radius: 0 12px 12px 12px;
+    box-shadow: 0 6px 20px rgba(15, 23, 42, 0.08);
+    overflow: hidden;
+  }
+
+  .doc-folder-wrap.mode-rent .doc-sheet {
+    border-radius: 0 12px 12px 12px;
+    padding: 8px;
+  }
+
   .bus-map-iframe {
     width: 100%;
-    height: calc(100vh - 102px);
-    min-height: 620px;
-    border: 1px solid var(--border-strong);
-    border-radius: 12px;
+    height: calc(100vh - 112px);
+    min-height: 630px;
+    border: none;
+    border-radius: 0;
     background: #FAF5EC;
     display: block;
-    box-shadow: 0 4px 16px rgba(15, 23, 42, 0.08);
   }
 </style>
 </head>
@@ -1595,11 +1664,11 @@ window.__SUPABASE_CONFIG__ = {
 
 <div class="container">
 
-  <div class="hero">
+  <div class="hero" style="padding:8px 14px;">
     <div class="hero-top-line">
-      <h1>嘉诺撒圣心学校私立部（坚道34号）· 选房协同与校车通勤双视图系统</h1>
+      <h1>嘉诺撒圣心学校私立部（坚道34号）· 校车地铁楼盘图 &amp; 多人协同选房系统</h1>
       <div class="hero-right-group">
-        <span class="hero-badge">V22.0 双页切换版 · 132站核准校车地铁楼盘图 · 默认总账升序</span>
+        <span class="hero-badge">V23.0 书签双页版 · 默认1号全图 · 2号协同总表</span>
         <button type="button" class="cloud-mini-btn" style="background:rgba(16,185,129,0.32);border-color:rgba(110,231,183,0.6);" onclick="refreshListingsFeed(true)" title="同步全网最新上下架状态与租金变动">🔄 刷新房源</button>
         <span class="cloud-pill">
           <span class="cloud-dot syncing" id="cloudDot"></span>
@@ -1609,19 +1678,29 @@ window.__SUPABASE_CONFIG__ = {
         </span>
       </div>
     </div>
-    <div class="top-page-tabs" role="tablist">
-      <button type="button" class="top-page-tab active" id="topTabBtnRent" onclick="switchTopPageTab('rent')">
-        <span>📋 严选房源与多人协同总表</span>
-        <span class="tab-pill-tag">实时云同步</span>
-      </button>
-      <button type="button" class="top-page-tab" id="topTabBtnMap" onclick="switchTopPageTab('map')">
-        <span>🗺️ 校车 × 地铁 × 关注楼盘全图（2026-2027）</span>
-        <span class="tab-pill-tag">12段132站核准</span>
-      </button>
-    </div>
   </div>
 
-  <div id="pageViewRent" style="display:flex;flex-direction:column;gap:7px;">
+  <!-- Document Folder Bookmark Bar + Connected Sheet -->
+  <div class="doc-folder-wrap" id="docFolderWrap">
+    <div class="doc-bookmark-bar" role="tablist">
+      <button type="button" class="doc-bookmark-tab tab-1 active" id="topTabBtnMap" onclick="switchTopPageTab('map')">
+        <span class="bm-num">1</span>
+        <span>校车 × 地铁 × 关注楼盘全图（2026-2027）</span>
+        <span class="bm-sub">12段132站核准</span>
+      </button>
+      <button type="button" class="doc-bookmark-tab tab-2" id="topTabBtnRent" onclick="switchTopPageTab('rent')">
+        <span class="bm-num">2</span>
+        <span>严选房源与多人协同总表</span>
+        <span class="bm-sub">实时云同步</span>
+      </button>
+    </div>
+
+    <div class="doc-sheet" id="docSheet">
+      <div id="pageViewBusMap" style="display:block;width:100%;">
+        <iframe id="busMapIframe" class="bus-map-iframe" src="school_bus_map.html?v=23.0" data-src="school_bus_map.html?v=23.0" title="嘉诺撒圣心学校私立部 · 校车 × 地铁 × 关注楼盘地图 2026-2027"></iframe>
+      </div>
+
+      <div id="pageViewRent" style="display:none;flex-direction:column;gap:7px;">
 
   <!-- Concise Top Explanation of All 6 Schemes (Click any card to filter unified table; click again to cancel!) -->
   <div class="insight-wrap" id="insightWrap">
@@ -1787,21 +1866,21 @@ window.__SUPABASE_CONFIG__ = {
 
   </div>
 
-  </div><!-- /#pageViewRent -->
-
-  <div id="pageViewBusMap" style="display:none;width:100%;">
-    <iframe id="busMapIframe" class="bus-map-iframe" data-src="school_bus_map.html?v=22.0" title="嘉诺撒圣心学校私立部 · 校车 × 地铁 × 关注楼盘地图 2026-2027"></iframe>
-  </div>
+      </div><!-- /#pageViewRent -->
+    </div><!-- /.doc-sheet -->
+  </div><!-- /.doc-folder-wrap -->
 
 </div>
 
 <script>
 function switchTopPageTab(tab) {
   const isMap = tab === "map";
-  document.getElementById("pageViewRent").style.display = isMap ? "none" : "flex";
+  const wrap = document.getElementById("docFolderWrap");
+  if (wrap) wrap.classList.toggle("mode-rent", !isMap);
   document.getElementById("pageViewBusMap").style.display = isMap ? "block" : "none";
-  document.getElementById("topTabBtnRent").classList.toggle("active", !isMap);
+  document.getElementById("pageViewRent").style.display = isMap ? "none" : "flex";
   document.getElementById("topTabBtnMap").classList.toggle("active", isMap);
+  document.getElementById("topTabBtnRent").classList.toggle("active", !isMap);
   if (isMap) {
     const ifr = document.getElementById("busMapIframe");
     if (ifr && !ifr.getAttribute("src")) {
@@ -3558,7 +3637,7 @@ function getActivePool() {
 // ==================== 4. 状态管理 + 永久防丢收藏 + Supabase 多人实时云协同引擎 ====================
 const APP_ID = "shcsps-rent";
 const SHARED_NS_PREFIX = "shcsps_rent::";
-const SCHEMA_VER = 22;
+const SCHEMA_VER = 23;
 const CLOUD_PASS_KEY = `collab_pass_${APP_ID}_v1`; // NEVER bump _v1 so saved login persists across updates
 const CLOUD_VIEW_KEY = `collab_view_${APP_ID}_v1`;
 const CLOUD_ROWS_CACHE_KEY = `collab_rows_cache_${APP_ID}_v1`; // NEVER bump _v1 so offline cache persists
