@@ -3,7 +3,7 @@
 <head>
 <meta charset="UTF-8" />
 <meta name="viewport" content="width=device-width, initial-scale=1.0, minimum-scale=0.15, maximum-scale=5.0, user-scalable=yes" />
-<title>嘉诺撒圣心私立部 · 1.校车地铁楼盘图 ⇄ 2.严选房源总表 ⇄ 3.小四早间作息指南（V31.0 真实小区道路地图版）</title>
+<title>嘉诺撒圣心私立部 · 1.校车地铁楼盘图 ⇄ 2.严选房源总表 ⇄ 3.小四早间作息指南（V32.0 小区优选浮窗地图版）</title>
 <script src="leaflet_bundle.js?v=30.0"></script>
 <style>
   :root {
@@ -568,6 +568,122 @@
     background: #f1f5f9;
     color: #94a3b8;
     text-decoration: line-through;
+  }
+
+  /* Tab1-Style Collision-Free Estate Best-Value Floating Callout Layer */
+  .t2-ovl {
+    position: absolute;
+    inset: 0;
+    z-index: 650;
+    pointer-events: none;
+    overflow: hidden;
+  }
+
+  #t2OvlSvg {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    pointer-events: none;
+  }
+
+  .t2-ovl-item {
+    position: absolute;
+    left: 0;
+    top: 0;
+    will-change: transform;
+  }
+
+  .t2-prop-label {
+    pointer-events: auto;
+    cursor: pointer;
+    background: rgba(255, 253, 248, 0.96);
+    border: 1px solid #e2d4bc;
+    border-left: 3.5px solid #7a2638;
+    border-radius: 7px;
+    padding: 3.5px 7.5px 3.5px 6.5px;
+    box-shadow: 0 3px 10px rgba(45, 35, 15, 0.17);
+    white-space: nowrap;
+    font-size: 10.5px;
+    line-height: 1.32;
+    transition: box-shadow 0.14s ease, border-color 0.14s ease;
+  }
+
+  .t2-prop-label:hover {
+    box-shadow: 0 5px 15px rgba(45, 35, 15, 0.28);
+    z-index: 15;
+  }
+
+  .t2-prop-label.sel {
+    background: #fffef5;
+    border-color: #eab308;
+    border-left-color: #dc2626 !important;
+    box-shadow: 0 0 0 2px rgba(250, 204, 21, 0.58), 0 6px 16px rgba(185, 28, 28, 0.22);
+    z-index: 25;
+  }
+
+  .t2-prop-label .pl1 {
+    display: flex;
+    align-items: center;
+    gap: 4px;
+  }
+
+  .t2-prop-label .pl1 b {
+    font-size: 11.6px;
+    font-weight: 800;
+    color: #1e293b;
+    letter-spacing: 0.01em;
+  }
+
+  .t2-prop-label .rm {
+    font-size: 9.2px;
+    line-height: 13px;
+    border: 1px solid #dccbb2;
+    border-radius: 4px;
+    padding: 0 3px;
+    color: #6e5c48;
+    background: #fbf6ec;
+    font-weight: 600;
+  }
+
+  .t2-prop-label .cnt {
+    font-size: 9px;
+    line-height: 13px;
+    border-radius: 4px;
+    padding: 0 3px;
+    color: #1d4ed8;
+    background: #eff6ff;
+    border: 1px solid #bfdbfe;
+    font-weight: 700;
+  }
+
+  .t2-prop-label .pr {
+    margin-left: auto;
+    padding-left: 6px;
+    font-weight: 800;
+    font-size: 11.4px;
+    color: #9f1239;
+  }
+
+  .t2-prop-label .pl2 {
+    display: flex;
+    align-items: center;
+    gap: 5px;
+    margin-top: 1px;
+    font-size: 9.8px;
+    color: #78716c;
+  }
+
+  .t2-prop-label .pl2 .sz {
+    color: #57534e;
+    font-weight: 600;
+  }
+
+  .t2-prop-label .pl2 .hint {
+    margin-left: auto;
+    padding-left: 7px;
+    color: #9a5825;
+    font-weight: 600;
   }
 
   @keyframes t2StarRadar {
@@ -2481,7 +2597,7 @@ window.__SUPABASE_CONFIG__ = {
     <div class="hero-top-line">
       <h1>嘉诺撒圣心学校私立部（坚道34号）· 校车地铁楼盘图 &amp; 多人协同选房 &amp; 早间作息指南</h1>
       <div class="hero-right-group">
-        <span class="hero-badge">V31.0 书签三页版 · 相邻校车线强撞色 · 可隐藏地铁线 · 方案框单选</span>
+        <span class="hero-badge">V32.0 书签三页版 · 小区最高性价比浮窗 · 相邻校车强撞色 · 方案框单选</span>
         <button type="button" class="cloud-mini-btn" style="background:rgba(16,185,129,0.32);border-color:rgba(110,231,183,0.6);" onclick="refreshListingsFeed(true)" title="同步全网最新上下架状态与租金变动">🔄 刷新房源</button>
         <span class="cloud-pill">
           <span class="cloud-dot syncing" id="cloudDot"></span>
@@ -2627,12 +2743,16 @@ window.__SUPABASE_CONFIG__ = {
         <div class="map-resize-frame" id="mapResizeFrame">
           <div class="canvas-wrap" id="canvasWrap">
             <div id="hkLeafletMap"></div>
+            <div id="t2Ovl" class="t2-ovl">
+              <svg id="t2OvlSvg"></svg>
+            </div>
             <div class="map-locator-toast" id="mapLocatorToast"></div>
             <div class="t2-style-switch" id="t2StyleSwitch" onclick="event.stopPropagation()">
               <button type="button" class="t2-style-btn active" id="t2StyleRoadBtn" onclick="setTab2MapStyle('road', event)" title="香港地政总署官方中文小区楼座与街道详图（最清晰看清小区与道路）">🏘️ 小区街道图</button>
               <button type="button" class="t2-style-btn" id="t2StyleGrayBtn" onclick="setTab2MapStyle('gray', event)" title="同 Tab1 清爽浅灰底图 + 中文小区街道标注">🗺️ 清爽浅灰图</button>
               <span class="t2-style-sep"></span>
               <button type="button" class="t2-style-btn mtr-on" id="t2MtrToggleBtn" onclick="toggleTab2Mtr(event)" title="点击隐藏或显示港铁地铁线路与站点">🚇 地铁线</button>
+              <button type="button" class="t2-style-btn mtr-on" id="t2LblToggleBtn" onclick="toggleTab2Labels(event)" title="点击隐藏或显示各小区最高性价比房源浮窗">🏷️ 小区浮窗</button>
             </div>
           </div>
           <div class="map-resize-right" id="mapResizeRight" title="左右拖动调整地图宽度（双击恢复默认）"></div>
@@ -5023,6 +5143,7 @@ function savePersonalViewPrefs() {
       mode: state.mode,
       sort: state.sort,
       showMtr: typeof tab2ShowMtr === "boolean" ? tab2ShowMtr : true,
+      showLabels: typeof tab2ShowLabels === "boolean" ? tab2ShowLabels : true,
       leftPaneW: document.getElementById("leftMapPane")?.style.width || "",
       mapH: document.getElementById("canvasWrap")?.style.height || ""
     }));
@@ -5658,6 +5779,8 @@ async function runOneClickCloudSetup() {
       const el = clone.querySelector(sel);
       if (el) el.innerHTML = "";
     });
+    const ovlClone = clone.querySelector("#t2Ovl");
+    if (ovlClone) ovlClone.innerHTML = '<svg id="t2OvlSvg"></svg>';
     const sm = clone.querySelector("#setupModal");
     if (sm) sm.style.display = "none";
     const pm = clone.querySelector("#passcodeModal");
@@ -5735,6 +5858,9 @@ let tab2Layers = null;
 let tab2BaseTiles = {};
 let tab2CurrentStyle = "road";
 let tab2ShowMtr = savedView.showMtr !== false;
+let tab2ShowLabels = savedView.showLabels !== false;
+let tab2PlacedLabels = [];
+let tab2DisplayCoords = {};
 let mapHighlightAnim = { itemId: null, toastTimer: null };
 
 const ROUTE_TO_STATIC_BLOCK = {
@@ -5937,8 +6063,15 @@ function ensureTab2Map() {
 
   tab2Map.setView([22.292, 114.168], 12.6);
 
-  // Re-render bus stop visibility & micro-fan hairlines cleanly after zoom settles
+  // Re-render bus stop visibility & floating estate cards cleanly after zoom/pan settles
   let t2WheelActive = false;
+  tab2Map.on("move", () => { positionTab2EstateLabels(); });
+  tab2Map.on("zoom", () => { positionTab2EstateLabels(); });
+  tab2Map.on("moveend", () => {
+    if (!t2WheelActive) {
+      layoutTab2EstateLabels();
+    }
+  });
   tab2Map.on("zoomend", () => {
     if (!t2WheelActive) {
       drawMap();
@@ -6000,6 +6133,7 @@ function ensureTab2Map() {
       const nextZ = Math.max(10.5, Math.min(19.5, curZ + dz));
       t2WheelActive = true;
       tab2Map.setZoomAround(pt, nextZ, { animate: false });
+      positionTab2EstateLabels();
 
       clearTimeout(settleTimer);
       settleTimer = setTimeout(() => {
@@ -6057,8 +6191,22 @@ function syncTab2MtrToggleUI() {
     topBtn.style.color = tab2ShowMtr ? "#0f766e" : "#64748b";
     topBtn.style.borderColor = tab2ShowMtr ? "#99f6e4" : "#cbd5e1";
   }
+  const lblBtn = document.getElementById("t2LblToggleBtn");
+  if (lblBtn) {
+    lblBtn.classList.toggle("mtr-on", tab2ShowLabels);
+    lblBtn.classList.toggle("mtr-off", !tab2ShowLabels);
+    lblBtn.textContent = tab2ShowLabels ? "🏷️ 小区浮窗" : "🏷️ 浮窗已隐";
+  }
   const wkLg = document.getElementById("wkLegendLine");
   if (wkLg) wkLg.style.display = tab2ShowMtr ? "block" : "none";
+}
+
+function toggleTab2Labels(ev) {
+  if (ev) ev.stopPropagation();
+  tab2ShowLabels = !tab2ShowLabels;
+  syncTab2MtrToggleUI();
+  savePersonalViewPrefs();
+  drawMap();
 }
 
 function toggleTab2Mtr(ev) {
@@ -6323,7 +6471,7 @@ function drawMap() {
       })
     });
 
-    if (isSel) {
+    if (isSel && !tab2ShowLabels) {
       mk.bindTooltip(`★ ${shortName} · HK$${it.rent.toLocaleString()}`, {
         permanent: true,
         direction: "top",
@@ -6354,6 +6502,264 @@ function drawMap() {
 
     mk.addTo(tab2Layers.props);
   });
+
+  tab2DisplayCoords = displayCoords;
+  layoutTab2EstateLabels();
+}
+
+function getEstateNameKey(it) {
+  const head = String(it.name || "").split("（")[0].trim();
+  if (/^Manhattan\s+Avenue/i.test(head)) return "Manhattan Ave";
+  if (/^The\s+MVP/i.test(head)) return "THE MVP";
+  return head.split(/\s+/)[0];
+}
+
+function calcEstateValueScore(it) {
+  const total = (it.rent || 30000) + (it.busFee || 0);
+  const psf = total / Math.max(360, it.size || 450);
+  let penalty = 0;
+  if (isItemOffMarket(it)) penalty += 1000000;
+  if (/开厨|开放式|不包差饷/.test(`${it.rooms || ""}${it.addr || ""}${it.auditNote || ""}`)) penalty += 4200;
+  return total * 0.55 + psf * 260 + penalty + (getItemRank(it) || 30) * 8;
+}
+
+function formatEstateShortRoom(it) {
+  const r = String(it.rooms || "");
+  if (r.includes("工人房")) return r.includes("3房") ? "3房+佣" : "2房+佣";
+  if (r.includes("3房1套") || r.includes("双卫")) return "3房套";
+  if (r.includes("3房")) return "3房";
+  if (r.includes("2房1套")) return "2房套";
+  return "2房";
+}
+
+function formatEstateShortCommute(it) {
+  const rtId = resolveRouteId(it);
+  if (it.zone === "九龙奥运站") {
+    return `奥运${it.mtrWalk || 5}分·到校${it.schoolMins || 20}分`;
+  }
+  if (rtId === "WALK" || !it.busFee) {
+    return `步行${it.schoolMins || 6}分`;
+  }
+  const rt = BUS_ROUTES[rtId];
+  const tag = rt ? rt.name.split(" ")[0] : "";
+  return `${tag}车·${it.schoolMins || 15}分`;
+}
+
+function buildEstateBestList() {
+  const byEstate = new Map();
+  visibleRows.forEach(it => {
+    const ek = getEstateNameKey(it);
+    if (!byEstate.has(ek)) byEstate.set(ek, []);
+    byEstate.get(ek).push(it);
+  });
+
+  const out = [];
+  byEstate.forEach((units, estateName) => {
+    const sorted = [...units].sort((a, b) => calcEstateValueScore(a) - calcEstateValueScore(b));
+    const best = sorted[0];
+    const minRent = Math.min(...units.map(u => u.rent));
+    const hasSel = units.some(u => u.id === state.selectedId);
+    const hasStar = units.some(u => isItemStarred(u));
+    const pos = tab2DisplayCoords[best.id] || [best.lat, best.lng];
+    out.push({
+      estateName,
+      best,
+      count: units.length,
+      minRent,
+      hasSel,
+      hasStar,
+      score: calcEstateValueScore(best),
+      lat: pos[0],
+      lng: pos[1]
+    });
+  });
+
+  out.sort((a, b) => {
+    if (a.hasSel !== b.hasSel) return a.hasSel ? -1 : 1;
+    if (a.hasStar !== b.hasStar) return a.hasStar ? -1 : 1;
+    return a.score - b.score;
+  });
+  return out;
+}
+
+function t2Clamp(v, a, b) { return v < a ? a : (v > b ? b : v); }
+function t2RectOv(a, b) {
+  const x = Math.max(0, Math.min(a.x + a.w, b.x + b.w) - Math.max(a.x, b.x));
+  const y = Math.max(0, Math.min(a.y + a.h, b.y + b.h) - Math.max(a.y, b.y));
+  return x * y;
+}
+
+function layoutTab2EstateLabels() {
+  const ovl = document.getElementById("t2Ovl");
+  const ovlSvg = document.getElementById("t2OvlSvg");
+  if (!ovl || !ovlSvg) return;
+  ovlSvg.innerHTML = "";
+  ovl.querySelectorAll(".t2-ovl-item").forEach(el => el.remove());
+  tab2PlacedLabels = [];
+
+  if (!tab2ShowLabels || !tab2Map) return;
+  const sz = tab2Map.getSize();
+  const W = sz.x, H = sz.y;
+  if (W < 80 || H < 80) return;
+
+  const z = tab2Map.getZoom();
+  const estates = buildEstateBestList().filter(eg => {
+    const pt = tab2Map.latLngToContainerPoint([eg.lat, eg.lng]);
+    eg._ax = pt.x;
+    eg._ay = pt.y;
+    return pt.x > 10 && pt.x < W - 10 && pt.y > 10 && pt.y < H - 10;
+  });
+  if (!estates.length) return;
+
+  // Collect pin & UI control obstacles so floating cards avoid covering stars, school badge & buttons
+  const obstacles = [];
+  visibleRows.forEach(it => {
+    const pos = tab2DisplayCoords[it.id] || [it.lat, it.lng];
+    const pt = tab2Map.latLngToContainerPoint(pos);
+    if (pt.x > -20 && pt.x < W + 20 && pt.y > -20 && pt.y < H + 20) {
+      const r = it.id === state.selectedId ? 17 : 12;
+      obstacles.push({ x: pt.x - r, y: pt.y - r, w: r * 2, h: r * 2 });
+    }
+  });
+  const schPt = tab2Map.latLngToContainerPoint([SCHOOL_COORD.lat, SCHOOL_COORD.lng]);
+  obstacles.push({ x: schPt.x - 42, y: schPt.y - 16, w: 84, h: 48 });
+  obstacles.push({ x: 4, y: H - 38, w: Math.min(W - 8, 295), h: 34 }); // bottom-left style bar
+  obstacles.push({ x: W - 44, y: 6, w: 40, h: 72 }); // top-right zoom +/-
+
+  const placedRects = [];
+  const dirs = [0, 180, -90, 90, -36, -144, 36, 144, -64, -116, 64, 116];
+  const gaps = [8, 22, 40, 62, 88, 118, 152, 192];
+
+  estates.forEach(eg => {
+    const it = eg.best;
+    const rt = BUS_ROUTES[resolveRouteId(it)] || BUS_ROUTES.R06_CH;
+    const borderCol = it.isAgentRec ? "#7c3aed" : rt.color;
+    const psf = Math.round(it.rent / Math.max(300, it.size || 450));
+    const rmTxt = formatEstateShortRoom(it);
+    const commTxt = formatEstateShortCommute(it);
+    const priceSuffix = (eg.count > 1 && it.rent === eg.minRent) ? "起" : "";
+    const cntBadge = eg.count > 1 ? `<span class="cnt">优选/${eg.count}套</span>` : "";
+
+    const el = document.createElement("div");
+    el.className = "t2-ovl-item t2-prop-label" + (eg.hasSel ? " sel" : "");
+    el.style.borderLeftColor = borderCol;
+    el.innerHTML = `
+      <div class="pl1">
+        <b>${eg.estateName}</b>
+        <span class="rm">${rmTxt}</span>
+        ${cntBadge}
+        <span class="pr">$${it.rent.toLocaleString()}${priceSuffix}</span>
+      </div>
+      <div class="pl2">
+        <span class="sz">${it.size}呎 · @$${psf}</span>
+        <span class="hint">${commTxt}</span>
+      </div>
+    `;
+    el.style.left = "-9999px";
+    el.style.top = "-9999px";
+    ovl.appendChild(el);
+
+    const w = el.offsetWidth;
+    const h = el.offsetHeight;
+    const ax = eg._ax, ay = eg._ay;
+    let best = null;
+
+    for (let gi = 0; gi < gaps.length; gi++) {
+      for (let di = 0; di < dirs.length; di++) {
+        const ang = (dirs[di] * Math.PI) / 180;
+        const ca = Math.cos(ang), sa = Math.sin(ang);
+        const g = gaps[gi];
+        const left = ax + ca * (w / 2 + g) - w / 2;
+        const top = ay + sa * (h / 2 + g) - h / 2;
+        if (left < 4 || top < 4 || left + w > W - 4 || top + h > H - 36) continue;
+        const rect = { x: left, y: top, w, h };
+
+        let labelOv = 0, obsOv = 0;
+        for (let i = 0; i < placedRects.length; i++) labelOv += t2RectOv(rect, placedRects[i]);
+        for (let i = 0; i < obstacles.length; i++) obsOv += t2RectOv(rect, obstacles[i]);
+
+        const lx = ax - t2Clamp(ax, left, left + w);
+        const ly = ay - t2Clamp(ay, top, top + h);
+        const leader = Math.hypot(lx, ly);
+        const score = labelOv * 240 + obsOv * 36 + leader * 0.25 + gi * 5 + di * 1.5;
+        if (!best || score < best.score) {
+          best = { score, left, top, rect, labelOv, leader };
+        }
+      }
+    }
+
+    if (!best) {
+      const fx = t2Clamp(ax - w / 2, 4, Math.max(4, W - w - 4));
+      const fy = t2Clamp(ay - h - 14, 4, Math.max(4, H - h - 36));
+      const fRect = { x: fx, y: fy, w, h };
+      let fOv = 0;
+      for (let i = 0; i < placedRects.length; i++) fOv += t2RectOv(fRect, placedRects[i]);
+      best = { left: fx, top: fy, rect: fRect, labelOv: fOv, leader: 14 };
+    }
+
+    // At zoomed-out overview, hide crowded lower-priority cards that would overlap existing cards (selected card always stays!)
+    const maxAllowOv = z >= 14.8 ? w * h * 0.28 : w * h * 0.08;
+    if (!eg.hasSel && best.labelOv > maxAllowOv) {
+      el.remove();
+      return;
+    }
+
+    el.style.left = "0px";
+    el.style.top = "0px";
+    const left = Math.round(best.left);
+    const top = Math.round(best.top);
+    el.style.transform = `translate3d(${left}px, ${top}px, 0)`;
+    placedRects.push({ x: left, y: top, w, h });
+
+    let lineEl = null;
+    if (best.leader > 9) {
+      lineEl = document.createElementNS("http://www.w3.org/2000/svg", "line");
+      lineEl.setAttribute("x1", ax);
+      lineEl.setAttribute("y1", ay);
+      lineEl.setAttribute("x2", t2Clamp(ax, left, left + w));
+      lineEl.setAttribute("y2", t2Clamp(ay, top, top + h));
+      lineEl.setAttribute("stroke", eg.hasSel ? "#dc2626" : borderCol);
+      lineEl.setAttribute("stroke-width", eg.hasSel ? "1.6" : "1.25");
+      lineEl.setAttribute("stroke-opacity", eg.hasSel ? "0.85" : "0.65");
+      lineEl.setAttribute("stroke-linecap", "round");
+      ovlSvg.appendChild(lineEl);
+    }
+
+    el.addEventListener("click", ev => {
+      ev.stopPropagation();
+      selectRow(it.id);
+      const rowEl = document.getElementById("row-" + it.id);
+      if (rowEl) rowEl.scrollIntoView({ behavior: "smooth", block: "nearest" });
+    });
+
+    tab2PlacedLabels.push({
+      el,
+      lineEl,
+      lat: eg.lat,
+      lng: eg.lng,
+      dx: left - ax,
+      dy: top - ay,
+      w,
+      h
+    });
+  });
+}
+
+function positionTab2EstateLabels() {
+  if (!tab2Map || !tab2PlacedLabels.length) return;
+  for (let i = 0; i < tab2PlacedLabels.length; i++) {
+    const Lb = tab2PlacedLabels[i];
+    const a = tab2Map.latLngToContainerPoint([Lb.lat, Lb.lng]);
+    const left = a.x + Lb.dx;
+    const top = a.y + Lb.dy;
+    Lb.el.style.transform = `translate3d(${left}px, ${top}px, 0)`;
+    if (Lb.lineEl) {
+      Lb.lineEl.setAttribute("x1", a.x);
+      Lb.lineEl.setAttribute("y1", a.y);
+      Lb.lineEl.setAttribute("x2", t2Clamp(a.x, left, left + Lb.w));
+      Lb.lineEl.setAttribute("y2", t2Clamp(a.y, top, top + Lb.h));
+    }
+  }
 }
 
 function focusItemOnMap(it) {
@@ -6379,15 +6785,16 @@ function zoomPreset(type) {
   if (!tab2Map) return;
   tab2Map.invalidateSize({ pan: false });
   if (type === "olympic") {
-    tab2Map.flyTo([22.3198, 114.1602], 15.4, { duration: 0.5 });
+    tab2Map.flyTo([22.3198, 114.1602], 15.35, { duration: 0.45 });
   } else if (type === "core") {
-    tab2Map.flyTo([22.2825, 114.1488], 15.2, { duration: 0.5 });
+    tab2Map.flyTo([22.2825, 114.1488], 15.2, { duration: 0.45 });
   } else {
     const rows = visibleRows.length ? visibleRows : UNIFIED_LISTINGS;
     const pts = rows.map(r => [r.lat, r.lng]);
     pts.push([SCHOOL_COORD.lat, SCHOOL_COORD.lng]);
-    tab2Map.flyToBounds(L.latLngBounds(pts), { padding: [26, 26], maxZoom: 14.5, duration: 0.55 });
+    tab2Map.flyToBounds(L.latLngBounds(pts), { padding: [34, 34], maxZoom: 14.5, duration: 0.45 });
   }
+  tab2Map.once("moveend", () => { layoutTab2EstateLabels(); });
 }
 
 function zoomBy(factor) {
