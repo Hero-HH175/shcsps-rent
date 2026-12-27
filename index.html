@@ -3,7 +3,7 @@
 <head>
 <meta charset="UTF-8" />
 <meta name="viewport" content="width=device-width, initial-scale=1.0, minimum-scale=0.15, maximum-scale=5.0, user-scalable=yes" />
-<title>嘉诺撒圣心私立部 · 1.校车地铁楼盘图 ⇄ 2.严选房源总表 ⇄ 3.小四早间作息指南（V36.0 全屏房源详情顶栏版）</title>
+<title>嘉诺撒圣心私立部 · 1.校车地铁楼盘图 ⇄ 2.严选房源总表 ⇄ 3.小四早间作息指南（V38.0 全屏顶栏默认展开版）</title>
 <script src="leaflet_bundle.js?v=30.0"></script>
 <style>
   :root {
@@ -320,13 +320,11 @@
     display: none;
   }
 
-  /* Full-Page Fullscreen Map Mode for Tab 2 (Fixes parent stacking context bleed & places Filter Bar at the very TOP!) */
-  body.tab2-map-fs .doc-sheet {
-    z-index: 9600 !important;
-  }
-
-  body.tab2-map-fs .hero,
-  body.tab2-map-fs .doc-bookmark-bar {
+  /* Full-Page Fullscreen Map Mode for Tab 2 (Portals #mapSection to body & hides ALL background containers/table headers!) */
+  body.tab2-map-fs .container,
+  body.tab2-map-fs #rightTablePane,
+  body.tab2-map-fs #tableHead,
+  body.tab2-map-fs #msPortalMenu {
     visibility: hidden !important;
     pointer-events: none !important;
   }
@@ -2854,7 +2852,7 @@ window.__SUPABASE_CONFIG__ = {
     <div class="hero-top-line">
       <h1>嘉诺撒圣心学校私立部（坚道34号）· 校车地铁楼盘图 &amp; 多人协同选房 &amp; 早间作息指南</h1>
       <div class="hero-right-group">
-        <span class="hero-badge">V36.0 书签三页版 · 全屏顶栏显示完整房源信息 · 双层高亮星标</span>
+        <span class="hero-badge">V38.0 书签三页版 · 全屏默认展开顶栏与房源详情 · 零遮挡纯净全屏</span>
         <button type="button" class="cloud-mini-btn" style="background:rgba(16,185,129,0.32);border-color:rgba(110,231,183,0.6);" onclick="refreshListingsFeed(true)" title="同步全网最新上下架状态与租金变动">🔄 刷新房源</button>
         <span class="cloud-pill">
           <span class="cloud-dot syncing" id="cloudDot"></span>
@@ -6834,8 +6832,10 @@ function drawMap() {
         }
       }
       triggerMapHighlightPulse(it);
-      const rowEl = document.getElementById("row-" + it.id);
-      if (rowEl) rowEl.scrollIntoView({ behavior: "smooth", block: "nearest" });
+      if (!document.body.classList.contains("tab2-map-fs")) {
+        const rowEl = document.getElementById("row-" + it.id);
+        if (rowEl) rowEl.scrollIntoView({ behavior: "smooth", block: "nearest" });
+      }
     });
 
     mk.addTo(tab2Layers.props);
@@ -7066,8 +7066,10 @@ function layoutTab2EstateLabels() {
     el.addEventListener("click", ev => {
       ev.stopPropagation();
       selectRow(it.id);
-      const rowEl = document.getElementById("row-" + it.id);
-      if (rowEl) rowEl.scrollIntoView({ behavior: "smooth", block: "nearest" });
+      if (!document.body.classList.contains("tab2-map-fs")) {
+        const rowEl = document.getElementById("row-" + it.id);
+        if (rowEl) rowEl.scrollIntoView({ behavior: "smooth", block: "nearest" });
+      }
     });
 
     tab2PlacedLabels.push({
@@ -7295,15 +7297,41 @@ function closeFsPropPanel() {
   renderFsSelectedPropPanel();
 }
 
+let fsOriginAnchor = null;
+
 function setTab2Fullscreen(enable) {
   const sec = document.getElementById("mapSection");
   if (!sec) return;
   const isNowFs = !!enable;
+  if (typeof closeMsMenu === "function") closeMsMenu();
+
   if (isNowFs) {
     sec.classList.remove("is-collapsed");
     document.getElementById("mapBtnLabel").textContent = "隐藏地图";
+    // Show top header, scheme filter bar AND current selected property detail strip IMMEDIATELY by default upon entering fullscreen!
+    if (!state.selectedId && visibleRows.length > 0) {
+      state.selectedId = visibleRows[0].id;
+    }
+    fsPropPanelOpen = true;
+    // Portal #mapSection directly onto document.body so .left-pane (position: sticky) NEVER traps its stacking context below #tableHead!
+    if (sec.parentNode !== document.body) {
+      if (!fsOriginAnchor) {
+        fsOriginAnchor = document.createComment("mapSection-origin-anchor");
+      }
+      sec.parentNode.insertBefore(fsOriginAnchor, sec);
+      document.body.appendChild(sec);
+    }
   } else {
     fsPropPanelOpen = false;
+    if (fsOriginAnchor && fsOriginAnchor.parentNode) {
+      fsOriginAnchor.parentNode.insertBefore(sec, fsOriginAnchor);
+    }
+    setTimeout(() => {
+      if (state.selectedId) {
+        const rowEl = document.getElementById("row-" + state.selectedId);
+        if (rowEl) rowEl.scrollIntoView({ behavior: "smooth", block: "nearest" });
+      }
+    }, 60);
   }
   document.body.classList.toggle("tab2-map-fs", isNowFs);
   sec.classList.toggle("is-fullscreen", isNowFs);
