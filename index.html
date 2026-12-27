@@ -3,7 +3,8 @@
 <head>
 <meta charset="UTF-8" />
 <meta name="viewport" content="width=device-width, initial-scale=1.0, minimum-scale=0.15, maximum-scale=5.0, user-scalable=yes" />
-<title>嘉诺撒圣心私立部 · 1.校车地铁楼盘图 ⇄ 2.严选房源总表 ⇄ 3.小四早间作息指南（V28.0 全星标定位版）</title>
+<title>嘉诺撒圣心私立部 · 1.校车地铁楼盘图 ⇄ 2.严选房源总表 ⇄ 3.小四早间作息指南（V29.0 真实小区道路地图版）</title>
+<script src="leaflet_bundle.js?v=29.0"></script>
 <style>
   :root {
     --bg: #f1f5f9;
@@ -384,11 +385,11 @@
     grid-row: 1;
     width: 100%;
     position: relative;
-    height: 310px;
+    height: 375px;
     border-radius: 8px;
     overflow: hidden;
     border: 1px solid #cbd5e1;
-    background: #dbeafe;
+    background: #eae6dd;
     user-select: none;
     touch-action: none;
     overscroll-behavior: contain;
@@ -399,7 +400,7 @@
     left: 8px;
     right: 8px;
     top: 8px;
-    z-index: 4;
+    z-index: 680;
     pointer-events: none;
     display: flex;
     align-items: center;
@@ -504,16 +505,194 @@
     overflow: visible;
   }
 
-  #hkMap {
+  #hkLeafletMap {
     width: 100%;
     height: 100%;
-    display: block;
-    cursor: grab;
-    touch-action: none;
+    position: relative;
+    z-index: 1;
+    background: #eae6dd;
+    font-family: -apple-system, BlinkMacSystemFont, "PingFang SC", "Hiragino Sans GB", sans-serif;
   }
 
-  #hkMap:active {
-    cursor: grabbing;
+  #hkLeafletMap .leaflet-control-attribution {
+    font-size: 9.5px;
+    background: rgba(255, 253, 248, 0.82) !important;
+    padding: 0 5px;
+    color: #64748b;
+  }
+
+  .t2-style-switch {
+    position: absolute;
+    left: 8px;
+    bottom: 8px;
+    z-index: 675;
+    display: inline-flex;
+    background: rgba(255, 255, 255, 0.94);
+    border: 1px solid #cbd5e1;
+    border-radius: 7px;
+    padding: 2px;
+    gap: 2px;
+    box-shadow: 0 2px 8px rgba(15, 23, 42, 0.14);
+  }
+
+  .t2-style-btn {
+    border: none;
+    background: transparent;
+    color: #475569;
+    font-size: 10.2px;
+    font-weight: 700;
+    padding: 3px 7px;
+    border-radius: 5px;
+    cursor: pointer;
+    transition: all 0.14s;
+  }
+
+  .t2-style-btn.active {
+    background: #1d4ed8;
+    color: #ffffff;
+    box-shadow: 0 1px 4px rgba(29, 78, 216, 0.28);
+  }
+
+  @keyframes t2StarRadar {
+    0% { transform: translate(-50%, -50%) scale(0.42); opacity: 0.95; }
+    100% { transform: translate(-50%, -50%) scale(2.65); opacity: 0; }
+  }
+
+  .t2-star-pin {
+    position: relative;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    cursor: pointer;
+    filter: drop-shadow(0 2px 4px rgba(15, 23, 42, 0.38));
+    transition: transform 0.14s ease;
+  }
+
+  .t2-star-pin:hover {
+    transform: scale(1.22);
+  }
+
+  .t2-star-pin.sel-pulse {
+    filter: drop-shadow(0 3px 8px rgba(220, 38, 38, 0.58));
+  }
+
+  .t2-star-pin.sel-pulse::before,
+  .t2-star-pin.sel-pulse::after {
+    content: "";
+    position: absolute;
+    left: 50%;
+    top: 50%;
+    width: 30px;
+    height: 30px;
+    border-radius: 50%;
+    border: 2.5px solid #dc2626;
+    box-shadow: 0 0 0 2px rgba(250, 204, 21, 0.55);
+    pointer-events: none;
+    animation: t2StarRadar 1.3s cubic-bezier(0.16, 0.8, 0.3, 1) infinite;
+  }
+
+  .t2-star-pin.sel-pulse::after {
+    border-color: #f59e0b;
+    animation-delay: 0.65s;
+  }
+
+  .t2-bus-pin {
+    width: 18px;
+    height: 18px;
+    border-radius: 50%;
+    color: #ffffff;
+    font-size: 9.5px;
+    font-weight: 800;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    border: 1.6px solid #ffffff;
+    box-shadow: 0 1px 4px rgba(15, 23, 42, 0.32);
+  }
+
+  .t2-bus-pin.near-sel {
+    width: 22px;
+    height: 22px;
+    border: 2.2px solid #fef08a;
+    box-shadow: 0 0 0 3px rgba(220, 38, 38, 0.35), 0 2px 6px rgba(15, 23, 42, 0.4);
+  }
+
+  .t2-school-pin {
+    width: 28px;
+    height: 28px;
+    border-radius: 50%;
+    background: #dc2626;
+    border: 2.5px solid #fef08a;
+    color: #ffffff;
+    font-size: 12px;
+    font-weight: 900;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    box-shadow: 0 3px 10px rgba(185, 28, 28, 0.45);
+  }
+
+  .t2-mtr-dot {
+    width: 9px;
+    height: 9px;
+    border-radius: 50%;
+    background: #ffffff;
+    border: 2.2px solid #0b6fb5;
+    box-shadow: 0 1px 3px rgba(0, 0, 0, 0.22);
+    box-sizing: border-box;
+  }
+
+  .t2-mtr-dot.inter {
+    width: 11px;
+    height: 11px;
+    border-width: 2.6px;
+    border-color: #1e293b;
+  }
+
+  .t2-tip {
+    background: rgba(15, 23, 42, 0.90) !important;
+    color: #f8fafc !important;
+    border: 1px solid rgba(255, 255, 255, 0.16) !important;
+    border-radius: 6px !important;
+    padding: 3px 7px !important;
+    font-size: 11px !important;
+    font-weight: 600 !important;
+    box-shadow: 0 3px 10px rgba(15, 23, 42, 0.25) !important;
+  }
+
+  .t2-tip::before {
+    display: none !important;
+  }
+
+  .t2-sel-tip {
+    background: rgba(15, 23, 42, 0.94) !important;
+    color: #fef08a !important;
+    border: 1.5px solid #facc15 !important;
+    border-radius: 6px !important;
+    padding: 3px 8px !important;
+    font-size: 11.2px !important;
+    font-weight: 800 !important;
+    box-shadow: 0 4px 12px rgba(15, 23, 42, 0.34) !important;
+    white-space: nowrap !important;
+  }
+
+  .t2-sel-tip::before {
+    border-top-color: #facc15 !important;
+  }
+
+  .t2-school-tip {
+    background: rgba(153, 27, 27, 0.92) !important;
+    color: #fef9c3 !important;
+    border: 1px solid #fde047 !important;
+    border-radius: 5px !important;
+    padding: 2px 6px !important;
+    font-size: 10.5px !important;
+    font-weight: 800 !important;
+    box-shadow: 0 2px 6px rgba(0, 0, 0, 0.22) !important;
+  }
+
+  .t2-school-tip::before {
+    display: none !important;
   }
 
   /* 7 School Bus Routes Panel (Below Map - Compact Single Column) */
@@ -2284,7 +2463,7 @@ window.__SUPABASE_CONFIG__ = {
     <div class="hero-top-line">
       <h1>嘉诺撒圣心学校私立部（坚道34号）· 校车地铁楼盘图 &amp; 多人协同选房 &amp; 早间作息指南</h1>
       <div class="hero-right-group">
-        <span class="hero-badge">V28.0 书签三页版 · 全星标脉冲定位 · 方案框单选</span>
+        <span class="hero-badge">V29.0 书签三页版 · 真实小区道路地图 · 全星标脉冲定位 · 方案框单选</span>
         <button type="button" class="cloud-mini-btn" style="background:rgba(16,185,129,0.32);border-color:rgba(110,231,183,0.6);" onclick="refreshListingsFeed(true)" title="同步全网最新上下架状态与租金变动">🔄 刷新房源</button>
         <span class="cloud-pill">
           <span class="cloud-dot syncing" id="cloudDot"></span>
@@ -2408,8 +2587,8 @@ window.__SUPABASE_CONFIG__ = {
       <div class="map-section" id="mapSection">
         <div class="map-header">
           <div class="map-title">
-            <span>港岛校车与房源定位图</span>
-            <span class="map-hint" id="mapDimHint">（拖动中间竖条调左右占比）</span>
+            <span>小区道路 × 校车 × 房源星标图</span>
+            <span class="map-hint" id="mapDimHint">（可放大看楼座与街道）</span>
           </div>
           <div class="map-btns">
             <button class="ctrl-btn" onclick="zoomPreset('olympic')">奥运</button>
@@ -2428,8 +2607,12 @@ window.__SUPABASE_CONFIG__ = {
 
         <div class="map-resize-frame" id="mapResizeFrame">
           <div class="canvas-wrap" id="canvasWrap">
-            <canvas id="hkMap"></canvas>
+            <div id="hkLeafletMap"></div>
             <div class="map-locator-toast" id="mapLocatorToast"></div>
+            <div class="t2-style-switch" id="t2StyleSwitch">
+              <button type="button" class="t2-style-btn active" id="t2StyleRoadBtn" onclick="setTab2MapStyle('road')" title="香港地政总署官方中文小区楼座与街道详图（最清晰看清小区与道路）">🏘️ 小区街道图</button>
+              <button type="button" class="t2-style-btn" id="t2StyleGrayBtn" onclick="setTab2MapStyle('gray')" title="同 Tab1 清爽浅灰底图 + 中文小区街道标注">🗺️ 清爽浅灰图</button>
+            </div>
           </div>
           <div class="map-resize-right" id="mapResizeRight" title="左右拖动调整地图宽度（双击恢复默认）"></div>
           <div class="map-resize-bar" id="mapResizeBar" title="上下拖动自由调整地图高度（双击恢复默认）"></div>
@@ -2760,6 +2943,7 @@ function switchTopPageTab(tab) {
     }
   } else if (isRent) {
     setTimeout(() => { if (typeof resizeCanvas === "function") resizeCanvas(); }, 30);
+    setTimeout(() => { if (typeof resizeCanvas === "function") resizeCanvas(); }, 180);
   }
 }
 
@@ -4270,7 +4454,7 @@ const UNIFIED_LISTINGS = [
   {
     id: "u-SUD158", starKey: "https://hk.centanet.com/findproperty/detail/%e7%b6%ad%e6%b8%af%e7%81%a3_sud158",
     name: "维港湾 5座（595呎3房1套·奥运三宝首选王牌！）", zone: "九龙奥运站", addr: "奥运海辉道11号（全冷气天桥5分直通奥运站B口/奥海城）",
-    lng: 114.15719, lat: 22.31880, routeId: "CW", stopName: "奥运站→香港站接$1,120校车", mtrWalk: 5,
+    lng: 114.15717, lat: 22.31998, routeId: "CW", stopName: "奥运站→香港站接$1,120校车", mtrWalk: 5,
     rooms: "3房1套+梗厨", helperType: "独立有窗第3房住菲佣 + 双卫3房1套", size: 595, age: 26, rent: 31800, busFee: 1120, schoolMins: 21,
     tier: "B3", badge: "奥运冠军·天桥5分3房套", rank: 7,
     schoolDesc: "<strong>冷气天桥5分进奥运站→东涌线5分香港站→接7:18校车($1,120·全程21分！)</strong>",
@@ -4389,7 +4573,7 @@ const UNIFIED_LISTINGS = [
   {
     id: "ag-M100120347", starKey: "midland-m100120347",
     name: "广丰台 2座 13楼E室（第三街163号·美联$27.5k vs 中原同座$27k）", zone: "西营盘/石塘咀/港大", addr: "西营盘第三街163号（1993年入伙·带泳池停车场）",
-    lng: 114.14354, lat: 22.28568, routeId: "WEST", stopName: "第三街广丰台专站",
+    lng: 114.13863, lat: 22.28605, routeId: "WEST", stopName: "第三街广丰台专站",
     rooms: "2房2厅(梗厨)", helperType: "465呎两房两厅梗厨（子母床方案）", size: 465, age: 33, rent: 27500, busFee: 1135, schoolMins: 12,
     tier: "A", badge: "门口广丰台校车专站", rank: 13, isAgentRec: true,
     auditType: "MISMATCH", auditBadge: "↔️ 中原低 -$500", auditNote: "美联M100120347官网挂$27,500；但中原官网同座465呎(LIN216)现仅挂$27,000！",
@@ -4506,7 +4690,7 @@ const UNIFIED_LISTINGS = [
   {
     id: "u-DJC438", starKey: "https://hk.centanet.com/findproperty/detail/%e9%80%b8%e6%bf%a4%e7%81%a3_djc438",
     name: "逸涛湾 夏池轩2座低层B（太古+新鸿基561呎大2房梗厨！）", zone: "北角/太古/西湾河", addr: "西湾河太安街28号（25年临海泳池名盘）",
-    lng: 114.22360, lat: 22.28445, routeId: "R02_SWH", stopName: "②车：嘉亨湾·逸涛湾专站(-8站)",
+    lng: 114.22470, lat: 22.28359, routeId: "R02_SWH", stopName: "②车：嘉亨湾·逸涛湾专站(-8站)",
     rooms: "大2房+梗厨", helperType: "561呎太古大两房梗厨（泳池会所）", size: 561, age: 25, rent: 27800, busFee: 1445, schoolMins: 24,
     tier: "S", badge: "②车专站·太古561呎大2房", rank: 12,
     schoolDesc: "<strong>②车「嘉亨湾、逸涛湾」门口原地落车</strong>（$1,445·东廊24分到校）",
@@ -4529,7 +4713,7 @@ const UNIFIED_LISTINGS = [
   {
     id: "u-SYF892", starKey: "https://hk.centanet.com/findproperty/detail/%e6%b5%b7%e6%a1%83%e7%81%a3_syf892",
     name: "海桃湾 1座 D室（🥇奥运2房第1名·C口1分钟·18年505呎大2房！）", zone: "九龙奥运站", addr: "奥运樱桃街38号（南丰18年半新·紧贴奥运站C口与奥海城二期）",
-    lng: 114.16136, lat: 22.31829, routeId: "R06_CH", stopName: "奥运站→香港站接⑥车$1,120校车", mtrWalk: 1,
+    lng: 114.16140, lat: 22.31860, routeId: "R06_CH", stopName: "奥运站→香港站接⑥车$1,120校车", mtrWalk: 1,
     rooms: "正2房+梗厨(露台)", helperType: "505呎阔厅两房梗厨（室内外双泳池会所）", size: 505, age: 18, rent: 27000, busFee: 1120, schoolMins: 18,
     tier: "S", badge: "🥇奥运2房冠军·地铁1分钟", rank: 1,
     auditType: "OK", auditBadge: "✅ 12-27实价一致", auditNote: "中原SYF892实时在租$27,000（@$53/呎）",
@@ -4541,7 +4725,7 @@ const UNIFIED_LISTINGS = [
   {
     id: "u-SWI772", starKey: "https://hk.centanet.com/findproperty/detail/%e5%90%9b%e5%8c%af%e6%b8%af_swi772",
     name: "君汇港 5座（🥈奥运2房第2名·新鸿基20年474呎仅$24.5k！）", zone: "九龙奥运站", addr: "奥运深旺道8号（新鸿基+港铁五星双泳池会所·天桥连B口）",
-    lng: 114.15920, lat: 22.32040, routeId: "R06_CH", stopName: "奥运站→香港站接⑥车$1,120校车", mtrWalk: 5,
+    lng: 114.15926, lat: 22.32197, routeId: "R06_CH", stopName: "奥运站→香港站接⑥车$1,120校车", mtrWalk: 5,
     rooms: "正2房+梗厨", helperType: "474呎新鸿基两房梗厨（五星双泳池会所）", size: 474, age: 20, rent: 24500, busFee: 1120, schoolMins: 21,
     tier: "S", badge: "🥈新鸿基双泳池仅$24.5k!", rank: 2,
     auditType: "OK", auditBadge: "✅ 12-27实价一致", auditNote: "中原SWI772实时在租$24,500（@$52/呎，比尚翘峰省$4.5k/月）",
@@ -4553,7 +4737,7 @@ const UNIFIED_LISTINGS = [
   {
     id: "u-SWJ260", starKey: "https://hk.centanet.com/findproperty/detail/%e5%90%9b%e5%8c%af%e6%b8%af_swj260",
     name: "君汇港 6座中层（🥈新鸿基20年·482呎中层2房梗厨$25k）", zone: "九龙奥运站", addr: "奥运深旺道8号（新鸿基双泳池会所·全天桥通奥海城）",
-    lng: 114.15945, lat: 22.32065, routeId: "R06_CH", stopName: "奥运站→香港站接⑥车$1,120校车", mtrWalk: 5,
+    lng: 114.15942, lat: 22.32212, routeId: "R06_CH", stopName: "奥运站→香港站接⑥车$1,120校车", mtrWalk: 5,
     rooms: "正2房+梗厨", helperType: "482呎中层两房梗厨（新鸿基五星会所）", size: 482, age: 20, rent: 25000, busFee: 1120, schoolMins: 21,
     tier: "S", badge: "🥈新鸿基中层482呎$25k", rank: 3,
     auditType: "OK", auditBadge: "✅ 12-27实价一致", auditNote: "中原SWJ260实时在租$25,000（@$52/呎）",
@@ -4565,7 +4749,7 @@ const UNIFIED_LISTINGS = [
   {
     id: "u-SVR897", starKey: "https://hk.centanet.com/findproperty/detail/%e6%9f%8f%e6%99%af%e7%81%a3_svr897",
     name: "柏景湾 1期 10座高层F室（🥉奥运2房第3名·奥海城2期正上盖！）", zone: "九龙奥运站", addr: "奥运海庭道18号（下电梯即奥海城二期与奥运站D口·零淋雨）",
-    lng: 114.16180, lat: 22.31760, routeId: "R06_CH", stopName: "奥运站→香港站接⑥车$1,120校车", mtrWalk: 3,
+    lng: 114.16343, lat: 22.31611, routeId: "R06_CH", stopName: "奥运站→香港站接⑥车$1,120校车", mtrWalk: 3,
     rooms: "正2房+梗厨", helperType: "466呎高层开扬两房梗厨（巨型园林双泳池）", size: 466, age: 25, rent: 25000, busFee: 1120, schoolMins: 19,
     tier: "S", badge: "🥉奥海城正上盖高层$25k", rank: 4,
     auditType: "OK", auditBadge: "✅ 12-27实价一致", auditNote: "中原SVR897实时在租$25,000（@$54/呎）",
@@ -4577,7 +4761,7 @@ const UNIFIED_LISTINGS = [
   {
     id: "u-SVQ314", starKey: "https://hk.centanet.com/findproperty/detail/%e6%9f%8f%e6%99%af%e7%81%a3_svq314",
     name: "帝柏海湾 3座低层G室（奥海城2期正上盖·469呎2房梗厨）", zone: "九龙奥运站", addr: "奥运海庭道18号（信和旗舰上盖屋苑·双泳池会所）",
-    lng: 114.16260, lat: 22.31735, routeId: "R06_CH", stopName: "奥运站→香港站接⑥车$1,120校车", mtrWalk: 3,
+    lng: 114.16276, lat: 22.31646, routeId: "R06_CH", stopName: "奥运站→香港站接⑥车$1,120校车", mtrWalk: 3,
     rooms: "正2房+梗厨", helperType: "469呎正上盖两房梗厨（双泳池会所）", size: 469, age: 25, rent: 26500, busFee: 1120, schoolMins: 19,
     tier: "A", badge: "奥海城正上盖·零日晒雨淋", rank: 8,
     auditType: "OK", auditBadge: "✅ 12-27实价一致", auditNote: "中原SVQ314实时在租$26,500（@$57/呎）",
@@ -4589,7 +4773,7 @@ const UNIFIED_LISTINGS = [
   {
     id: "u-SUG057", starKey: "https://hk.centanet.com/findproperty/detail/%e7%b6%ad%e6%b8%af%e7%81%a3_sug057",
     name: "维港湾 8座（奥运三宝·冷气天桥5分直通地铁·464呎2房）", zone: "九龙奥运站", addr: "奥运海辉道11号（室内恒温+室外园林双泳池大屋苑）",
-    lng: 114.15750, lat: 22.31895, routeId: "R06_CH", stopName: "奥运站→香港站接⑥车$1,120校车", mtrWalk: 5,
+    lng: 114.15735, lat: 22.32012, routeId: "R06_CH", stopName: "奥运站→香港站接⑥车$1,120校车", mtrWalk: 5,
     rooms: "正2房+梗厨", helperType: "464呎实用两房梗厨（双泳池旗舰会所）", size: 464, age: 26, rent: 26500, busFee: 1120, schoolMins: 21,
     tier: "A", badge: "奥运三宝·冷气天桥5分", rank: 9,
     auditType: "OK", auditBadge: "✅ 12-27实价一致", auditNote: "中原SUG057实时在租$26,500（@$57/呎）",
@@ -4601,7 +4785,7 @@ const UNIFIED_LISTINGS = [
   {
     id: "u-SYA959", starKey: "https://hk.centanet.com/findproperty/detail/%e6%b5%aa%e6%be%84%e7%81%a3_sya959",
     name: "浪澄湾 6座 E室（奥运大空间海景王·恒隆547呎长梗厨大2房！）", zone: "九龙奥运站", addr: "奥运海辉道8号（恒隆一线维港海景度假双泳池·设穿梭巴）",
-    lng: 114.15490, lat: 22.31720, routeId: "R06_CH", stopName: "奥运站→香港站接⑥车$1,120校车", mtrWalk: 8,
+    lng: 114.15628, lat: 22.31891, routeId: "R06_CH", stopName: "奥运站→香港站接⑥车$1,120校车", mtrWalk: 8,
     rooms: "大2房+长梗厨", helperType: "547呎阔绰两房梗厨（比上盖2房大80呎！）", size: 547, age: 22, rent: 27000, busFee: 1120, schoolMins: 23,
     tier: "S", badge: "547呎一线海景大2房$27k", rank: 5,
     auditType: "OK", auditBadge: "✅ 12-27实价一致", auditNote: "中原SYA959实时在租$27,000（仅@$49/呎！）",
@@ -4613,7 +4797,7 @@ const UNIFIED_LISTINGS = [
   {
     id: "u-SYB218", starKey: "https://hk.centanet.com/findproperty/detail/%e6%b5%aa%e6%be%84%e7%81%a3_syb218",
     name: "浪澄湾 3座高层 D室（恒隆549呎高层海景大2房梗厨）", zone: "九龙奥运站", addr: "奥运海辉道8号（高层开扬海景·恒隆双泳池会所）",
-    lng: 114.15520, lat: 22.31755, routeId: "R06_CH", stopName: "奥运站→香港站接⑥车$1,120校车", mtrWalk: 8,
+    lng: 114.15645, lat: 22.31905, routeId: "R06_CH", stopName: "奥运站→香港站接⑥车$1,120校车", mtrWalk: 8,
     rooms: "大2房+长梗厨", helperType: "549呎高层阔厅两房梗厨", size: 549, age: 22, rent: 28500, busFee: 1120, schoolMins: 23,
     tier: "A", badge: "高层海景549呎大2房", rank: 10,
     auditType: "OK", auditBadge: "✅ 12-27实价一致", auditNote: "中原SYB218实时在租$28,500（@$52/呎）",
@@ -4649,7 +4833,7 @@ const UNIFIED_LISTINGS = [
   {
     id: "u-SWK423", starKey: "https://hk.centanet.com/findproperty/detail/%e5%90%9b%e5%8c%af%e6%b8%af_swk423",
     name: "君汇港 6座 C室（新鸿基20年·541呎紧凑正3房梗厨）", zone: "九龙奥运站", addr: "奥运深旺道8号（新鸿基五星双泳池会所·天桥5分进B口）",
-    lng: 114.15935, lat: 22.32120, routeId: "R06_CH", stopName: "奥运站→香港站接⑥车$1,120校车", mtrWalk: 5,
+    lng: 114.15955, lat: 22.32182, routeId: "R06_CH", stopName: "奥运站→香港站接⑥车$1,120校车", mtrWalk: 5,
     rooms: "正3房+梗厨", helperType: "独立有窗第3房住菲佣（新鸿基20年品质）", size: 541, age: 20, rent: 32000, busFee: 1120, schoolMins: 21,
     tier: "B3", badge: "新鸿基20年正3房·试谈$30.5k", rank: 9,
     auditType: "OK", auditBadge: "✅ 12-27实价一致", auditNote: "中原SWK423实时在租$32,000（@$59/呎）",
@@ -5448,7 +5632,7 @@ async function runOneClickCloudSetup() {
     window.__SUPABASE_CONFIG__ = { url: urlVal, anonKey: keyVal };
 
     const clone = document.documentElement.cloneNode(true);
-    ["#listingBody", "#tableHead", "#routeLegendList", "#passMsg", "#cfgMsg"].forEach(sel => {
+    ["#listingBody", "#tableHead", "#routeLegendList", "#passMsg", "#cfgMsg", "#hkLeafletMap"].forEach(sel => {
       const el = clone.querySelector(sel);
       if (el) el.innerHTML = "";
     });
@@ -5522,431 +5706,546 @@ async function initCloudApp() {
   document.getElementById("passcodeModal").style.display = "flex";
 }
 
-// ==================== 5. Canvas 矢量高清地图引擎 ====================
-const canvas = document.getElementById("hkMap");
-const ctx = canvas.getContext("2d");
+// ==================== 5. 真实小区道路 × 校车 × 港铁 × 全星标互动地图引擎（Leaflet + 香港地政总署中文详图） ====================
+let visibleRows = [];
+let tab2Map = null;
+let tab2Layers = null;
+let tab2BaseTiles = {};
+let tab2CurrentStyle = "road";
+let mapHighlightAnim = { itemId: null, toastTimer: null };
 
-let cam = {
-  centerLng: 114.172,
-  centerLat: 22.272,
-  scale: 4600, // pixels per degree latitude
-  dragging: false,
-  lastX: 0,
-  lastY: 0
+const ROUTE_TO_STATIC_BLOCK = {
+  R01_SSW: "A",
+  R02_SWH: "B",
+  R03_TKS: "C",
+  R04_NP:  "NP",
+  R05_WC:  "MT",
+  R06_CH:  "CW1",
+  R07_SYP: "CW2",
+  R08_KT:  "W1",
+  R09_BON: "W2",
+  R10_ML:  "ML",
+  R11_ALC: "S1",
+  R12_POK: "S2"
 };
 
-let visibleRows = [];
-
-function resizeCanvas() {
-  const wrap = document.getElementById("canvasWrap");
-  const dpr = window.devicePixelRatio || 2;
-  canvas.width = wrap.clientWidth * dpr;
-  canvas.height = wrap.clientHeight * dpr;
-  ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
-  drawMap();
+function getRouteRealStops(routeId) {
+  const blk = ROUTE_TO_STATIC_BLOCK[routeId];
+  const stAll = (window.SHCSPS_MAP_STATIC && Array.isArray(window.SHCSPS_MAP_STATIC.STATIONS))
+    ? window.SHCSPS_MAP_STATIC.STATIONS
+    : [];
+  if (blk && stAll.length) {
+    const matched = stAll.filter(s => s.block === blk);
+    if (matched.length) {
+      return matched.map((s, i) => ({
+        seq: i + 1,
+        code: s.id,
+        name: s.up,
+        drop: s.drop || "原地落车",
+        fee: s.fee,
+        lat: s.lat,
+        lng: s.lon
+      }));
+    }
+  }
+  const rt = BUS_ROUTES[routeId];
+  if (!rt || !rt.stops) return [];
+  return rt.stops.slice(0, -1).map((s, i) => ({
+    seq: i + 1,
+    code: routeId,
+    name: s.name,
+    drop: "按万景站点表",
+    fee: "",
+    lat: s.lat,
+    lng: s.lng
+  }));
 }
 
-function project(lng, lat) {
-  const w = canvas.clientWidth;
-  const h = canvas.clientHeight;
-  const cosLat = Math.cos(22.28 * Math.PI / 180);
-  const x = w / 2 + (lng - cam.centerLng) * cam.scale * cosLat;
-  const y = h / 2 - (lat - cam.centerLat) * cam.scale;
-  return { x, y };
+function t2StarSvg(fillCol, strokeCol, pxSize, strokeW) {
+  return `<svg viewBox="0 0 24 24" width="${pxSize}" height="${pxSize}" style="display:block;"><path d="M12 2.1l2.95 5.98 6.6.96-4.77 4.65 1.13 6.57L12 17.16l-5.91 3.1 1.13-6.57L2.45 9.04l6.6-.96L12 2.1z" fill="${fillCol}" stroke="${strokeCol}" stroke-width="${strokeW}" stroke-linejoin="round"/></svg>`;
 }
 
-function unproject(x, y) {
-  const w = canvas.clientWidth;
-  const h = canvas.clientHeight;
-  const cosLat = Math.cos(22.28 * Math.PI / 180);
-  const lng = cam.centerLng + (x - w / 2) / (cam.scale * cosLat);
-  const lat = cam.centerLat - (y - h / 2) / cam.scale;
-  return { lng, lat };
-}
+function ensureTab2Map() {
+  if (tab2Map || typeof L === "undefined") return tab2Map;
+  const container = document.getElementById("hkLeafletMap");
+  if (!container) return null;
 
-function drawPoly(coords, fill, stroke, lineWidth = 1) {
-  if (!coords.length) return;
-  ctx.beginPath();
-  coords.forEach(([lng, lat], idx) => {
-    const p = project(lng, lat);
-    if (idx === 0) ctx.moveTo(p.x, p.y);
-    else ctx.lineTo(p.x, p.y);
+  tab2Map = L.map(container, {
+    zoomControl: false,
+    preferCanvas: true,
+    zoomSnap: 0,
+    zoomDelta: 0.65,
+    scrollWheelZoom: false,
+    wheelDebounceTime: 16,
+    inertia: true,
+    inertiaDeceleration: 2800
   });
-  ctx.closePath();
-  if (fill) { ctx.fillStyle = fill; ctx.fill(); }
-  if (stroke) { ctx.strokeStyle = stroke; ctx.lineWidth = lineWidth; ctx.stroke(); }
+  window.tab2LeafletMap = tab2Map;
+
+  L.control.scale({ imperial: false, position: "bottomright" }).addTo(tab2Map);
+
+  tab2Map.createPane("t2LabelsPane");
+  tab2Map.getPane("t2LabelsPane").style.zIndex = 415;
+  tab2Map.getPane("t2LabelsPane").style.pointerEvents = "none";
+
+  tab2Map.createPane("t2RailPane");
+  tab2Map.getPane("t2RailPane").style.zIndex = 430;
+  tab2Map.getPane("t2RailPane").style.pointerEvents = "none";
+
+  tab2Map.createPane("t2RailDotPane");
+  tab2Map.getPane("t2RailDotPane").style.zIndex = 450;
+
+  tab2Map.createPane("t2BusLinePane");
+  tab2Map.getPane("t2BusLinePane").style.zIndex = 470;
+
+  tab2Map.createPane("t2BusStopPane");
+  tab2Map.getPane("t2BusStopPane").style.zIndex = 510;
+
+  tab2Map.createPane("t2ConnPane");
+  tab2Map.getPane("t2ConnPane").style.zIndex = 560;
+  tab2Map.getPane("t2ConnPane").style.pointerEvents = "none";
+
+  // Dual Base-Map Tiles:
+  // 1) 'road': Esri Street fallback + HK LandsD Official Basemap & Traditional Chinese Estate/Building/Road Labels (up to zoom 20!)
+  // 2) 'gray': Esri World_Light_Gray_Base (same as Tab 1) + HK LandsD Traditional Chinese Estate/Road Labels
+  tab2BaseTiles.esriStreet = L.tileLayer(
+    "https://server.arcgisonline.com/ArcGIS/rest/services/World_Street_Map/MapServer/tile/{z}/{y}/{x}",
+    { maxZoom: 20, maxNativeZoom: 18, attribution: "底图 © 香港地政总署 GeoInfoMap · Esri" }
+  );
+  tab2BaseTiles.hkRoadBase = L.tileLayer(
+    "https://mapapi.geodata.gov.hk/gs/api/v1.0.0/xyz/basemap/WGS84/{z}/{x}/{y}.png",
+    { minZoom: 10, maxZoom: 20, maxNativeZoom: 20 }
+  );
+  tab2BaseTiles.esriGray = L.tileLayer(
+    "https://server.arcgisonline.com/ArcGIS/rest/services/Canvas/World_Light_Gray_Base/MapServer/tile/{z}/{y}/{x}",
+    { maxZoom: 20, maxNativeZoom: 16, attribution: "底图 © Esri · 标注 © 香港地政总署" }
+  );
+  tab2BaseTiles.hkTcLabels = L.tileLayer(
+    "https://mapapi.geodata.gov.hk/gs/api/v1.0.0/xyz/label/hk/tc/WGS84/{z}/{x}/{y}.png",
+    { minZoom: 10, maxZoom: 20, maxNativeZoom: 20, pane: "t2LabelsPane", opacity: 0.98 }
+  );
+
+  tab2BaseTiles.esriStreet.addTo(tab2Map);
+  tab2BaseTiles.hkRoadBase.addTo(tab2Map);
+  tab2BaseTiles.hkTcLabels.addTo(tab2Map);
+
+  tab2Layers = {
+    mtr: L.layerGroup().addTo(tab2Map),
+    busLines: L.layerGroup().addTo(tab2Map),
+    busStops: L.layerGroup().addTo(tab2Map),
+    connectors: L.layerGroup().addTo(tab2Map),
+    props: L.layerGroup().addTo(tab2Map),
+    school: L.layerGroup().addTo(tab2Map)
+  };
+
+  // Static MTR Network + West Kowloon High-Speed Rail Station
+  const mtrStatic = (window.SHCSPS_MAP_STATIC && Array.isArray(window.SHCSPS_MAP_STATIC.MTR_LINES))
+    ? window.SHCSPS_MAP_STATIC.MTR_LINES
+    : [];
+  const stSeen = {};
+  mtrStatic.forEach(line => {
+    const paths = line.paths ? line.paths : [line.stations];
+    paths.forEach(path => {
+      L.polyline(path.map(p => [p[1], p[2]]), {
+        pane: "t2RailPane",
+        color: line.color,
+        weight: Math.max(2.2, (line.weight || 3) * 0.82),
+        opacity: line.dash ? 0.68 : 0.78,
+        dashArray: line.dash || null,
+        interactive: false
+      }).addTo(tab2Layers.mtr);
+    });
+    line.stations.forEach(st => {
+      const [nm, lat, lon] = st;
+      const k = `${nm}|${lat.toFixed(5)}|${lon.toFixed(5)}`;
+      if (!stSeen[k]) stSeen[k] = { nm, lat, lon, color: line.color, lines: [] };
+      if (!stSeen[k].lines.includes(line.name)) stSeen[k].lines.push(line.name);
+    });
+  });
+  Object.values(stSeen).forEach(s => {
+    const inter = s.lines.length > 1;
+    const sz = inter ? 11 : 9;
+    const mk = L.marker([s.lat, s.lon], {
+      pane: "t2RailDotPane",
+      keyboard: false,
+      icon: L.divIcon({
+        className: "",
+        html: `<div class="t2-mtr-dot${inter ? " inter" : ""}" style="border-color:${inter ? "#1e293b" : s.color};"></div>`,
+        iconSize: [sz, sz],
+        iconAnchor: [sz / 2, sz / 2]
+      })
+    });
+    mk.bindTooltip(`🚇 ${s.nm}站（${s.lines.join(" · ")}）`, { direction: "top", offset: [0, -6], className: "t2-tip" });
+    mk.addTo(tab2Layers.mtr);
+  });
+
+  // West Kowloon High-Speed Rail Hub Marker
+  L.marker([WEST_KLN_COORD.lat, WEST_KLN_COORD.lng], {
+    pane: "t2RailDotPane",
+    keyboard: false,
+    icon: L.divIcon({
+      className: "",
+      html: `<div style="background:#6d28d9;color:#fff;font-size:9.5px;font-weight:800;padding:1px 5px;border-radius:4px;border:1.5px solid #fff;box-shadow:0 2px 5px rgba(0,0,0,0.28);white-space:nowrap;">🚄 西九龙高铁</div>`,
+      iconSize: [68, 18],
+      iconAnchor: [34, 9]
+    })
+  }).bindTooltip("香港西九龙高铁站（14分钟直达深圳福田站）", { direction: "top", offset: [0, -8], className: "t2-tip" }).addTo(tab2Layers.mtr);
+
+  // SHCSPS School Marker (34 Caine Rd)
+  L.marker([SCHOOL_COORD.lat, SCHOOL_COORD.lng], {
+    zIndexOffset: 1400,
+    keyboard: false,
+    icon: L.divIcon({
+      className: "",
+      html: `<div class="t2-school-pin">校</div>`,
+      iconSize: [28, 28],
+      iconAnchor: [14, 14]
+    })
+  })
+    .bindTooltip("嘉诺撒圣心(坚道34号)", { permanent: true, direction: "bottom", offset: [0, 12], className: "t2-school-tip" })
+    .bindPopup(`<div style="font-size:12px;line-height:1.45;"><strong style="color:#b91c1c;">嘉诺撒圣心学校私立部（SHCSPS）</strong><br/>地址：香港中环半山坚道 34 号</div>`)
+    .addTo(tab2Layers.school);
+
+  tab2Map.setView([22.292, 114.168], 12.6);
+
+  // Re-render bus stop visibility cleanly when crossing detail zoom threshold
+  let lastDetailState = false;
+  tab2Map.on("zoomend", () => {
+    const nowDetail = tab2Map.getZoom() >= 14.25;
+    if (nowDetail !== lastDetailState) {
+      lastDetailState = nowDetail;
+      drawMap();
+    }
+  });
+
+  // Click empty map background clears activeRoute override
+  tab2Map.on("click", () => {
+    if (state.activeRoute) {
+      state.activeRoute = null;
+      renderLegend();
+      drawMap();
+    }
+  });
+
+  // 60fps Silky Smooth Wheel & Trackpad Pinch-Zoom around cursor (never zooms webpage!)
+  (function initTab2SmoothWheel() {
+    const el = container;
+    let targetZ = null, anchorPt = null, anchorLL = null, raf = null, unlockTimer = null;
+    function step() {
+      const cur = tab2Map.getZoom();
+      const diff = targetZ - cur;
+      if (Math.abs(diff) < 0.0025) {
+        tab2Map.setZoomAround(anchorPt, targetZ, { animate: false });
+        raf = null; targetZ = null;
+        return;
+      }
+      tab2Map.setZoomAround(anchorPt, cur + diff * 0.34, { animate: false });
+      raf = requestAnimationFrame(step);
+    }
+    el.addEventListener("wheel", ev => {
+      ev.preventDefault();
+      ev.stopPropagation();
+      let dy = ev.deltaY;
+      if (ev.deltaMode === 1) dy *= 32;
+      else if (ev.deltaMode === 2) dy *= 240;
+      const k = ev.ctrlKey ? 0.0095 : 0.0026;
+      const dz = Math.max(-0.85, Math.min(0.85, -dy * k));
+      if (dz === 0) return;
+      const pt = tab2Map.mouseEventToContainerPoint(ev);
+      if (!anchorPt || pt.distanceTo(anchorPt) > 22) {
+        anchorPt = pt;
+        anchorLL = tab2Map.containerPointToLatLng(pt);
+      } else {
+        anchorPt = pt;
+      }
+      const base = targetZ === null ? tab2Map.getZoom() : targetZ;
+      targetZ = Math.max(10.5, Math.min(19.5, base + dz));
+      if (!raf) raf = requestAnimationFrame(step);
+      clearTimeout(unlockTimer);
+      unlockTimer = setTimeout(() => { anchorPt = null; anchorLL = null; }, 160);
+    }, { passive: false });
+  })();
+
+  return tab2Map;
 }
 
-let mapHighlightAnim = { itemId: null, startTs: 0, rafId: null, toastTimer: null };
+function setTab2MapStyle(styleKey) {
+  ensureTab2Map();
+  if (!tab2Map) return;
+  tab2CurrentStyle = styleKey === "gray" ? "gray" : "road";
+  document.getElementById("t2StyleRoadBtn")?.classList.toggle("active", tab2CurrentStyle === "road");
+  document.getElementById("t2StyleGrayBtn")?.classList.toggle("active", tab2CurrentStyle === "gray");
+
+  if (tab2CurrentStyle === "gray") {
+    if (tab2Map.hasLayer(tab2BaseTiles.esriStreet)) tab2Map.removeLayer(tab2BaseTiles.esriStreet);
+    if (tab2Map.hasLayer(tab2BaseTiles.hkRoadBase)) tab2Map.removeLayer(tab2BaseTiles.hkRoadBase);
+    if (!tab2Map.hasLayer(tab2BaseTiles.esriGray)) tab2BaseTiles.esriGray.addTo(tab2Map);
+  } else {
+    if (tab2Map.hasLayer(tab2BaseTiles.esriGray)) tab2Map.removeLayer(tab2BaseTiles.esriGray);
+    if (!tab2Map.hasLayer(tab2BaseTiles.esriStreet)) tab2BaseTiles.esriStreet.addTo(tab2Map);
+    if (!tab2Map.hasLayer(tab2BaseTiles.hkRoadBase)) tab2BaseTiles.hkRoadBase.addTo(tab2Map);
+  }
+  if (!tab2Map.hasLayer(tab2BaseTiles.hkTcLabels)) tab2BaseTiles.hkTcLabels.addTo(tab2Map);
+}
 
 function triggerMapHighlightPulse(it) {
   if (!it) return;
-  if (mapHighlightAnim.rafId) {
-    cancelAnimationFrame(mapHighlightAnim.rafId);
-    mapHighlightAnim.rafId = null;
-  }
   mapHighlightAnim.itemId = it.id;
-  mapHighlightAnim.startTs = performance.now();
-
   const toast = document.getElementById("mapLocatorToast");
   if (toast) {
     const shortName = it.name.split("（")[0];
-    toast.textContent = `📍 地图星标高亮：${shortName}（${it.zone} · HK$${it.rent.toLocaleString()}）`;
+    toast.textContent = `📍 已定位：${shortName}（${it.addr.split("（")[0]} · HK$${it.rent.toLocaleString()}）`;
     toast.classList.add("show");
     if (mapHighlightAnim.toastTimer) clearTimeout(mapHighlightAnim.toastTimer);
     mapHighlightAnim.toastTimer = setTimeout(() => {
       toast.classList.remove("show");
-    }, 3000);
+    }, 3200);
   }
+  drawMap();
+}
 
-  const DURATION_MS = 2600;
-  function step(now) {
-    const elapsed = now - mapHighlightAnim.startTs;
+function resizeCanvas() {
+  ensureTab2Map();
+  if (tab2Map) {
+    tab2Map.invalidateSize({ pan: false });
     drawMap();
-    if (elapsed < DURATION_MS && state.selectedId === it.id) {
-      mapHighlightAnim.rafId = requestAnimationFrame(step);
-    } else {
-      mapHighlightAnim.rafId = null;
-      drawMap();
-    }
   }
-  mapHighlightAnim.rafId = requestAnimationFrame(step);
 }
 
 function drawMap() {
-  const w = canvas.clientWidth;
-  const h = canvas.clientHeight;
-  if (!w || !h) return;
+  ensureTab2Map();
+  if (!tab2Map || !tab2Layers) return;
 
-  // Sea gradient
-  const seaGrad = ctx.createLinearGradient(0, 0, 0, h);
-  seaGrad.addColorStop(0, "#cfe4fc");
-  seaGrad.addColorStop(1, "#dbeafe");
-  ctx.fillStyle = seaGrad;
-  ctx.fillRect(0, 0, w, h);
-
-  // Landmasses
-  drawPoly(KOWLOON_POLY, "#eef2f6", "#94a3b8", 1.2);
-  drawPoly(HK_ISLAND_POLY, "#f8fafc", "#64748b", 1.5);
-  drawPoly(AP_LEI_CHAU_POLY, "#f8fafc", "#64748b", 1.2);
-
-  // Subtle Victoria Peak / Country Park green tint on HK Island center
-  const peakCenter = project(114.165, 22.266);
-  const rPeak = cam.scale * 0.022;
-  const pkGrad = ctx.createRadialGradient(peakCenter.x, peakCenter.y, rPeak * 0.1, peakCenter.x, peakCenter.y, rPeak * 1.4);
-  pkGrad.addColorStop(0, "rgba(187, 247, 208, 0.45)");
-  pkGrad.addColorStop(1, "rgba(187, 247, 208, 0)");
-  ctx.fillStyle = pkGrad;
-  ctx.beginPath();
-  ctx.arc(peakCenter.x, peakCenter.y, rPeak * 1.4, 0, Math.PI * 2);
-  ctx.fill();
-
-  // District watermark labels
-  const labels = [
-    ["坚尼地城", 114.128, 22.281], ["石塘咀/港大", 114.135, 22.284], ["西营盘", 114.141, 22.287],
-    ["上环", 114.150, 22.286], ["西半山", 114.147, 22.280], ["中环", 114.159, 22.282],
-    ["湾仔", 114.173, 22.276], ["铜锣湾/大坑", 114.188, 22.278], ["北角/炮台山", 114.197, 22.290],
-    ["太古城/康怡", 114.216, 22.285], ["西湾河/筲箕湾", 114.226, 22.282], ["柴湾/小西湾", 114.246, 22.266],
-    ["黄竹坑(港岛南岸)", 114.169, 22.248], ["香港仔", 114.154, 22.249], ["海怡半岛", 114.148, 22.243],
-    ["薄扶林/置富", 114.138, 22.257], ["维多利亚港", 114.172, 22.290],
-    ["奥运站(奥海城)", 114.160, 22.320], ["大角咀", 114.162, 22.325]
-  ];
-  ctx.font = "600 11px -apple-system, 'PingFang SC', sans-serif";
-  ctx.textAlign = "center";
-  labels.forEach(([txt, lng, lat]) => {
-    const p = project(lng, lat);
-    ctx.fillStyle = txt === "维多利亚港" ? "#3b82f6" : "rgba(71, 85, 105, 0.72)";
-    ctx.fillText(txt, p.x, p.y);
-  });
+  tab2Layers.busLines.clearLayers();
+  tab2Layers.busStops.clearLayers();
+  tab2Layers.connectors.clearLayers();
+  tab2Layers.props.clearLayers();
 
   const selectedItem = getActivePool().find(x => x.id === state.selectedId);
   const highlightRouteId = state.activeRoute || (selectedItem ? resolveRouteId(selectedItem) : null);
+  const z = tab2Map.getZoom();
+  const showAllStops = z >= 14.25;
 
-  // Draw BOTH Tung Chung Line (Olympic -> West Kln -> HK Stn) AND Western Harbour Crossing corridors on Unified Map!
-  {
-    const pWK = project(WEST_KLN_COORD.lng, WEST_KLN_COORD.lat);
-    const pOly = project(OLYMPIC_MTR_COORD.lng, OLYMPIC_MTR_COORD.lat);
-    const pHKSt = project(114.1580, 22.2849);
-    const pWater = project(114.1386, 22.2878);
-
-    ctx.save();
-    ctx.setLineDash([5, 4]);
-    ctx.strokeStyle = "rgba(109, 40, 217, 0.55)";
-    ctx.lineWidth = 2;
-    ctx.beginPath();
-    ctx.moveTo(pWater.x, pWater.y);
-    ctx.lineTo(pWK.x, pWK.y);
-    ctx.moveTo(pHKSt.x, pHKSt.y);
-    ctx.lineTo(pWK.x, pWK.y);
-    ctx.stroke();
-    ctx.restore();
-
-    ctx.save();
-    ctx.setLineDash([6, 4]);
-    ctx.strokeStyle = "rgba(234, 88, 12, 0.72)";
-    ctx.lineWidth = 2.4;
-    ctx.beginPath();
-    ctx.moveTo(pOly.x, pOly.y);
-    ctx.lineTo(pWK.x, pWK.y);
-    ctx.stroke();
-    ctx.restore();
-
-    ctx.save();
-    ctx.fillStyle = "#ea580c";
-    ctx.strokeStyle = "#ffffff";
-    ctx.lineWidth = 1.8;
-    ctx.beginPath();
-    ctx.arc(pOly.x, pOly.y, 5.5, 0, Math.PI * 2);
-    ctx.fill();
-    ctx.stroke();
-    ctx.fillStyle = "#9a3412";
-    ctx.font = "700 10.5px -apple-system, 'PingFang SC', sans-serif";
-    ctx.fillText("港铁奥运站", pOly.x, pOly.y - 9);
-    ctx.restore();
-
-    ctx.save();
-    ctx.fillStyle = "#6d28d9";
-    ctx.strokeStyle = "#ffffff";
-    ctx.lineWidth = 2;
-    ctx.beginPath();
-    ctx.rect(pWK.x - 5.5, pWK.y - 5.5, 11, 11);
-    ctx.fill();
-    ctx.stroke();
-    ctx.fillStyle = "#4c1d95";
-    ctx.font = "700 11px -apple-system, 'PingFang SC', sans-serif";
-    ctx.fillText("香港西九龙高铁站", pWK.x, pWK.y - 9);
-    ctx.restore();
+  // Find nearest bus stop to selectedItem on its route so we can connect & highlight it
+  let nearestSelStop = null;
+  if (selectedItem) {
+    const selRtId = resolveRouteId(selectedItem);
+    if (selRtId && selRtId !== "WALK") {
+      const rStops = getRouteRealStops(selRtId);
+      let bestD = 999;
+      rStops.forEach(st => {
+        const d = Math.hypot(st.lng - selectedItem.lng, st.lat - selectedItem.lat);
+        if (d < bestD) { bestD = d; nearestSelStop = Object.assign({ routeId: selRtId }, st); }
+      });
+    }
   }
 
-  // Draw 7 Official School Bus Routes
+  // 1) Draw 12 Verified School Bus Sub-Routes & Official Stops
   Object.values(BUS_ROUTES).forEach(rt => {
     if (rt.id === "WALK") return;
+    const realStops = getRouteRealStops(rt.id);
+    if (!realStops.length) return;
     const isHi = highlightRouteId === rt.id;
     const isDim = highlightRouteId && highlightRouteId !== "WALK" && !isHi;
 
-    ctx.save();
-    ctx.strokeStyle = rt.color;
-    ctx.globalAlpha = isDim ? 0.22 : (isHi ? 0.98 : 0.78);
-    ctx.lineWidth = isHi ? 4.2 : 2.5;
-    ctx.lineCap = "round";
-    ctx.lineJoin = "round";
+    const latlngs = realStops.map(s => [s.lat, s.lng]);
+    latlngs.push([SCHOOL_COORD.lat, SCHOOL_COORD.lng]);
 
-    ctx.beginPath();
-    rt.stops.forEach((st, idx) => {
-      const p = project(st.lng, st.lat);
-      if (idx === 0) ctx.moveTo(p.x, p.y);
-      else ctx.lineTo(p.x, p.y);
+    const poly = L.polyline(latlngs, {
+      pane: "t2BusLinePane",
+      color: rt.color,
+      weight: isHi ? 4.8 : 2.6,
+      opacity: isDim ? 0.20 : (isHi ? 0.95 : 0.72),
+      dashArray: isHi ? null : "6 5",
+      lineCap: "round",
+      lineJoin: "round",
+      interactive: true
     });
-    ctx.stroke();
-
-    // Draw stop dots along route
-    rt.stops.forEach((st, idx) => {
-      if (idx === rt.stops.length - 1) return;
-      const p = project(st.lng, st.lat);
-      ctx.fillStyle = "#ffffff";
-      ctx.strokeStyle = rt.color;
-      ctx.lineWidth = isHi ? 2.2 : 1.5;
-      ctx.beginPath();
-      ctx.arc(p.x, p.y, isHi ? 4.2 : 3, 0, Math.PI * 2);
-      ctx.fill();
-      ctx.stroke();
-      if (isHi && cam.scale > 5500) {
-        ctx.fillStyle = "#0f172a";
-        ctx.font = "600 10.5px -apple-system, 'PingFang SC', sans-serif";
-        ctx.fillText(st.name, p.x, p.y - 7);
+    poly.bindTooltip(`🚌 ${rt.name} · ${rt.feeText}（点击高亮此线）`, { sticky: true, className: "t2-tip" });
+    poly.on("click", ev => {
+      L.DomEvent.stopPropagation(ev);
+      state.activeRoute = (state.activeRoute === rt.id) ? null : rt.id;
+      const lp = document.getElementById("legendPanel");
+      if (lp && lp.classList.contains("is-collapsed") && state.activeRoute) {
+        lp.classList.remove("is-collapsed");
+        const lbl = document.getElementById("legendBtnLabel");
+        if (lbl) lbl.textContent = "隐藏路线";
+      }
+      renderLegend();
+      drawMap();
+      if (state.activeRoute) {
+        const legItem = document.getElementById("legend-rt-" + state.activeRoute);
+        if (legItem) legItem.scrollIntoView({ behavior: "smooth", block: "nearest" });
       }
     });
-    if (isHi && rt.stops.length >= 2) {
-      const midIdx = Math.floor((rt.stops.length - 1) / 2);
-      const pm = project(rt.stops[midIdx].lng, rt.stops[midIdx].lat);
-      ctx.font = "800 11px -apple-system, 'PingFang SC', sans-serif";
-      const tw = ctx.measureText(rt.name).width + 12;
-      ctx.fillStyle = rt.color;
-      ctx.strokeStyle = "#ffffff";
-      ctx.lineWidth = 1.8;
-      ctx.beginPath();
-      ctx.roundRect ? ctx.roundRect(pm.x - tw / 2, pm.y - 24, tw, 18, 5) : ctx.rect(pm.x - tw / 2, pm.y - 24, tw, 18);
-      ctx.fill();
-      ctx.stroke();
-      ctx.fillStyle = "#ffffff";
-      ctx.textAlign = "center";
-      ctx.textBaseline = "middle";
-      ctx.fillText(rt.name, pm.x, pm.y - 15);
-    }
-    ctx.restore();
-  });
+    poly.addTo(tab2Layers.busLines);
 
-function drawFivePointStar(ctx, cx, cy, spikes, outerR, innerR) {
-  let rot = -Math.PI / 2;
-  const step = Math.PI / spikes;
-  ctx.beginPath();
-  for (let i = 0; i < spikes; i++) {
-    ctx.lineTo(cx + Math.cos(rot) * outerR, cy + Math.sin(rot) * outerR);
-    rot += step;
-    ctx.lineTo(cx + Math.cos(rot) * innerR, cy + Math.sin(rot) * innerR);
-    rot += step;
-  }
-  ctx.closePath();
-}
-
-  // 1) Draw unstarred non-selected Property Pins as delicate small Five-Pointed Stars ★ (colored by route or purple for agent)
-  visibleRows.forEach(it => {
-    if (it.id === state.selectedId || isItemStarred(it)) return;
-    const p = project(it.lng, it.lat);
-    const rtColor = (BUS_ROUTES[resolveRouteId(it)] || BUS_ROUTES.R06_CH).color;
-    ctx.save();
-    ctx.fillStyle = it.isAgentRec ? "#a855f7" : rtColor;
-    ctx.strokeStyle = "#ffffff";
-    ctx.lineWidth = 1.15;
-    drawFivePointStar(ctx, p.x, p.y, 5, 5.2, 2.3);
-    ctx.fill();
-    ctx.stroke();
-    ctx.restore();
-  });
-
-  // 2) Draw ALL Starred Property Pins on top as golden/purple Five-Pointed Stars ★
-  visibleRows.forEach(it => {
-    if (it.id === state.selectedId || !isItemStarred(it)) return;
-    const p = project(it.lng, it.lat);
-    const isAg = !!it.isAgentRec;
-    ctx.save();
-    ctx.fillStyle = isAg ? "#c084fc" : "#facc15";
-    ctx.strokeStyle = isAg ? "#4c1d95" : "#b91c1c";
-    ctx.lineWidth = 1.2;
-    drawFivePointStar(ctx, p.x, p.y, 5, 6.2, 2.75);
-    ctx.fill();
-    ctx.stroke();
-    ctx.restore();
-  });
-
-  // Draw School Marker (34 Caine Rd)
-  const pSch = project(SCHOOL_COORD.lng, SCHOOL_COORD.lat);
-  ctx.save();
-  ctx.fillStyle = "#dc2626";
-  ctx.strokeStyle = "#fef08a";
-  ctx.lineWidth = 2.5;
-  ctx.beginPath();
-  ctx.arc(pSch.x, pSch.y, 9, 0, Math.PI * 2);
-  ctx.fill();
-  ctx.stroke();
-  ctx.fillStyle = "#ffffff";
-  ctx.font = "800 11px sans-serif";
-  ctx.textAlign = "center";
-  ctx.textBaseline = "middle";
-  ctx.fillText("校", pSch.x, pSch.y + 0.5);
-  ctx.textBaseline = "alphabetic";
-  ctx.fillStyle = "#991b1b";
-  ctx.font = "800 12px -apple-system, 'PingFang SC', sans-serif";
-  ctx.fillText("嘉诺撒圣心(坚道34号)", pSch.x, pSch.y + 21);
-  ctx.restore();
-
-  // Draw Selected Property Five-Pointed Star Highlight + Dynamic Radar Pulse + Callout
-  if (selectedItem) {
-    const pSel = project(selectedItem.lng, selectedItem.lat);
-    const rt = BUS_ROUTES[resolveRouteId(selectedItem)] || BUS_ROUTES.R06_CH;
-
-    // Dashed connector from selected property to School (if walk) or nearest stop on route
-    let nearestStop = SCHOOL_COORD;
-    let bestD = 999;
-    if (rt.id !== "WALK") {
-      rt.stops.slice(0, -1).forEach(st => {
-        const d = Math.hypot(st.lng - selectedItem.lng, st.lat - selectedItem.lat);
-        if (d < bestD) { bestD = d; nearestStop = st; }
+    if (isHi || showAllStops) {
+      realStops.forEach(st => {
+        const isNearSel = !!(nearestSelStop && nearestSelStop.routeId === rt.id && nearestSelStop.seq === st.seq);
+        const sz = isNearSel ? 22 : 18;
+        const stopMk = L.marker([st.lat, st.lng], {
+          pane: "t2BusStopPane",
+          keyboard: false,
+          zIndexOffset: isNearSel ? 700 : (isHi ? 300 : 100),
+          icon: L.divIcon({
+            className: "",
+            html: `<div class="t2-bus-pin${isNearSel ? " near-sel" : ""}" style="background:${rt.color};">${st.seq}</div>`,
+            iconSize: [sz, sz],
+            iconAnchor: [sz / 2, sz / 2]
+          })
+        });
+        const feeStr = st.fee ? `HK$${Number(st.fee).toLocaleString()}/月` : rt.feeText;
+        stopMk.bindTooltip(`🚌 ${rt.name.split(" ")[0]} 第${st.seq}站：${st.name}（${feeStr}）`, { direction: "top", offset: [0, -10], className: "t2-tip" });
+        stopMk.bindPopup(`<div style="font-size:12px;line-height:1.48;"><strong style="color:${rt.color};">${rt.name}</strong><br/><b>第 ${st.seq} 站：${st.name}</b><br/>放学落车：${st.drop}<br/>月费：<b>${feeStr}</b></div>`);
+        stopMk.addTo(tab2Layers.busStops);
       });
     }
-    const pStop = project(nearestStop.lng, nearestStop.lat);
-    ctx.save();
-    ctx.setLineDash([4, 3]);
-    ctx.strokeStyle = "#dc2626";
-    ctx.lineWidth = 2;
-    ctx.beginPath();
-    ctx.moveTo(pSel.x, pSel.y);
-    ctx.lineTo(pStop.x, pStop.y);
-    ctx.stroke();
-    ctx.restore();
+  });
 
-    const nowTs = performance.now();
-    const animElapsed = (mapHighlightAnim.itemId === selectedItem.id && mapHighlightAnim.rafId)
-      ? Math.max(0, nowTs - mapHighlightAnim.startTs)
-      : -1;
-    const isPulsing = animElapsed >= 0 && animElapsed < 2600;
-
-    ctx.save();
-    if (isPulsing) {
-      // Dual concentric expanding radar ripples so user immediately spots where the property is on the map
-      for (let k = 0; k < 2; k++) {
-        const phase = ((animElapsed / 860) + k * 0.5) % 1;
-        const ringR = 7 + phase * 34;
-        const alpha = (1 - phase) * 0.78;
-        ctx.strokeStyle = k === 0 ? `rgba(220, 38, 38, ${alpha.toFixed(3)})` : `rgba(250, 204, 21, ${alpha.toFixed(3)})`;
-        ctx.lineWidth = 3.0 - phase * 1.6;
-        ctx.beginPath();
-        ctx.arc(pSel.x, pSel.y, ringR, 0, Math.PI * 2);
-        ctx.stroke();
-      }
+  // 2) Micro-de-overlap visibleRows when multiple units sit on the exact same estate (~18m ring)
+  const displayCoords = {};
+  const usedGroups = [];
+  visibleRows.forEach(it => {
+    let grp = usedGroups.find(g => Math.hypot(g.lat - it.lat, g.lng - it.lng) < 0.00028);
+    if (!grp) {
+      grp = { lat: it.lat, lng: it.lng, items: [] };
+      usedGroups.push(grp);
     }
-
-    // Spotlight halo behind the selected Five-Pointed Star
-    const breathe = isPulsing ? Math.sin(animElapsed * 0.014) * 1.4 : 0;
-    const gradHalo = ctx.createRadialGradient(pSel.x, pSel.y, 2, pSel.x, pSel.y, 15 + breathe);
-    gradHalo.addColorStop(0, "rgba(250, 204, 21, 0.72)");
-    gradHalo.addColorStop(0.6, "rgba(239, 68, 68, 0.28)");
-    gradHalo.addColorStop(1, "rgba(239, 68, 68, 0)");
-    ctx.fillStyle = gradHalo;
-    ctx.beginPath();
-    ctx.arc(pSel.x, pSel.y, 15 + breathe, 0, Math.PI * 2);
-    ctx.fill();
-
-    // Always render selected property as a crisp enlarged Five-Pointed Star ★
-    const starOuter = 7.6 + (isPulsing ? Math.max(0, breathe * 0.9) : 0);
-    const starInner = starOuter * 0.44;
-    ctx.fillStyle = "#fde047";
-    ctx.strokeStyle = "#dc2626";
-    ctx.lineWidth = 1.8;
-    drawFivePointStar(ctx, pSel.x, pSel.y, 5, starOuter, starInner);
-    ctx.fill();
-    ctx.stroke();
-
-    // High-contrast callout badge with pointer arrow clamped inside canvas bounds
-    const labelTxt = `★ ${selectedItem.name.split("（")[0]} ($${(selectedItem.rent / 1000).toFixed(1)}k)`;
-    ctx.font = "800 11.5px -apple-system, 'PingFang SC', sans-serif";
-    const tw = ctx.measureText(labelTxt).width + 14;
-    const bounceY = isPulsing ? Math.abs(Math.sin(animElapsed * 0.011)) * 4.5 : 0;
-    const boxX = Math.max(6, Math.min(w - tw - 6, pSel.x - tw / 2));
-    const placeBelow = (pSel.y - 34 - bounceY < 34);
-    const boxY = placeBelow ? (pSel.y + 13 + bounceY) : (pSel.y - 32 - bounceY);
-
-    ctx.fillStyle = "rgba(15, 23, 42, 0.92)";
-    ctx.strokeStyle = "#facc15";
-    ctx.lineWidth = 1.4;
-    ctx.beginPath();
-    if (ctx.roundRect) ctx.roundRect(boxX, boxY, tw, 20, 6);
-    else ctx.rect(boxX, boxY, tw, 20);
-    ctx.fill();
-    ctx.stroke();
-
-    // Small pointer triangle pointing right at the star
-    const tipX = Math.max(boxX + 8, Math.min(boxX + tw - 8, pSel.x));
-    ctx.fillStyle = "#facc15";
-    ctx.beginPath();
-    if (placeBelow) {
-      ctx.moveTo(tipX - 4.5, boxY);
-      ctx.lineTo(tipX + 4.5, boxY);
-      ctx.lineTo(tipX, boxY - 5);
+    grp.items.push(it);
+  });
+  usedGroups.forEach(grp => {
+    if (grp.items.length === 1) {
+      const only = grp.items[0];
+      displayCoords[only.id] = [only.lat, only.lng];
     } else {
-      ctx.moveTo(tipX - 4.5, boxY + 20);
-      ctx.lineTo(tipX + 4.5, boxY + 20);
-      ctx.lineTo(tipX, boxY + 25);
+      const n = grp.items.length;
+      const rad = 0.00017;
+      grp.items.forEach((it, idx) => {
+        const ang = -Math.PI / 2 + (idx * 2 * Math.PI) / n;
+        const dLat = grp.lat + Math.sin(ang) * rad;
+        const dLng = grp.lng + Math.cos(ang) * (rad / 0.92);
+        displayCoords[it.id] = [dLat, dLng];
+        if (z >= 15.2) {
+          L.polyline([[grp.lat, grp.lng], [dLat, dLng]], {
+            pane: "t2ConnPane",
+            color: "#64748b",
+            weight: 1.2,
+            opacity: 0.65,
+            interactive: false
+          }).addTo(tab2Layers.connectors);
+        }
+      });
     }
-    ctx.closePath();
-    ctx.fill();
+  });
 
-    ctx.fillStyle = "#fef08a";
-    ctx.textAlign = "center";
-    ctx.textBaseline = "middle";
-    ctx.fillText(labelTxt, boxX + tw / 2, boxY + 10.5);
-    ctx.restore();
+  // 3) Draw Dashed Commute Connector for Selected Property (to nearest bus stop, Olympic MTR -> HK Station, or School)
+  if (selectedItem) {
+    const selPos = displayCoords[selectedItem.id] || [selectedItem.lat, selectedItem.lng];
+    const selRtId = resolveRouteId(selectedItem);
+    if (selectedItem.zone === "九龙奥运站") {
+      L.polyline([selPos, [OLYMPIC_MTR_COORD.lat, OLYMPIC_MTR_COORD.lng]], {
+        pane: "t2ConnPane",
+        color: "#ea580c",
+        weight: 2.6,
+        dashArray: "5 4",
+        opacity: 0.92,
+        interactive: false
+      }).addTo(tab2Layers.connectors);
+    } else if (selRtId === "WALK") {
+      L.polyline([selPos, [SCHOOL_COORD.lat, SCHOOL_COORD.lng]], {
+        pane: "t2ConnPane",
+        color: "#dc2626",
+        weight: 2.6,
+        dashArray: "5 4",
+        opacity: 0.92,
+        interactive: false
+      }).addTo(tab2Layers.connectors);
+    } else if (nearestSelStop) {
+      L.polyline([selPos, [nearestSelStop.lat, nearestSelStop.lng]], {
+        pane: "t2ConnPane",
+        color: "#dc2626",
+        weight: 2.6,
+        dashArray: "5 4",
+        opacity: 0.92,
+        interactive: false
+      }).addTo(tab2Layers.connectors);
+    }
   }
+
+  // 4) Draw ALL Visible Properties as Crisp Small Five-Pointed Stars ★ (Selected -> Pulse Gold Star; Starred -> Gold/Purple Star; Others -> Route-Colored Star)
+  visibleRows.forEach(it => {
+    const pos = displayCoords[it.id] || [it.lat, it.lng];
+    const isSel = it.id === state.selectedId;
+    const starred = isItemStarred(it);
+    const isAg = !!it.isAgentRec;
+    const rt = BUS_ROUTES[resolveRouteId(it)] || BUS_ROUTES.R06_CH;
+
+    let fillCol = isAg ? "#9333ea" : rt.color;
+    let strokeCol = "#ffffff";
+    let pxSize = 21;
+    let strokeW = 1.85;
+    let zOff = 600;
+
+    if (starred && !isSel) {
+      fillCol = isAg ? "#c084fc" : "#facc15";
+      strokeCol = isAg ? "#4c1d95" : "#b91c1c";
+      pxSize = 24;
+      strokeW = 1.9;
+      zOff = 950;
+    }
+    if (isSel) {
+      fillCol = "#fde047";
+      strokeCol = "#dc2626";
+      pxSize = 30;
+      strokeW = 2.1;
+      zOff = 2200;
+    }
+
+    const shortName = it.name.split("（")[0];
+    const mk = L.marker(pos, {
+      keyboard: false,
+      zIndexOffset: zOff,
+      icon: L.divIcon({
+        className: "",
+        html: `<div class="t2-star-pin${isSel ? " sel-pulse" : ""}">${t2StarSvg(fillCol, strokeCol, pxSize, strokeW)}</div>`,
+        iconSize: [pxSize, pxSize],
+        iconAnchor: [pxSize / 2, pxSize / 2],
+        popupAnchor: [0, -pxSize / 2 - 2]
+      })
+    });
+
+    if (isSel) {
+      mk.bindTooltip(`★ ${shortName} · HK$${it.rent.toLocaleString()}`, {
+        permanent: true,
+        direction: "top",
+        offset: [0, -14],
+        className: "t2-sel-tip"
+      });
+    } else {
+      mk.bindTooltip(`★ ${shortName} · ${it.size}呎${it.rooms} · HK$${it.rent.toLocaleString()}`, {
+        direction: "top",
+        offset: [0, -10],
+        className: "t2-tip"
+      });
+    }
+
+    mk.on("click", ev => {
+      L.DomEvent.stopPropagation(ev);
+      state.selectedId = it.id;
+      state.activeRoute = null;
+      renderLegend();
+      renderTableOnly();
+      if (tab2Map.getZoom() < 15.6) {
+        tab2Map.flyTo(pos, 16.3, { duration: 0.45 });
+      }
+      triggerMapHighlightPulse(it);
+      const rowEl = document.getElementById("row-" + it.id);
+      if (rowEl) rowEl.scrollIntoView({ behavior: "smooth", block: "nearest" });
+    });
+
+    mk.addTo(tab2Layers.props);
+  });
 }
 
 function focusItemOnMap(it) {
@@ -5956,40 +6255,38 @@ function focusItemOnMap(it) {
     sec.classList.remove("is-collapsed");
     const lbl = document.getElementById("mapBtnLabel");
     if (lbl) lbl.textContent = "隐藏地图";
-    resizeCanvas();
   }
-  const wFactor = Math.min(1, Math.max(0.62, (canvas.clientWidth || 300) / 430));
-  const midLng = (it.lng * 0.66 + SCHOOL_COORD.lng * 0.34);
-  const midLat = (it.lat * 0.66 + SCHOOL_COORD.lat * 0.34);
-  const span = Math.max(Math.abs(it.lng - SCHOOL_COORD.lng), Math.abs(it.lat - SCHOOL_COORD.lat));
-  cam.centerLng = midLng;
-  cam.centerLat = midLat;
-  const baseScale = span < 0.018 ? 11500 : (span < 0.045 ? 7200 : 4500);
-  cam.scale = baseScale * wFactor;
+  ensureTab2Map();
+  if (!tab2Map) return;
+  tab2Map.invalidateSize({ pan: false });
+
+  // Zoom right to neighborhood street & estate level (z >= 16.3) so towers, roads & bus stops are crystal clear!
+  const targetZoom = Math.max(tab2Map.getZoom(), 16.35);
+  tab2Map.flyTo([it.lat, it.lng], Math.min(17.5, targetZoom), { duration: 0.5 });
   triggerMapHighlightPulse(it);
 }
 
 function zoomPreset(type) {
-  const wFactor = Math.min(1, Math.max(0.58, (canvas.clientWidth || 300) / 430));
+  ensureTab2Map();
+  if (!tab2Map) return;
+  tab2Map.invalidateSize({ pan: false });
   if (type === "olympic") {
-    cam.centerLng = 114.158;
-    cam.centerLat = 22.303;
-    cam.scale = 5400 * wFactor;
+    tab2Map.flyTo([22.3198, 114.1602], 15.4, { duration: 0.5 });
   } else if (type === "core") {
-    cam.centerLng = 114.152;
-    cam.centerLat = 22.283;
-    cam.scale = 9800 * wFactor;
+    tab2Map.flyTo([22.2825, 114.1488], 15.2, { duration: 0.5 });
   } else {
-    cam.centerLng = 114.185;
-    cam.centerLat = 22.268;
-    cam.scale = 3650 * wFactor;
+    const rows = visibleRows.length ? visibleRows : UNIFIED_LISTINGS;
+    const pts = rows.map(r => [r.lat, r.lng]);
+    pts.push([SCHOOL_COORD.lat, SCHOOL_COORD.lng]);
+    tab2Map.flyToBounds(L.latLngBounds(pts), { padding: [26, 26], maxZoom: 14.5, duration: 0.55 });
   }
-  drawMap();
 }
 
 function zoomBy(factor) {
-  cam.scale = Math.max(2200, Math.min(26000, cam.scale * factor));
-  drawMap();
+  ensureTab2Map();
+  if (!tab2Map) return;
+  const delta = factor > 1 ? 0.85 : -0.85;
+  tab2Map.setZoom(Math.max(10.5, Math.min(19.5, tab2Map.getZoom() + delta)));
 }
 
 function clearRouteFilter() {
@@ -6030,9 +6327,9 @@ function resetMapWindow() {
   const cw = document.getElementById("canvasWrap");
   sec.classList.remove("is-collapsed");
   document.getElementById("mapBtnLabel").textContent = "隐藏地图";
-  leftPane.style.width = "26%";
-  cw.style.height = "310px";
-  document.getElementById("mapDimHint").textContent = "（拖动竖条调占比）";
+  leftPane.style.width = "28%";
+  cw.style.height = "375px";
+  document.getElementById("mapDimHint").textContent = "（可放大看楼座与街道）";
   savePersonalViewPrefs();
   resizeCanvas();
 }
@@ -6187,204 +6484,6 @@ function resetMapWindow() {
   window.addEventListener("touchend", finishDrag);
 })();
 
-// Canvas mouse interactions (drag, wheel zoom, click pin)
-canvas.addEventListener("mousedown", e => {
-  cam.dragging = true;
-  cam.moved = false;
-  cam.lastX = e.clientX;
-  cam.lastY = e.clientY;
-});
-
-window.addEventListener("mousemove", e => {
-  if (!cam.dragging) return;
-  const dx = e.clientX - cam.lastX;
-  const dy = e.clientY - cam.lastY;
-  if (Math.abs(dx) > 2 || Math.abs(dy) > 2) cam.moved = true;
-  const cosLat = Math.cos(22.28 * Math.PI / 180);
-  cam.centerLng -= dx / (cam.scale * cosLat);
-  cam.centerLat += dy / cam.scale;
-  cam.lastX = e.clientX;
-  cam.lastY = e.clientY;
-  drawMap();
-});
-
-function distPointToSeg(px, py, x1, y1, x2, y2) {
-  const dx = x2 - x1, dy = y2 - y1;
-  const lenSq = dx * dx + dy * dy;
-  if (lenSq === 0) return Math.hypot(px - x1, py - y1);
-  const t = Math.max(0, Math.min(1, ((px - x1) * dx + (py - y1) * dy) / lenSq));
-  return Math.hypot(px - (x1 + t * dx), py - (y1 + t * dy));
-}
-
-function findHitRouteOnMap(mx, my) {
-  let bestRouteId = null;
-  let bestDist = 8.0; // pixel tolerance for clicking/hovering a route line or stop dot
-  Object.values(BUS_ROUTES).forEach(rt => {
-    if (rt.id === "WALK" || !rt.stops || rt.stops.length < 2) return;
-    for (let i = 0; i < rt.stops.length - 1; i++) {
-      const p1 = project(rt.stops[i].lng, rt.stops[i].lat);
-      const p2 = project(rt.stops[i + 1].lng, rt.stops[i + 1].lat);
-      const d = distPointToSeg(mx, my, p1.x, p1.y, p2.x, p2.y);
-      if (d < bestDist) {
-        bestDist = d;
-        bestRouteId = rt.id;
-      }
-    }
-  });
-  return bestRouteId;
-}
-
-canvas.addEventListener("mousemove", e => {
-  if (cam.dragging) return;
-  const rect = canvas.getBoundingClientRect();
-  const mx = e.clientX - rect.left;
-  const my = e.clientY - rect.top;
-  let overInteractive = false;
-  for (let i = 0; i < visibleRows.length; i++) {
-    const p = project(visibleRows[i].lng, visibleRows[i].lat);
-    if (Math.hypot(p.x - mx, p.y - my) < 12) { overInteractive = true; break; }
-  }
-  if (!overInteractive && findHitRouteOnMap(mx, my)) overInteractive = true;
-  canvas.style.cursor = overInteractive ? "pointer" : "grab";
-});
-
-window.addEventListener("mouseup", e => {
-  if (cam.dragging && !cam.moved && e.target === canvas) {
-    const rect = canvas.getBoundingClientRect();
-    const mx = e.clientX - rect.left;
-    const my = e.clientY - rect.top;
-    let hit = null;
-    let bestPx = 12;
-    visibleRows.forEach(it => {
-      const p = project(it.lng, it.lat);
-      const d = Math.hypot(p.x - mx, p.y - my);
-      if (d < bestPx) { bestPx = d; hit = it; }
-    });
-    if (hit) {
-      state.selectedId = hit.id;
-      state.activeRoute = null;
-      renderLegend();
-      renderTableOnly();
-      triggerMapHighlightPulse(hit);
-      const rowEl = document.getElementById("row-" + hit.id);
-      if (rowEl) rowEl.scrollIntoView({ behavior: "smooth", block: "nearest" });
-    } else {
-      const hitRouteId = findHitRouteOnMap(mx, my);
-      if (hitRouteId) {
-        state.activeRoute = (state.activeRoute === hitRouteId) ? null : hitRouteId;
-        const lp = document.getElementById("legendPanel");
-        if (lp && lp.classList.contains("is-collapsed") && state.activeRoute) {
-          lp.classList.remove("is-collapsed");
-          const lbl = document.getElementById("legendBtnLabel");
-          if (lbl) lbl.textContent = "隐藏路线";
-        }
-        renderLegend();
-        drawMap();
-        if (state.activeRoute) {
-          const legItem = document.getElementById("legend-rt-" + state.activeRoute);
-          if (legItem) legItem.scrollIntoView({ behavior: "smooth", block: "nearest" });
-        }
-      } else if (state.activeRoute) {
-        state.activeRoute = null;
-        renderLegend();
-        drawMap();
-      }
-    }
-  }
-  cam.dragging = false;
-});
-
-function zoomMapAroundPoint(mx, my, newScale) {
-  const before = unproject(mx, my);
-  cam.scale = Math.max(1800, Math.min(32000, newScale));
-  const after = unproject(mx, my);
-  cam.centerLng += before.lng - after.lng;
-  cam.centerLat += before.lat - after.lat;
-  drawMap();
-}
-
-const canvasWrapEl = document.getElementById("canvasWrap");
-
-// Intercept ALL wheel & trackpad pinch-zoom (ctrlKey=true) inside map so ONLY the map zooms, never the webpage!
-canvasWrapEl.addEventListener("wheel", e => {
-  e.preventDefault();
-  e.stopPropagation();
-  const rect = canvas.getBoundingClientRect();
-  const mx = e.clientX - rect.left;
-  const my = e.clientY - rect.top;
-  const factor = e.ctrlKey
-    ? Math.exp(-e.deltaY * 0.018)
-    : Math.exp(-Math.max(-60, Math.min(60, e.deltaY)) * 0.0048);
-  zoomMapAroundPoint(mx, my, cam.scale * factor);
-}, { passive: false });
-
-// Intercept Safari / WebKit macOS trackpad pinch gestures (gesturestart/gesturechange/gestureend) inside map!
-{
-  let gestureStartScale = cam.scale;
-  canvasWrapEl.addEventListener("gesturestart", e => {
-    e.preventDefault();
-    e.stopPropagation();
-    gestureStartScale = cam.scale;
-  }, { passive: false });
-
-  canvasWrapEl.addEventListener("gesturechange", e => {
-    e.preventDefault();
-    e.stopPropagation();
-    const rect = canvas.getBoundingClientRect();
-    const mx = (e.clientX || (rect.left + rect.width / 2)) - rect.left;
-    const my = (e.clientY || (rect.top + rect.height / 2)) - rect.top;
-    zoomMapAroundPoint(mx, my, gestureStartScale * (e.scale || 1));
-  }, { passive: false });
-
-  canvasWrapEl.addEventListener("gestureend", e => {
-    e.preventDefault();
-    e.stopPropagation();
-  }, { passive: false });
-}
-
-// Intercept 1-finger pan & 2-finger pinch on touchscreens inside map so webpage never scales!
-{
-  let touchDist = 0;
-  let touchStartScale = 1;
-  let touchLastX = 0, touchLastY = 0;
-  canvas.addEventListener("touchstart", e => {
-    if (e.touches.length === 1) {
-      touchLastX = e.touches[0].clientX;
-      touchLastY = e.touches[0].clientY;
-    } else if (e.touches.length === 2) {
-      e.preventDefault();
-      touchDist = Math.hypot(
-        e.touches[0].clientX - e.touches[1].clientX,
-        e.touches[0].clientY - e.touches[1].clientY
-      );
-      touchStartScale = cam.scale;
-    }
-  }, { passive: false });
-
-  canvas.addEventListener("touchmove", e => {
-    e.preventDefault();
-    if (e.touches.length === 1) {
-      const dx = e.touches[0].clientX - touchLastX;
-      const dy = e.touches[0].clientY - touchLastY;
-      const cosLat = Math.cos(22.28 * Math.PI / 180);
-      cam.centerLng -= dx / (cam.scale * cosLat);
-      cam.centerLat += dy / cam.scale;
-      touchLastX = e.touches[0].clientX;
-      touchLastY = e.touches[0].clientY;
-      drawMap();
-    } else if (e.touches.length === 2 && touchDist > 0) {
-      const rect = canvas.getBoundingClientRect();
-      const midX = (e.touches[0].clientX + e.touches[1].clientX) / 2 - rect.left;
-      const midY = (e.touches[0].clientY + e.touches[1].clientY) / 2 - rect.top;
-      const curDist = Math.hypot(
-        e.touches[0].clientX - e.touches[1].clientX,
-        e.touches[0].clientY - e.touches[1].clientY
-      );
-      zoomMapAroundPoint(midX, midY, touchStartScale * (curDist / touchDist));
-    }
-  }, { passive: false });
-}
-
 // ==================== 6. 渲染图例、双方案筛选器与表格 ====================
 function renderLegend() {
   const box = document.getElementById("routeLegendList");
@@ -6411,6 +6510,14 @@ function toggleRoute(rid) {
   state.activeRoute = (state.activeRoute === rid) ? null : rid;
   renderLegend();
   drawMap();
+  if (state.activeRoute && tab2Map) {
+    const rStops = getRouteRealStops(state.activeRoute);
+    if (rStops.length) {
+      const pts = rStops.map(s => [s.lat, s.lng]);
+      pts.push([SCHOOL_COORD.lat, SCHOOL_COORD.lng]);
+      tab2Map.flyToBounds(L.latLngBounds(pts), { padding: [28, 28], maxZoom: 15.6, duration: 0.5 });
+    }
+  }
 }
 
 function resetFilterStateForMode() {
