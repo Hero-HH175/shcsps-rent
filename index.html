@@ -3,7 +3,7 @@
 <head>
 <meta charset="UTF-8" />
 <meta name="viewport" content="width=device-width, initial-scale=1.0, minimum-scale=0.15, maximum-scale=5.0, user-scalable=yes" />
-<title>嘉诺撒圣心私立部 · 1.校车地铁楼盘图 ⇄ 2.严选房源总表 ⇄ 3.小四早间作息指南（V26.0 复选筛选版）</title>
+<title>嘉诺撒圣心私立部 · 1.校车地铁楼盘图 ⇄ 2.严选房源总表 ⇄ 3.小四早间作息指南（V27.0 奥运全梯队版）</title>
 <style>
   :root {
     --bg: #f1f5f9;
@@ -2252,7 +2252,7 @@ window.__SUPABASE_CONFIG__ = {
     <div class="hero-top-line">
       <h1>嘉诺撒圣心学校私立部（坚道34号）· 校车地铁楼盘图 &amp; 多人协同选房 &amp; 早间作息指南</h1>
       <div class="hero-right-group">
-        <span class="hero-badge">V26.0 书签三页版 · 表头多选复选筛选 · 实时价格核验列</span>
+        <span class="hero-badge">V27.0 书签三页版 · 奥运全梯队严选入库 · 表头复选筛选</span>
         <button type="button" class="cloud-mini-btn" style="background:rgba(16,185,129,0.32);border-color:rgba(110,231,183,0.6);" onclick="refreshListingsFeed(true)" title="同步全网最新上下架状态与租金变动">🔄 刷新房源</button>
         <span class="cloud-pill">
           <span class="cloud-dot syncing" id="cloudDot"></span>
@@ -2336,9 +2336,9 @@ window.__SUPABASE_CONFIG__ = {
         <div class="sg-card" data-sm="olympic" onclick="toggleSchemeCardFilter('olympic')">
           <div class="sg-head">
             <span>方案五 · 奥运地铁</span>
-            <span class="sg-tag sc-olympic" id="cnt-olympic">≤3.3万·有佣</span>
+            <span class="sg-tag sc-olympic" id="cnt-olympic">$20k–32k</span>
           </div>
-          <div class="sg-desc">九龙<strong>奥运站会所正3房</strong> · 1站2分九龙站 + 菲佣送2站5分香港站接校车</div>
+          <div class="sg-desc">奥运双泳池梗厨 <strong>2房($20k–$28.5k) &amp; 3房($23k–$32k)</strong> · 1站九龙高铁 + 5分香港站接校车</div>
         </div>
         <div class="sg-card sg-agent" data-sm="agent" onclick="toggleSchemeCardFilter('agent')">
           <div class="sg-head">
@@ -4490,6 +4490,139 @@ const UNIFIED_LISTINGS = [
     wkMins: 36, wkDesc: "接驳杏花邨/柴湾港铁→北角渣华道跨境巴士站",
     portal: "中原地产", agency: "中原实盘 DRH783", url: "https://hk.centanet.com/findproperty/detail/%E6%B5%B7%E5%BE%B7%E5%9C%92_DRH783",
     schemes: ["schoolOnly"], defaultStarred: false
+  },
+  // --- D. V27.0 新增：方案五「奥运站双泳池会所+独立梗厨」2房与3房全梯队严选 Top 11（12-27 实时核验） ---
+  {
+    id: "u-SYF892", starKey: "https://hk.centanet.com/findproperty/detail/%e6%b5%b7%e6%a1%83%e7%81%a3_syf892",
+    name: "海桃湾 1座 D室（🥇奥运2房第1名·C口1分钟·18年505呎大2房！）", zone: "九龙奥运站", addr: "奥运樱桃街38号（南丰18年半新·紧贴奥运站C口与奥海城二期）",
+    lng: 114.16136, lat: 22.31829, routeId: "R06_CH", stopName: "奥运站→香港站接⑥车$1,120校车", mtrWalk: 1,
+    rooms: "正2房+梗厨(露台)", helperType: "505呎阔厅两房梗厨（室内外双泳池会所）", size: 505, age: 18, rent: 27000, busFee: 1120, schoolMins: 18,
+    tier: "S", badge: "🥇奥运2房冠军·地铁1分钟", rank: 1,
+    auditType: "OK", auditBadge: "✅ 12-27实价一致", auditNote: "中原SYF892实时在租$27,000（@$53/呎）",
+    schoolDesc: "<strong>下楼1–2分钟进奥运站C口→东涌线5分香港站→接7:18⑥车校车($1,120·门到校仅约18分！)</strong>",
+    wkMins: 9, wkDesc: "<span class='commute-fast'>9分到西九龙高铁(全场最快！)</span>：下楼1分进奥运站→1站九龙站+圆方跨境巴",
+    portal: "中原地产", agency: "中原钥匙盘 SYF892", url: "https://hk.centanet.com/findproperty/detail/%E6%B5%B7%E6%A1%83%E7%81%A3_SYF892",
+    schemes: ["olympic"], defaultStarred: false
+  },
+  {
+    id: "u-SWI772", starKey: "https://hk.centanet.com/findproperty/detail/%e5%90%9b%e5%8c%af%e6%b8%af_swi772",
+    name: "君汇港 5座（🥈奥运2房第2名·新鸿基20年474呎仅$24.5k！）", zone: "九龙奥运站", addr: "奥运深旺道8号（新鸿基+港铁五星双泳池会所·天桥连B口）",
+    lng: 114.15920, lat: 22.32040, routeId: "R06_CH", stopName: "奥运站→香港站接⑥车$1,120校车", mtrWalk: 5,
+    rooms: "正2房+梗厨", helperType: "474呎新鸿基两房梗厨（五星双泳池会所）", size: 474, age: 20, rent: 24500, busFee: 1120, schoolMins: 21,
+    tier: "S", badge: "🥈新鸿基双泳池仅$24.5k!", rank: 2,
+    auditType: "OK", auditBadge: "✅ 12-27实价一致", auditNote: "中原SWI772实时在租$24,500（@$52/呎，比尚翘峰省$4.5k/月）",
+    schoolDesc: "<strong>有盖天桥5分进奥运站B口→东涌线5分香港站→接$1,120校车（约21分）</strong>",
+    wkMins: 12, wkDesc: "<span class='commute-fast'>12分到西九龙高铁</span>：奥运站1站九龙站 + 圆方1楼跨境巴",
+    portal: "中原地产", agency: "中原钥匙盘 SWI772", url: "https://hk.centanet.com/findproperty/detail/%E5%90%9B%E5%8C%AF%E6%B8%AF_SWI772",
+    schemes: ["olympic"], defaultStarred: false
+  },
+  {
+    id: "u-SWJ260", starKey: "https://hk.centanet.com/findproperty/detail/%e5%90%9b%e5%8c%af%e6%b8%af_swj260",
+    name: "君汇港 6座中层（🥈新鸿基20年·482呎中层2房梗厨$25k）", zone: "九龙奥运站", addr: "奥运深旺道8号（新鸿基双泳池会所·全天桥通奥海城）",
+    lng: 114.15945, lat: 22.32065, routeId: "R06_CH", stopName: "奥运站→香港站接⑥车$1,120校车", mtrWalk: 5,
+    rooms: "正2房+梗厨", helperType: "482呎中层两房梗厨（新鸿基五星会所）", size: 482, age: 20, rent: 25000, busFee: 1120, schoolMins: 21,
+    tier: "S", badge: "🥈新鸿基中层482呎$25k", rank: 3,
+    auditType: "OK", auditBadge: "✅ 12-27实价一致", auditNote: "中原SWJ260实时在租$25,000（@$52/呎）",
+    schoolDesc: "<strong>天桥5分进奥运站→东涌线5分香港站→接$1,120官方校车</strong>",
+    wkMins: 12, wkDesc: "<span class='commute-fast'>12分到西九龙高铁</span>：奥运站1站九龙站",
+    portal: "中原地产", agency: "中原实盘 SWJ260", url: "https://hk.centanet.com/findproperty/detail/%E5%90%9B%E5%8C%AF%E6%B8%AF_SWJ260",
+    schemes: ["olympic"], defaultStarred: false
+  },
+  {
+    id: "u-SVR897", starKey: "https://hk.centanet.com/findproperty/detail/%e6%9f%8f%e6%99%af%e7%81%a3_svr897",
+    name: "柏景湾 1期 10座高层F室（🥉奥运2房第3名·奥海城2期正上盖！）", zone: "九龙奥运站", addr: "奥运海庭道18号（下电梯即奥海城二期与奥运站D口·零淋雨）",
+    lng: 114.16180, lat: 22.31760, routeId: "R06_CH", stopName: "奥运站→香港站接⑥车$1,120校车", mtrWalk: 3,
+    rooms: "正2房+梗厨", helperType: "466呎高层开扬两房梗厨（巨型园林双泳池）", size: 466, age: 25, rent: 25000, busFee: 1120, schoolMins: 19,
+    tier: "S", badge: "🥉奥海城正上盖高层$25k", rank: 4,
+    auditType: "OK", auditBadge: "✅ 12-27实价一致", auditNote: "中原SVR897实时在租$25,000（@$54/呎）",
+    schoolDesc: "<strong>电梯直落奥海城与奥运站D口(3分)→5分香港站→接$1,120校车（全程19分！）</strong>",
+    wkMins: 10, wkDesc: "<span class='commute-fast'>10分到西九龙高铁</span>：正上盖1站2分达九龙站",
+    portal: "中原地产", agency: "中原实盘 SVR897", url: "https://hk.centanet.com/findproperty/detail/%E6%9F%8F%E6%99%AF%E7%81%A3_SVR897",
+    schemes: ["olympic"], defaultStarred: false
+  },
+  {
+    id: "u-SVQ314", starKey: "https://hk.centanet.com/findproperty/detail/%e6%9f%8f%e6%99%af%e7%81%a3_svq314",
+    name: "帝柏海湾 3座低层G室（奥海城2期正上盖·469呎2房梗厨）", zone: "九龙奥运站", addr: "奥运海庭道18号（信和旗舰上盖屋苑·双泳池会所）",
+    lng: 114.16260, lat: 22.31735, routeId: "R06_CH", stopName: "奥运站→香港站接⑥车$1,120校车", mtrWalk: 3,
+    rooms: "正2房+梗厨", helperType: "469呎正上盖两房梗厨（双泳池会所）", size: 469, age: 25, rent: 26500, busFee: 1120, schoolMins: 19,
+    tier: "A", badge: "奥海城正上盖·零日晒雨淋", rank: 8,
+    auditType: "OK", auditBadge: "✅ 12-27实价一致", auditNote: "中原SVQ314实时在租$26,500（@$57/呎）",
+    schoolDesc: "<strong>电梯下楼即奥海城与奥运站D口→5分香港站接$1,120校车</strong>",
+    wkMins: 10, wkDesc: "<span class='commute-fast'>10分到西九龙高铁</span>：1站直达九龙站",
+    portal: "中原地产", agency: "中原实盘 SVQ314", url: "https://hk.centanet.com/findproperty/detail/%E6%9F%8F%E6%99%AF%E7%81%A3_SVQ314",
+    schemes: ["olympic"], defaultStarred: false
+  },
+  {
+    id: "u-SUG057", starKey: "https://hk.centanet.com/findproperty/detail/%e7%b6%ad%e6%b8%af%e7%81%a3_sug057",
+    name: "维港湾 8座（奥运三宝·冷气天桥5分直通地铁·464呎2房）", zone: "九龙奥运站", addr: "奥运海辉道11号（室内恒温+室外园林双泳池大屋苑）",
+    lng: 114.15750, lat: 22.31895, routeId: "R06_CH", stopName: "奥运站→香港站接⑥车$1,120校车", mtrWalk: 5,
+    rooms: "正2房+梗厨", helperType: "464呎实用两房梗厨（双泳池旗舰会所）", size: 464, age: 26, rent: 26500, busFee: 1120, schoolMins: 21,
+    tier: "A", badge: "奥运三宝·冷气天桥5分", rank: 9,
+    auditType: "OK", auditBadge: "✅ 12-27实价一致", auditNote: "中原SUG057实时在租$26,500（@$57/呎）",
+    schoolDesc: "<strong>全冷气天桥5分进奥运站B口→5分香港站→接$1,120校车</strong>",
+    wkMins: 11, wkDesc: "<span class='commute-fast'>11分到西九龙高铁</span>：奥运站1站九龙站",
+    portal: "中原地产", agency: "中原实盘 SUG057", url: "https://hk.centanet.com/findproperty/detail/%E7%B6%AD%E6%B8%AF%E7%81%A3_SUG057",
+    schemes: ["olympic"], defaultStarred: false
+  },
+  {
+    id: "u-SYA959", starKey: "https://hk.centanet.com/findproperty/detail/%e6%b5%aa%e6%be%84%e7%81%a3_sya959",
+    name: "浪澄湾 6座 E室（奥运大空间海景王·恒隆547呎长梗厨大2房！）", zone: "九龙奥运站", addr: "奥运海辉道8号（恒隆一线维港海景度假双泳池·设穿梭巴）",
+    lng: 114.15490, lat: 22.31720, routeId: "R06_CH", stopName: "奥运站→香港站接⑥车$1,120校车", mtrWalk: 8,
+    rooms: "大2房+长梗厨", helperType: "547呎阔绰两房梗厨（比上盖2房大80呎！）", size: 547, age: 22, rent: 27000, busFee: 1120, schoolMins: 23,
+    tier: "S", badge: "547呎一线海景大2房$27k", rank: 5,
+    auditType: "OK", auditBadge: "✅ 12-27实价一致", auditNote: "中原SYA959实时在租$27,000（仅@$49/呎！）",
+    schoolDesc: "<strong>穿梭巴3分/天桥8分进奥运站→5分香港站→接$1,120校车</strong>",
+    wkMins: 13, wkDesc: "<span class='commute-fast'>13分到西九龙高铁</span>：打车5分钟或1站九龙站",
+    portal: "中原地产", agency: "中原钥匙盘 SYA959", url: "https://hk.centanet.com/findproperty/detail/%E6%B5%AA%E6%BE%84%E7%81%A3_SYA959",
+    schemes: ["olympic"], defaultStarred: false
+  },
+  {
+    id: "u-SYB218", starKey: "https://hk.centanet.com/findproperty/detail/%e6%b5%aa%e6%be%84%e7%81%a3_syb218",
+    name: "浪澄湾 3座高层 D室（恒隆549呎高层海景大2房梗厨）", zone: "九龙奥运站", addr: "奥运海辉道8号（高层开扬海景·恒隆双泳池会所）",
+    lng: 114.15520, lat: 22.31755, routeId: "R06_CH", stopName: "奥运站→香港站接⑥车$1,120校车", mtrWalk: 8,
+    rooms: "大2房+长梗厨", helperType: "549呎高层阔厅两房梗厨", size: 549, age: 22, rent: 28500, busFee: 1120, schoolMins: 23,
+    tier: "A", badge: "高层海景549呎大2房", rank: 10,
+    auditType: "OK", auditBadge: "✅ 12-27实价一致", auditNote: "中原SYB218实时在租$28,500（@$52/呎）",
+    schoolDesc: "<strong>穿梭巴3分/天桥8分进奥运站→5分香港站接$1,120校车</strong>",
+    wkMins: 13, wkDesc: "<span class='commute-fast'>13分到西九龙高铁</span>：打车5分钟直达西九龙站",
+    portal: "中原地产", agency: "中原钥匙盘 SYB218", url: "https://hk.centanet.com/findproperty/detail/%E6%B5%AA%E6%BE%84%E7%81%A3_SYB218",
+    schemes: ["olympic"], defaultStarred: false
+  },
+  {
+    id: "u-SWE275", starKey: "https://hk.centanet.com/findproperty/detail/%e6%b8%af%e7%81%a3%e8%b1%aa%e5%ba%ad_swe275",
+    name: "港湾豪庭 2期 8座高层B室（极致省钱2房·双会所商场仅$20k！）", zone: "九龙奥运站", addr: "大角咀福利街8号（恒基10座双层泳池会所+自带商场；另7座SWE194仅$18k）",
+    lng: 114.16105, lat: 22.32410, routeId: "R06_CH", stopName: "奥运站→香港站接⑥车$1,120校车", mtrWalk: 9,
+    rooms: "正2房+梗厨", helperType: "436呎高层两房梗厨（全区最低门槛！）", size: 436, age: 23, rent: 20000, busFee: 1120, schoolMins: 25,
+    tier: "A", badge: "全场最低$20k高层会所2房!", rank: 6,
+    auditType: "OK", auditBadge: "✅ 12-27实价一致", auditNote: "中原SWE275实时$20,000(@$46/呎)；另有7座440呎SWE194仅$18,000",
+    schoolDesc: "<strong>天桥步9–10分(或小巴3分)进奥运站→5分香港站→接$1,120校车</strong>",
+    wkMins: 14, wkDesc: "<span class='commute-fast'>14分到西九龙高铁</span>：奥运/南昌站1站直达九龙/柯士甸站",
+    portal: "中原地产", agency: "中原实盘 SWE275", url: "https://hk.centanet.com/findproperty/detail/%E6%B8%AF%E7%81%A3%E8%B1%AA%E5%BA%AD_SWE275",
+    schemes: ["olympic"], defaultStarred: false
+  },
+  {
+    id: "u-SVQ247", starKey: "https://hk.centanet.com/findproperty/detail/%e6%b8%af%e7%81%a3%e8%b1%aa%e5%ba%ad_svq247",
+    name: "港湾豪庭 1期 3座低层G室（3万内唯一双卫3房1套·534呎钥匙盘！）", zone: "九龙奥运站", addr: "大角咀福利街8号（罕有主卧独立套卫+双层泳池会所）",
+    lng: 114.16000, lat: 22.32466, routeId: "R06_CH", stopName: "奥运站→香港站接⑥车$1,120校车", mtrWalk: 9,
+    rooms: "3房1套(双卫)+梗厨", helperType: "独立有窗第3房住菲佣 + 主雇分卫双厕！", size: 534, age: 24, rent: 28500, busFee: 1120, schoolMins: 25,
+    tier: "B3", badge: "2.85万双卫3房1套神则！", rank: 6,
+    auditType: "OK", auditBadge: "✅ 12-27实价一致", auditNote: "中原SVQ247实时在租$28,500（@$53/呎，3万内罕见双卫3房套）",
+    schoolDesc: "<strong>天桥9分进奥运站→东涌线5分香港站→接$1,120校车</strong>",
+    wkMins: 14, wkDesc: "<span class='commute-fast'>14分到西九龙高铁</span>：1站直达九龙/柯士甸站",
+    portal: "中原地产", agency: "中原钥匙盘 SVQ247", url: "https://hk.centanet.com/findproperty/detail/%E6%B8%AF%E7%81%A3%E8%B1%AA%E5%BA%AD_SVQ247",
+    schemes: ["olympic", "helper"], defaultStarred: false
+  },
+  {
+    id: "u-SWK423", starKey: "https://hk.centanet.com/findproperty/detail/%e5%90%9b%e5%8c%af%e6%b8%af_swk423",
+    name: "君汇港 6座 C室（新鸿基20年·541呎紧凑正3房梗厨）", zone: "九龙奥运站", addr: "奥运深旺道8号（新鸿基五星双泳池会所·天桥5分进B口）",
+    lng: 114.15935, lat: 22.32120, routeId: "R06_CH", stopName: "奥运站→香港站接⑥车$1,120校车", mtrWalk: 5,
+    rooms: "正3房+梗厨", helperType: "独立有窗第3房住菲佣（新鸿基20年品质）", size: 541, age: 20, rent: 32000, busFee: 1120, schoolMins: 21,
+    tier: "B3", badge: "新鸿基20年正3房·试谈$30.5k", rank: 9,
+    auditType: "OK", auditBadge: "✅ 12-27实价一致", auditNote: "中原SWK423实时在租$32,000（@$59/呎）",
+    schoolDesc: "<strong>天桥5分进奥运站→东涌线5分香港站→接$1,120官方校车</strong>",
+    wkMins: 12, wkDesc: "<span class='commute-fast'>12分到西九龙高铁</span>：奥运站1站九龙站",
+    portal: "中原地产", agency: "中原实盘 SWK423", url: "https://hk.centanet.com/findproperty/detail/%E5%90%9B%E5%8C%AF%E6%B8%AF_SWK423",
+    schemes: ["olympic", "helper"], defaultStarred: false
   }
 ];
 
@@ -4500,7 +4633,7 @@ function getActivePool() {
 // ==================== 4. 状态管理 + 永久防丢收藏 + Supabase 多人实时云协同引擎 ====================
 const APP_ID = "shcsps-rent";
 const SHARED_NS_PREFIX = "shcsps_rent::";
-const SCHEMA_VER = 26;
+const SCHEMA_VER = 27;
 const CLOUD_PASS_KEY = `collab_pass_${APP_ID}_v1`; // NEVER bump _v1 so saved login persists across updates
 const CLOUD_VIEW_KEY = `collab_view_${APP_ID}_v1`;
 const CLOUD_ROWS_CACHE_KEY = `collab_rows_cache_${APP_ID}_v1`; // NEVER bump _v1 so offline cache persists
@@ -5149,7 +5282,7 @@ function updateTabCounts() {
     const el = document.getElementById("cnt-" + sm);
     if (!el) return;
     const cnt = activeItems.filter(it => (it.schemes || []).includes(sm)).length;
-    const labelPrefix = sm === "agent" ? "紫底区分" : (["dual", "schoolOnly"].includes(sm) ? "≤3万" : "≤3.3万");
+    const labelPrefix = sm === "agent" ? "紫底区分" : (sm === "olympic" ? "$20k–32k" : (["dual", "schoolOnly"].includes(sm) ? "≤3万" : "≤3.3万"));
     el.textContent = `${labelPrefix} · ${cnt}套`;
   });
 }
