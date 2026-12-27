@@ -3,7 +3,7 @@
 <head>
 <meta charset="UTF-8" />
 <meta name="viewport" content="width=device-width, initial-scale=1.0, minimum-scale=0.15, maximum-scale=5.0, user-scalable=yes" />
-<title>嘉诺撒圣心私立部 · 1.校车地铁楼盘图 ⇄ 2.严选房源总表 ⇄ 3.小四早间作息指南（V32.0 小区优选浮窗地图版）</title>
+<title>嘉诺撒圣心私立部 · 1.校车地铁楼盘图 ⇄ 2.严选房源总表 ⇄ 3.小四早间作息指南（V34.0 高亮星标与全屏地图版）</title>
 <script src="leaflet_bundle.js?v=30.0"></script>
 <style>
   :root {
@@ -318,6 +318,87 @@
   .map-section.is-collapsed .canvas-wrap,
   .map-section.is-collapsed .map-resize-bar {
     display: none;
+  }
+
+  /* Full-Page Fullscreen Map Mode for Tab 2 */
+  .map-section.is-fullscreen {
+    position: fixed !important;
+    inset: 0 !important;
+    width: 100vw !important;
+    height: 100vh !important;
+    z-index: 9500 !important;
+    margin: 0 !important;
+    border-radius: 0 !important;
+    border: none !important;
+    padding: 8px 12px 12px !important;
+    background: #ffffff !important;
+    display: flex !important;
+    flex-direction: column !important;
+    box-sizing: border-box !important;
+    box-shadow: 0 12px 40px rgba(15, 23, 42, 0.35) !important;
+  }
+
+  .map-section.is-fullscreen .map-header {
+    flex-shrink: 0;
+    margin-bottom: 6px;
+  }
+
+  .map-section.is-fullscreen #mapToggleBtn,
+  .map-section.is-fullscreen #resetMapRatioBtn,
+  .map-section.is-fullscreen .map-resize-right,
+  .map-section.is-fullscreen .map-resize-bar,
+  .map-section.is-fullscreen .map-corner-arc {
+    display: none !important;
+  }
+
+  .map-section.is-fullscreen .map-resize-frame {
+    flex: 1 1 auto !important;
+    min-height: 0 !important;
+    display: flex !important;
+    flex-direction: column !important;
+    width: 100% !important;
+  }
+
+  .map-section.is-fullscreen .canvas-wrap {
+    flex: 1 1 auto !important;
+    width: 100% !important;
+    height: 100% !important;
+    min-height: 0 !important;
+    border-radius: 9px !important;
+  }
+
+  /* Crisp Map-Corner Fullscreen Icon Button (Aligned right below Leaflet +/- control) */
+  .t2-fs-corner-btn {
+    position: absolute;
+    top: 78px;
+    right: 10px;
+    z-index: 678;
+    width: 30px;
+    height: 30px;
+    border-radius: 4px;
+    border: 2px solid rgba(0, 0, 0, 0.2);
+    background-clip: padding-box;
+    background-color: #ffffff;
+    color: #1e293b;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    cursor: pointer;
+    padding: 0;
+    box-shadow: 0 1px 5px rgba(0, 0, 0, 0.18);
+    transition: background-color 0.14s, color 0.14s, transform 0.12s;
+  }
+
+  .t2-fs-corner-btn:hover {
+    background-color: #eff6ff;
+    color: #1d4ed8;
+    transform: scale(1.06);
+  }
+
+  .map-section.is-fullscreen .t2-fs-corner-btn {
+    background-color: #1d4ed8;
+    color: #ffffff;
+    border-color: #1e40af;
   }
 
   .map-header {
@@ -2597,7 +2678,7 @@ window.__SUPABASE_CONFIG__ = {
     <div class="hero-top-line">
       <h1>嘉诺撒圣心学校私立部（坚道34号）· 校车地铁楼盘图 &amp; 多人协同选房 &amp; 早间作息指南</h1>
       <div class="hero-right-group">
-        <span class="hero-badge">V32.0 书签三页版 · 小区最高性价比浮窗 · 相邻校车强撞色 · 方案框单选</span>
+        <span class="hero-badge">V34.0 书签三页版 · 地图整页全屏 · 双层高亮五角星 · 小区优选浮窗</span>
         <button type="button" class="cloud-mini-btn" style="background:rgba(16,185,129,0.32);border-color:rgba(110,231,183,0.6);" onclick="refreshListingsFeed(true)" title="同步全网最新上下架状态与租金变动">🔄 刷新房源</button>
         <span class="cloud-pill">
           <span class="cloud-dot syncing" id="cloudDot"></span>
@@ -2732,7 +2813,8 @@ window.__SUPABASE_CONFIG__ = {
             <button class="ctrl-btn" onclick="zoomBy(0.77)">－</button>
             <button class="ctrl-btn" onclick="clearRouteFilter()">全部线</button>
             <button class="ctrl-btn" id="t2TopMtrBtn" onclick="toggleTab2Mtr(event)" title="显示或隐藏地图上的港铁线路与站点" style="color:#0f766e;border-color:#99f6e4;background:#f0fdfa;">🚇 隐藏地铁</button>
-            <button class="ctrl-btn" onclick="resetMapWindow()" title="恢复默认左右比例与地图高度">重置比例</button>
+            <button class="ctrl-btn" id="resetMapRatioBtn" onclick="resetMapWindow()" title="恢复默认左右比例与地图高度">重置比例</button>
+            <button class="ctrl-btn" id="t2TopFsBtn" onclick="toggleTab2Fullscreen(event)" title="将地图全屏展开占满整个页面（按 Esc 可退出）" style="color:#1d4ed8;border-color:#93c5fd;background:#eff6ff;display:inline-flex;align-items:center;gap:3px;">⛶ 全屏</button>
             <button class="icon-toggle-btn" id="mapToggleBtn" type="button" onclick="toggleMapSection()" title="收起/展开地图">
               <svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><polyline points="5 8 10 13 15 8"></polyline></svg>
               <span id="mapBtnLabel">隐藏地图</span>
@@ -2747,6 +2829,18 @@ window.__SUPABASE_CONFIG__ = {
               <svg id="t2OvlSvg"></svg>
             </div>
             <div class="map-locator-toast" id="mapLocatorToast"></div>
+            <button type="button" class="t2-fs-corner-btn" id="t2FsCornerBtn" onclick="toggleTab2Fullscreen(event)" title="全屏显示地图（占满整个页面，按 Esc 退出）" aria-label="全屏显示地图">
+              <svg id="t2FsCornerSvg" viewBox="0 0 20 20" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round">
+                <polyline points="3 7 3 3 7 3"></polyline>
+                <line x1="3" y1="3" x2="8" y2="8"></line>
+                <polyline points="13 3 17 3 17 7"></polyline>
+                <line x1="17" y1="3" x2="12" y2="8"></line>
+                <polyline points="17 13 17 17 13 17"></polyline>
+                <line x1="17" y1="17" x2="12" y2="12"></line>
+                <polyline points="7 17 3 17 3 13"></polyline>
+                <line x1="3" y1="17" x2="8" y2="12"></line>
+              </svg>
+            </button>
             <div class="t2-style-switch" id="t2StyleSwitch" onclick="event.stopPropagation()">
               <button type="button" class="t2-style-btn active" id="t2StyleRoadBtn" onclick="setTab2MapStyle('road', event)" title="香港地政总署官方中文小区楼座与街道详图（最清晰看清小区与道路）">🏘️ 小区街道图</button>
               <button type="button" class="t2-style-btn" id="t2StyleGrayBtn" onclick="setTab2MapStyle('gray', event)" title="同 Tab1 清爽浅灰底图 + 中文小区街道标注">🗺️ 清爽浅灰图</button>
@@ -2778,7 +2872,7 @@ window.__SUPABASE_CONFIG__ = {
           <div class="legend-grid" id="routeLegendList"></div>
           <div style="margin-top:6px;padding-top:5px;border-top:1px dashed var(--border-strong);font-size:10.8px;color:var(--muted);display:flex;flex-wrap:wrap;gap:4px 10px;">
             <span>🔴 <strong>红底校字：</strong>圣心私立部</span>
-            <span><strong style="color:#2563eb;">★ 彩星：</strong>在租房源(按校车线着色)</span>
+            <span><strong style="color:#e11d48;">★ 亮玫红星：</strong>在租房源</span>
             <span><strong style="color:#d97706;">★ 金星：</strong>自选收藏</span>
             <span><strong style="color:#7c3aed;">★ 紫星：</strong>中介推荐</span>
             <span id="wkLegendLine">◆ <strong>虚线：</strong>西九龙/东涌快轨</span>
@@ -3062,6 +3156,9 @@ function switchTopPageTab(tab) {
   const isMap = tab === "map";
   const isRent = tab === "rent";
   const isSchedule = tab === "schedule";
+  if (!isRent && typeof setTab2Fullscreen === "function") {
+    setTab2Fullscreen(false);
+  }
   const wrap = document.getElementById("docFolderWrap");
   if (wrap) {
     wrap.classList.toggle("mode-rent", isRent);
@@ -3236,7 +3333,7 @@ const BUS_ROUTES = {
     ]
   },
   "R10_ML": {
-    id: "R10_ML", name: "⑩ 西半山线(蒲飞路·宝翠园·干德道)", feeText: "$1,120–1,295/月（注:满20人开）", color: "#65a30d",
+    id: "R10_ML", name: "⑩ 西半山线(蒲飞路·宝翠园·干德道)", feeText: "$1,120–1,295/月（注:满20人开）", color: "#4338ca",
     stops: [
       { name: "蒲飞路翰林轩/学士台", lng: 114.13023, lat: 22.28159 },
       { name: "宝翠园1,3,6座", lng: 114.13267, lat: 22.28474 },
@@ -5910,8 +6007,9 @@ function getRouteRealStops(routeId) {
   }));
 }
 
-function t2StarSvg(fillCol, strokeCol, pxSize, strokeW) {
-  return `<svg viewBox="0 0 24 24" width="${pxSize}" height="${pxSize}" style="display:block;"><path d="M12 2.1l2.95 5.98 6.6.96-4.77 4.65 1.13 6.57L12 17.16l-5.91 3.1 1.13-6.57L2.45 9.04l6.6-.96L12 2.1z" fill="${fillCol}" stroke="${strokeCol}" stroke-width="${strokeW}" stroke-linejoin="round"/></svg>`;
+function t2StarSvg(fillCol, strokeCol, pxSize, strokeW, haloCol = "#ffffff") {
+  const starPath = "M12 2.1l2.95 5.98 6.6.96-4.77 4.65 1.13 6.57L12 17.16l-5.91 3.1 1.13-6.57L2.45 9.04l6.6-.96L12 2.1z";
+  return `<svg viewBox="0 0 24 24" width="${pxSize}" height="${pxSize}" style="display:block;overflow:visible;"><path d="${starPath}" fill="none" stroke="${haloCol}" stroke-width="4.6" stroke-linejoin="round"/><path d="${starPath}" fill="${fillCol}" stroke="${strokeCol}" stroke-width="${strokeW}" stroke-linejoin="round"/></svg>`;
 }
 
 function ensureTab2Map() {
@@ -6429,32 +6527,32 @@ function drawMap() {
     }
   }
 
-  // 4) Draw ALL Visible Properties as Crisp Small Five-Pointed Stars ★ (Selected -> Pulse Gold Star; Starred -> Gold/Purple Star; Others -> Route-Colored Star)
+  // 4) Draw ALL Visible Properties as High-Contrast Double-Halo Five-Pointed Stars ★ (NO green stars! Rose-Red / Gold / Violet + crisp white outer halo!)
   visibleRows.forEach(it => {
     const pos = displayCoords[it.id] || [it.lat, it.lng];
     const isSel = it.id === state.selectedId;
     const starred = isItemStarred(it);
     const isAg = !!it.isAgentRec;
-    const rt = BUS_ROUTES[resolveRouteId(it)] || BUS_ROUTES.R06_CH;
 
-    let fillCol = isAg ? "#9333ea" : rt.color;
-    let strokeCol = "#ffffff";
-    let pxSize = 21;
-    let strokeW = 1.85;
+    // Non-green jewel colors + dark inner rim + bright white outer halo so every ★ pops off green parks, hills & roads!
+    let fillCol = isAg ? "#a855f7" : "#f43f5e";
+    let strokeCol = isAg ? "#3b0764" : "#881337";
+    let pxSize = 22;
+    let strokeW = 1.65;
     let zOff = 600;
 
     if (starred && !isSel) {
       fillCol = isAg ? "#c084fc" : "#facc15";
-      strokeCol = isAg ? "#4c1d95" : "#b91c1c";
-      pxSize = 24;
-      strokeW = 1.9;
+      strokeCol = isAg ? "#3b0764" : "#b91c1c";
+      pxSize = 25;
+      strokeW = 1.75;
       zOff = 950;
     }
     if (isSel) {
       fillCol = "#fde047";
       strokeCol = "#dc2626";
-      pxSize = 30;
-      strokeW = 2.1;
+      pxSize = 31;
+      strokeW = 2.0;
       zOff = 2200;
     }
 
@@ -6624,7 +6722,7 @@ function layoutTab2EstateLabels() {
   const schPt = tab2Map.latLngToContainerPoint([SCHOOL_COORD.lat, SCHOOL_COORD.lng]);
   obstacles.push({ x: schPt.x - 42, y: schPt.y - 16, w: 84, h: 48 });
   obstacles.push({ x: 4, y: H - 38, w: Math.min(W - 8, 295), h: 34 }); // bottom-left style bar
-  obstacles.push({ x: W - 44, y: 6, w: 40, h: 72 }); // top-right zoom +/-
+  obstacles.push({ x: W - 46, y: 6, w: 42, h: 112 }); // top-right zoom +/- and fullscreen icon button
 
   const placedRects = [];
   const dirs = [0, 180, -90, 90, -36, -144, 36, 144, -64, -116, 64, 116];
@@ -6822,6 +6920,58 @@ function toggleFilters() {
   const collapsed = wrap.classList.toggle("is-collapsed");
   document.getElementById("filterBtnLabel").textContent = collapsed ? "展开筛选" : "隐藏筛选";
 }
+
+const T2_FS_ENTER_SVG = `<polyline points="3 7 3 3 7 3"></polyline><line x1="3" y1="3" x2="8" y2="8"></line><polyline points="13 3 17 3 17 7"></polyline><line x1="17" y1="3" x2="12" y2="8"></line><polyline points="17 13 17 17 13 17"></polyline><line x1="17" y1="17" x2="12" y2="12"></line><polyline points="7 17 3 17 3 13"></polyline><line x1="3" y1="17" x2="8" y2="12"></line>`;
+const T2_FS_EXIT_SVG = `<polyline points="8 3 8 8 3 8"></polyline><line x1="3" y1="3" x2="8" y2="8"></line><polyline points="12 3 12 8 17 8"></polyline><line x1="17" y1="3" x2="12" y2="8"></line><polyline points="12 17 12 12 17 12"></polyline><line x1="17" y1="17" x2="12" y2="12"></line><polyline points="8 17 8 12 3 12"></polyline><line x1="3" y1="17" x2="8" y2="12"></line>`;
+
+function setTab2Fullscreen(enable) {
+  const sec = document.getElementById("mapSection");
+  if (!sec) return;
+  const isNowFs = !!enable;
+  if (isNowFs) {
+    sec.classList.remove("is-collapsed");
+    document.getElementById("mapBtnLabel").textContent = "隐藏地图";
+  }
+  sec.classList.toggle("is-fullscreen", isNowFs);
+  document.body.style.overflow = isNowFs ? "hidden" : "";
+
+  const cornerBtn = document.getElementById("t2FsCornerBtn");
+  const cornerSvg = document.getElementById("t2FsCornerSvg");
+  if (cornerSvg) cornerSvg.innerHTML = isNowFs ? T2_FS_EXIT_SVG : T2_FS_ENTER_SVG;
+  if (cornerBtn) cornerBtn.title = isNowFs ? "退出全屏（或按 Esc 键）" : "全屏显示地图（占满整个页面，按 Esc 退出）";
+
+  const topFsBtn = document.getElementById("t2TopFsBtn");
+  if (topFsBtn) {
+    topFsBtn.innerHTML = isNowFs ? "✕ 退出全屏 (Esc)" : "⛶ 全屏";
+    topFsBtn.style.background = isNowFs ? "#dc2626" : "#eff6ff";
+    topFsBtn.style.color = isNowFs ? "#ffffff" : "#1d4ed8";
+    topFsBtn.style.borderColor = isNowFs ? "#b91c1c" : "#93c5fd";
+  }
+
+  const hint = document.getElementById("mapDimHint");
+  if (hint) {
+    hint.textContent = isNowFs ? "（全屏模式 · 按 Esc 或点右上角退出全屏）" : "（可放大看楼座与街道）";
+  }
+
+  resizeCanvas();
+  setTimeout(resizeCanvas, 60);
+}
+
+function toggleTab2Fullscreen(ev) {
+  if (ev) ev.stopPropagation();
+  const sec = document.getElementById("mapSection");
+  if (!sec) return;
+  setTab2Fullscreen(!sec.classList.contains("is-fullscreen"));
+}
+
+window.addEventListener("keydown", e => {
+  if (e.key === "Escape") {
+    const sec = document.getElementById("mapSection");
+    if (sec && sec.classList.contains("is-fullscreen")) {
+      setTab2Fullscreen(false);
+    }
+  }
+});
 
 function toggleMapSection() {
   const sec = document.getElementById("mapSection");
