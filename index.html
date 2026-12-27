@@ -3,8 +3,8 @@
 <head>
 <meta charset="UTF-8" />
 <meta name="viewport" content="width=device-width, initial-scale=1.0, minimum-scale=0.15, maximum-scale=5.0, user-scalable=yes" />
-<title>嘉诺撒圣心私立部 · 1.校车地铁楼盘图 ⇄ 2.严选房源总表 ⇄ 3.小四早间作息指南（V29.0 真实小区道路地图版）</title>
-<script src="leaflet_bundle.js?v=29.0"></script>
+<title>嘉诺撒圣心私立部 · 1.校车地铁楼盘图 ⇄ 2.严选房源总表 ⇄ 3.小四早间作息指南（V30.0 真实小区道路地图版）</title>
+<script src="leaflet_bundle.js?v=30.0"></script>
 <style>
   :root {
     --bg: #f1f5f9;
@@ -391,7 +391,6 @@
     border: 1px solid #cbd5e1;
     background: #eae6dd;
     user-select: none;
-    touch-action: none;
     overscroll-behavior: contain;
   }
 
@@ -2463,7 +2462,7 @@ window.__SUPABASE_CONFIG__ = {
     <div class="hero-top-line">
       <h1>嘉诺撒圣心学校私立部（坚道34号）· 校车地铁楼盘图 &amp; 多人协同选房 &amp; 早间作息指南</h1>
       <div class="hero-right-group">
-        <span class="hero-badge">V29.0 书签三页版 · 真实小区道路地图 · 全星标脉冲定位 · 方案框单选</span>
+        <span class="hero-badge">V30.0 书签三页版 · 真实小区道路地图 · 丝滑滚轮缩放 · 方案框单选</span>
         <button type="button" class="cloud-mini-btn" style="background:rgba(16,185,129,0.32);border-color:rgba(110,231,183,0.6);" onclick="refreshListingsFeed(true)" title="同步全网最新上下架状态与租金变动">🔄 刷新房源</button>
         <span class="cloud-pill">
           <span class="cloud-dot syncing" id="cloudDot"></span>
@@ -5773,15 +5772,20 @@ function ensureTab2Map() {
   tab2Map = L.map(container, {
     zoomControl: false,
     preferCanvas: true,
+    minZoom: 10.5,
+    maxZoom: 19.5,
     zoomSnap: 0,
     zoomDelta: 0.65,
     scrollWheelZoom: false,
+    doubleClickZoom: true,
+    touchZoom: true,
     wheelDebounceTime: 16,
     inertia: true,
     inertiaDeceleration: 2800
   });
   window.tab2LeafletMap = tab2Map;
 
+  L.control.zoom({ position: "topright" }).addTo(tab2Map);
   L.control.scale({ imperial: false, position: "bottomright" }).addTo(tab2Map);
 
   tab2Map.createPane("t2LabelsPane");
@@ -5908,12 +5912,10 @@ function ensureTab2Map() {
 
   tab2Map.setView([22.292, 114.168], 12.6);
 
-  // Re-render bus stop visibility cleanly when crossing detail zoom threshold
-  let lastDetailState = false;
+  // Re-render bus stop visibility & micro-fan hairlines cleanly after zoom settles
+  let t2WheelActive = false;
   tab2Map.on("zoomend", () => {
-    const nowDetail = tab2Map.getZoom() >= 14.25;
-    if (nowDetail !== lastDetailState) {
-      lastDetailState = nowDetail;
+    if (!t2WheelActive) {
       drawMap();
     }
   });
@@ -5927,43 +5929,90 @@ function ensureTab2Map() {
     }
   });
 
-  // 60fps Silky Smooth Wheel & Trackpad Pinch-Zoom around cursor (never zooms webpage!)
-  (function initTab2SmoothWheel() {
-    const el = container;
-    let targetZ = null, anchorPt = null, anchorLL = null, raf = null, unlockTimer = null;
-    function step() {
-      const cur = tab2Map.getZoom();
-      const diff = targetZ - cur;
-      if (Math.abs(diff) < 0.0025) {
-        tab2Map.setZoomAround(anchorPt, targetZ, { animate: false });
-        raf = null; targetZ = null;
-        return;
+  // Instant Zero-Lockup Mouse Wheel & Trackpad Pinch-Zoom around cursor (supports both discrete physical mouse wheels & 120Hz trackpads!)
+  (function initTab2SilkySmoothZoom() {
+    const wrapEl = document.getElementById("canvasWrap") || container;
+    let settleTimer = 0;
+    let lastWheelTs = 0;
+
+    wrapEl.addEventListener("wheel", e => {
+      e.preventDefault();
+      e.stopPropagation();
+      if (tab2Map._animatingZoom || tab2Map._panAnim) {
+        try { tab2Map.stop(); } catch (_) {}
       }
-      tab2Map.setZoomAround(anchorPt, cur + diff * 0.34, { animate: false });
-      raf = requestAnimationFrame(step);
-    }
-    el.addEventListener("wheel", ev => {
-      ev.preventDefault();
-      ev.stopPropagation();
-      let dy = ev.deltaY;
-      if (ev.deltaMode === 1) dy *= 32;
-      else if (ev.deltaMode === 2) dy *= 240;
-      const k = ev.ctrlKey ? 0.0095 : 0.0026;
-      const dz = Math.max(-0.85, Math.min(0.85, -dy * k));
-      if (dz === 0) return;
-      const pt = tab2Map.mouseEventToContainerPoint(ev);
-      if (!anchorPt || pt.distanceTo(anchorPt) > 22) {
-        anchorPt = pt;
-        anchorLL = tab2Map.containerPointToLatLng(pt);
+      tab2Map.invalidateSize({ pan: false });
+
+      const rect = container.getBoundingClientRect();
+      if (!rect.width || !rect.height) return;
+      const px = Math.max(0, Math.min(rect.width, e.clientX - rect.left));
+      const py = Math.max(0, Math.min(rect.height, e.clientY - rect.top));
+      const pt = L.point(px, py);
+
+      const now = performance.now();
+      const dt = now - lastWheelTs;
+      lastWheelTs = now;
+
+      let dy = e.deltaY;
+      if (e.deltaMode === 1) dy *= 40;
+      else if (e.deltaMode === 2) dy *= 240;
+      if (dy === 0) return;
+
+      let dz = 0;
+      if (e.ctrlKey) {
+        // Trackpad two-finger pinch gesture
+        dz = Math.max(-0.75, Math.min(0.75, -dy * 0.018));
+      } else if (e.deltaMode === 1 || Math.abs(dy) >= 50 || dt > 38) {
+        // Physical mouse wheel notch (macOS small accelerated notch or standard 100/120 wheel notch)
+        const mag = Math.max(0.32, Math.min(0.75, Math.abs(dy) * 0.0055));
+        dz = (dy < 0 ? 1 : -1) * mag;
       } else {
-        anchorPt = pt;
+        // High-frequency 60-120Hz trackpad two-finger continuous scroll
+        dz = Math.max(-0.55, Math.min(0.55, -dy * 0.0048));
       }
-      const base = targetZ === null ? tab2Map.getZoom() : targetZ;
-      targetZ = Math.max(10.5, Math.min(19.5, base + dz));
-      if (!raf) raf = requestAnimationFrame(step);
-      clearTimeout(unlockTimer);
-      unlockTimer = setTimeout(() => { anchorPt = null; anchorLL = null; }, 160);
-    }, { passive: false });
+
+      const curZ = tab2Map.getZoom();
+      const nextZ = Math.max(10.5, Math.min(19.5, curZ + dz));
+      t2WheelActive = true;
+      tab2Map.setZoomAround(pt, nextZ, { animate: false });
+
+      clearTimeout(settleTimer);
+      settleTimer = setTimeout(() => {
+        t2WheelActive = false;
+        drawMap();
+      }, 140);
+    }, { capture: true, passive: false });
+
+    // Safari / macOS trackpad gesturestart/gesturechange/gestureend pinch support
+    let gStartZoom = 13;
+    wrapEl.addEventListener("gesturestart", e => {
+      e.preventDefault();
+      e.stopPropagation();
+      if (tab2Map._animatingZoom || tab2Map._panAnim) {
+        try { tab2Map.stop(); } catch (_) {}
+      }
+      gStartZoom = tab2Map.getZoom();
+      t2WheelActive = true;
+    }, { capture: true, passive: false });
+
+    wrapEl.addEventListener("gesturechange", e => {
+      e.preventDefault();
+      e.stopPropagation();
+      const rect = container.getBoundingClientRect();
+      const pt = L.point(
+        (e.clientX || rect.left + rect.width / 2) - rect.left,
+        (e.clientY || rect.top + rect.height / 2) - rect.top
+      );
+      const nz = Math.max(10.5, Math.min(19.5, gStartZoom + Math.log2(e.scale || 1)));
+      tab2Map.setZoomAround(pt, nz, { animate: false });
+    }, { capture: true, passive: false });
+
+    wrapEl.addEventListener("gestureend", e => {
+      e.preventDefault();
+      e.stopPropagation();
+      t2WheelActive = false;
+      drawMap();
+    }, { capture: true, passive: false });
   })();
 
   return tab2Map;
