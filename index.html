@@ -3,7 +3,7 @@
 <head>
 <meta charset="UTF-8" />
 <meta name="viewport" content="width=device-width, initial-scale=1.0, minimum-scale=0.15, maximum-scale=5.0, user-scalable=yes" />
-<title>嘉诺撒圣心私立部 · 1.校车地铁楼盘图 ⇄ 2.严选房源总表 ⇄ 3.小四早间作息指南（V35.0 全屏顶部筛选栏版）</title>
+<title>嘉诺撒圣心私立部 · 1.校车地铁楼盘图 ⇄ 2.严选房源总表 ⇄ 3.小四早间作息指南（V36.0 全屏房源详情顶栏版）</title>
 <script src="leaflet_bundle.js?v=30.0"></script>
 <style>
   :root {
@@ -439,9 +439,88 @@
     border-color: #2563eb;
   }
 
+  /* Fullscreen Top Selected-Property Full Table Strip */
+  .t2-fs-prop-panel {
+    display: none;
+  }
+
+  .map-section.is-fullscreen .t2-fs-prop-panel.open {
+    display: block;
+    flex-shrink: 0;
+    margin-bottom: 6px;
+    background: #ffffff;
+    border: 1.5px solid #93c5fd;
+    border-left: 4px solid #f59e0b;
+    border-radius: 8px;
+    overflow: hidden;
+    box-shadow: 0 3px 12px rgba(15, 23, 42, 0.08);
+  }
+
+  .t2-fs-prop-head {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    flex-wrap: wrap;
+    gap: 6px;
+    padding: 4px 10px;
+    background: linear-gradient(90deg, #fffbeb 0%, #eff6ff 100%);
+    border-bottom: 1px solid #e2e8f0;
+    font-size: 11px;
+  }
+
+  .t2-fs-sib-btn {
+    border: 1px solid #cbd5e1;
+    background: #ffffff;
+    color: #334155;
+    font-size: 10.2px;
+    font-weight: 700;
+    padding: 1.5px 7px;
+    border-radius: 999px;
+    cursor: pointer;
+    transition: all 0.12s;
+  }
+
+  .t2-fs-sib-btn:hover {
+    border-color: #2563eb;
+    color: #1d4ed8;
+  }
+
+  .t2-fs-sib-btn.active {
+    background: #1d4ed8;
+    border-color: #1e40af;
+    color: #ffffff;
+  }
+
+  .t2-fs-row-table {
+    width: 100%;
+    table-layout: fixed;
+    border-collapse: collapse;
+    font-size: 10.6px;
+  }
+
+  .t2-fs-row-table thead th {
+    position: static;
+    background: #f8fafc;
+    color: #475569;
+    font-size: 9.8px;
+    font-weight: 800;
+    padding: 3px 4px;
+    box-shadow: inset 0 -1px 0 #e2e8f0;
+    vertical-align: middle;
+  }
+
+  .t2-fs-row-table tbody tr {
+    background: #ffffff !important;
+  }
+
+  .t2-fs-row-table tbody td {
+    padding: 5px 5px;
+  }
+
   .map-section.is-fullscreen #mapToggleBtn,
   .map-section.is-fullscreen #resetMapRatioBtn,
   .map-section.is-fullscreen #t2StyleSwitch,
+  .map-section.is-fullscreen .map-locator-toast,
   .map-section.is-fullscreen .map-resize-right,
   .map-section.is-fullscreen .map-resize-bar,
   .map-section.is-fullscreen .map-corner-arc {
@@ -2775,7 +2854,7 @@ window.__SUPABASE_CONFIG__ = {
     <div class="hero-top-line">
       <h1>嘉诺撒圣心学校私立部（坚道34号）· 校车地铁楼盘图 &amp; 多人协同选房 &amp; 早间作息指南</h1>
       <div class="hero-right-group">
-        <span class="hero-badge">V35.0 书签三页版 · 全屏顶部筛选栏 · 双层高亮星标 · 小区优选浮窗</span>
+        <span class="hero-badge">V36.0 书签三页版 · 全屏顶栏显示完整房源信息 · 双层高亮星标</span>
         <button type="button" class="cloud-mini-btn" style="background:rgba(16,185,129,0.32);border-color:rgba(110,231,183,0.6);" onclick="refreshListingsFeed(true)" title="同步全网最新上下架状态与租金变动">🔄 刷新房源</button>
         <span class="cloud-pill">
           <span class="cloud-dot syncing" id="cloudDot"></span>
@@ -2943,6 +3022,31 @@ window.__SUPABASE_CONFIG__ = {
             <input type="text" class="t2-fs-search" id="t2FsSearchInput" placeholder="搜小区/街道..." oninput="onFsSearchInput(this.value)" />
             <span id="t2FsCountBadge" style="font-size:11px;font-weight:800;color:#1d4ed8;white-space:nowrap;"></span>
           </div>
+        </div>
+
+        <!-- Fullscreen Selected Property Full Table Row Strip (Displays all table columns right at the top of the map when any property is clicked!) -->
+        <div class="t2-fs-prop-panel" id="t2FsPropRowPanel">
+          <div class="t2-fs-prop-head">
+            <div style="display:flex;align-items:center;flex-wrap:wrap;gap:6px;" id="t2FsPropSibWrap"></div>
+            <button type="button" class="ctrl-btn" onclick="closeFsPropPanel()" title="收起顶部房源详情条">✕ 收起房源详情</button>
+          </div>
+          <table class="t2-fs-row-table">
+            <thead>
+              <tr>
+                <th style="width:3.2%;text-align:center;">藏</th>
+                <th style="width:16.5%;">屋苑 / 地址 / 协同状态与备注</th>
+                <th style="width:7.8%;">所属方案</th>
+                <th style="width:9.6%;">户型·面积·楼龄</th>
+                <th style="width:9.6%;">月租 / 总账</th>
+                <th style="width:10.8%;">价格变动 / 核验</th>
+                <th style="width:9.6%;">菲佣居住安置</th>
+                <th style="width:13.0%;">女儿去圣心(校车/步行)</th>
+                <th style="width:11.2%;">爸爸去西九龙→深圳</th>
+                <th style="width:8.7%;">来源与操作</th>
+              </tr>
+            </thead>
+            <tbody id="t2FsPropRowBody"></tbody>
+          </table>
         </div>
 
         <div class="map-resize-frame" id="mapResizeFrame">
@@ -5995,7 +6099,7 @@ async function runOneClickCloudSetup() {
     window.__SUPABASE_CONFIG__ = { url: urlVal, anonKey: keyVal };
 
     const clone = document.documentElement.cloneNode(true);
-    ["#listingBody", "#tableHead", "#routeLegendList", "#passMsg", "#cfgMsg", "#hkLeafletMap"].forEach(sel => {
+    ["#listingBody", "#tableHead", "#routeLegendList", "#passMsg", "#cfgMsg", "#hkLeafletMap", "#t2FsPropRowBody", "#t2FsPropSibWrap"].forEach(sel => {
       const el = clone.querySelector(sel);
       if (el) el.innerHTML = "";
     });
@@ -6717,12 +6821,17 @@ function drawMap() {
 
     mk.on("click", ev => {
       L.DomEvent.stopPropagation(ev);
+      fsPropPanelOpen = true;
       state.selectedId = it.id;
       state.activeRoute = null;
       renderLegend();
       renderTableOnly();
-      if (tab2Map.getZoom() < 15.6) {
-        tab2Map.flyTo(pos, 16.3, { duration: 0.45 });
+      renderFsSelectedPropPanel();
+      if (tab2Map) {
+        tab2Map.invalidateSize({ pan: false });
+        if (tab2Map.getZoom() < 15.6) {
+          tab2Map.flyTo(pos, 16.3, { duration: 0.45 });
+        }
       }
       triggerMapHighlightPulse(it);
       const rowEl = document.getElementById("row-" + it.id);
@@ -7132,6 +7241,60 @@ function onFsSearchInput(val) {
   renderAll();
 }
 
+let fsPropPanelOpen = false;
+
+function renderFsSelectedPropPanel() {
+  const panel = document.getElementById("t2FsPropRowPanel");
+  const tbody = document.getElementById("t2FsPropRowBody");
+  const sibWrap = document.getElementById("t2FsPropSibWrap");
+  const sec = document.getElementById("mapSection");
+  if (!panel || !tbody || !sibWrap) return;
+
+  const isFs = !!(sec && sec.classList.contains("is-fullscreen"));
+  const selectedItem = getActivePool().find(x => x.id === state.selectedId);
+  const shouldOpen = isFs && fsPropPanelOpen && !!selectedItem;
+  const wasOpen = panel.classList.contains("open");
+  panel.classList.toggle("open", shouldOpen);
+
+  if (!shouldOpen) {
+    tbody.innerHTML = "";
+    sibWrap.innerHTML = "";
+    if (wasOpen && tab2Map) {
+      tab2Map.invalidateSize({ pan: false });
+      layoutTab2EstateLabels();
+    }
+    return;
+  }
+
+  const estKey = getEstateNameKey(selectedItem);
+  const siblings = visibleRows.filter(x => getEstateNameKey(x) === estKey);
+  if (siblings.length >= 2) {
+    const pills = siblings.map((u, idx) => {
+      const unitShort = String(u.name || "").split("（")[0].replace(estKey, "").trim() || `房源${idx + 1}`;
+      const act = u.id === selectedItem.id ? "active" : "";
+      return `<button type="button" class="t2-fs-sib-btn ${act}" onclick="selectRow('${u.id}')">${unitShort} · ${u.size}呎 · $${u.rent.toLocaleString()}</button>`;
+    }).join("");
+    sibWrap.innerHTML = `<strong style="color:#0f172a;">📍 【${estKey}】同小区在租共 ${siblings.length} 套（点击切换）：</strong>${pills}`;
+  } else {
+    sibWrap.innerHTML = `<strong style="color:#0f172a;">📍 当前选中房源完整表格信息</strong><span style="color:#64748b;font-size:10.5px;">（可直接打星收藏、切换看房状态、填写共享备注或打开原盘）</span>`;
+  }
+
+  const rowHtml = renderSingleRowHtml(selectedItem, false)
+    .replace(`id="row-${selectedItem.id}"`, `id="fs-row-${selectedItem.id}"`);
+  tbody.innerHTML = rowHtml;
+  bindRowEvents(tbody);
+
+  if (!wasOpen && tab2Map) {
+    tab2Map.invalidateSize({ pan: false });
+    layoutTab2EstateLabels();
+  }
+}
+
+function closeFsPropPanel() {
+  fsPropPanelOpen = false;
+  renderFsSelectedPropPanel();
+}
+
 function setTab2Fullscreen(enable) {
   const sec = document.getElementById("mapSection");
   if (!sec) return;
@@ -7139,11 +7302,14 @@ function setTab2Fullscreen(enable) {
   if (isNowFs) {
     sec.classList.remove("is-collapsed");
     document.getElementById("mapBtnLabel").textContent = "隐藏地图";
+  } else {
+    fsPropPanelOpen = false;
   }
   document.body.classList.toggle("tab2-map-fs", isNowFs);
   sec.classList.toggle("is-fullscreen", isNowFs);
   document.body.style.overflow = isNowFs ? "hidden" : "";
   syncFsFilterBarUI();
+  renderFsSelectedPropPanel();
 
   const cornerBtn = document.getElementById("t2FsCornerBtn");
   const cornerSvg = document.getElementById("t2FsCornerSvg");
@@ -7940,12 +8106,14 @@ function copyUrl(url, btn, ev) {
 }
 
 function selectRow(id) {
+  fsPropPanelOpen = true;
   state.selectedId = id;
   state.activeRoute = null;
   state.mapCardClosed = false;
   const it = getActivePool().find(x => x.id === id);
   renderLegend();
   renderTableOnly();
+  renderFsSelectedPropPanel();
   focusItemOnMap(it);
 }
 
@@ -8307,12 +8475,14 @@ function bindRowEvents(container) {
       savePermanentStarBackup(sk, flag);
       updateStarPillCount();
       pushCloudFieldNow(sk, "starred", flag, false);
-      // Immediately re-render map (for 5-point star ★) and table (if onlyStarred or off-market)
+      // Immediately re-render map (for 5-point star ★), main table & fullscreen top panel
       if (state.onlyStarred || state.tier === "STAR" || OFF_MARKET_KEYS.has(sk)) {
         renderAll();
       } else {
+        renderTableOnly();
         drawMap();
       }
+      if (typeof renderFsSelectedPropPanel === "function") renderFsSelectedPropPanel();
     });
   });
 
