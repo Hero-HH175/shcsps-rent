@@ -3,7 +3,7 @@
 <head>
 <meta charset="UTF-8" />
 <meta name="viewport" content="width=device-width, initial-scale=1.0, minimum-scale=0.15, maximum-scale=5.0, user-scalable=yes" />
-<title>嘉诺撒圣心私立部 · 1.校车地铁楼盘图 ⇄ 2.严选房源总表 ⇄ 3.小四早间作息指南（V34.0 高亮星标与全屏地图版）</title>
+<title>嘉诺撒圣心私立部 · 1.校车地铁楼盘图 ⇄ 2.严选房源总表 ⇄ 3.小四早间作息指南（V35.0 全屏顶部筛选栏版）</title>
 <script src="leaflet_bundle.js?v=30.0"></script>
 <style>
   :root {
@@ -320,18 +320,28 @@
     display: none;
   }
 
-  /* Full-Page Fullscreen Map Mode for Tab 2 */
+  /* Full-Page Fullscreen Map Mode for Tab 2 (Fixes parent stacking context bleed & places Filter Bar at the very TOP!) */
+  body.tab2-map-fs .doc-sheet {
+    z-index: 9600 !important;
+  }
+
+  body.tab2-map-fs .hero,
+  body.tab2-map-fs .doc-bookmark-bar {
+    visibility: hidden !important;
+    pointer-events: none !important;
+  }
+
   .map-section.is-fullscreen {
     position: fixed !important;
     inset: 0 !important;
     width: 100vw !important;
     height: 100vh !important;
-    z-index: 9500 !important;
+    z-index: 9650 !important;
     margin: 0 !important;
     border-radius: 0 !important;
     border: none !important;
-    padding: 8px 12px 12px !important;
-    background: #ffffff !important;
+    padding: 8px 12px 10px !important;
+    background: #f8fafc !important;
     display: flex !important;
     flex-direction: column !important;
     box-sizing: border-box !important;
@@ -340,11 +350,98 @@
 
   .map-section.is-fullscreen .map-header {
     flex-shrink: 0;
+    margin-bottom: 5px;
+    background: #ffffff;
+    border: 1px solid var(--border);
+    border-radius: 8px;
+    padding: 5px 10px;
+  }
+
+  .t2-fs-filter-bar {
+    display: none;
+  }
+
+  .map-section.is-fullscreen .t2-fs-filter-bar {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    flex-wrap: wrap;
+    gap: 6px 8px;
+    flex-shrink: 0;
     margin-bottom: 6px;
+    padding: 5px 10px;
+    background: #ffffff;
+    border: 1px solid var(--border);
+    border-left: 3.5px solid var(--blue);
+    border-radius: 8px;
+    box-shadow: 0 1px 4px rgba(15, 23, 42, 0.04);
+  }
+
+  .t2-fs-group {
+    display: flex;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 4px;
+  }
+
+  .t2-fs-pill {
+    border: 1px solid #cbd5e1;
+    background: #f8fafc;
+    color: #334155;
+    font-size: 11px;
+    font-weight: 700;
+    padding: 3px 8px;
+    border-radius: 999px;
+    cursor: pointer;
+    transition: all 0.14s;
+  }
+
+  .t2-fs-pill:hover {
+    border-color: #3b82f6;
+    color: #1d4ed8;
+  }
+
+  .t2-fs-pill.active {
+    background: #1d4ed8;
+    border-color: #1e40af;
+    color: #ffffff;
+    box-shadow: 0 1px 4px rgba(29, 78, 216, 0.25);
+  }
+
+  .t2-fs-pill.star-pill.active {
+    background: #f59e0b;
+    border-color: #d97706;
+    color: #ffffff;
+  }
+
+  .t2-fs-select {
+    border: 1px solid #cbd5e1;
+    background: #f8fafc;
+    color: #1e293b;
+    font-size: 11px;
+    font-weight: 700;
+    padding: 3px 6px;
+    border-radius: 6px;
+    max-width: 185px;
+    cursor: pointer;
+  }
+
+  .t2-fs-search {
+    border: 1px solid #cbd5e1;
+    border-radius: 6px;
+    padding: 3px 8px;
+    font-size: 11px;
+    width: 145px;
+    outline: none;
+  }
+
+  .t2-fs-search:focus {
+    border-color: #2563eb;
   }
 
   .map-section.is-fullscreen #mapToggleBtn,
   .map-section.is-fullscreen #resetMapRatioBtn,
+  .map-section.is-fullscreen #t2StyleSwitch,
   .map-section.is-fullscreen .map-resize-right,
   .map-section.is-fullscreen .map-resize-bar,
   .map-section.is-fullscreen .map-corner-arc {
@@ -2678,7 +2775,7 @@ window.__SUPABASE_CONFIG__ = {
     <div class="hero-top-line">
       <h1>嘉诺撒圣心学校私立部（坚道34号）· 校车地铁楼盘图 &amp; 多人协同选房 &amp; 早间作息指南</h1>
       <div class="hero-right-group">
-        <span class="hero-badge">V34.0 书签三页版 · 地图整页全屏 · 双层高亮五角星 · 小区优选浮窗</span>
+        <span class="hero-badge">V35.0 书签三页版 · 全屏顶部筛选栏 · 双层高亮星标 · 小区优选浮窗</span>
         <button type="button" class="cloud-mini-btn" style="background:rgba(16,185,129,0.32);border-color:rgba(110,231,183,0.6);" onclick="refreshListingsFeed(true)" title="同步全网最新上下架状态与租金变动">🔄 刷新房源</button>
         <span class="cloud-pill">
           <span class="cloud-dot syncing" id="cloudDot"></span>
@@ -2819,6 +2916,32 @@ window.__SUPABASE_CONFIG__ = {
               <svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><polyline points="5 8 10 13 15 8"></polyline></svg>
               <span id="mapBtnLabel">隐藏地图</span>
             </button>
+          </div>
+        </div>
+
+        <!-- Fullscreen Top Filter & Layer Bar (Placed cleanly at the TOP of the fullscreen map page!) -->
+        <div class="t2-fs-filter-bar" id="t2FsFilterBar">
+          <div class="t2-fs-group">
+            <span style="font-size:11px;font-weight:800;color:#0f172a;">方案筛选：</span>
+            <button type="button" class="t2-fs-pill active" data-fssm="ALL" onclick="selectFsScheme('ALL')">全部</button>
+            <button type="button" class="t2-fs-pill" data-fssm="dual" onclick="selectFsScheme('dual')">方案一·2房双核</button>
+            <button type="button" class="t2-fs-pill" data-fssm="schoolOnly" onclick="selectFsScheme('schoolOnly')">方案二·2房陪读</button>
+            <button type="button" class="t2-fs-pill" data-fssm="helper" onclick="selectFsScheme('helper')">方案三·菲佣陪读</button>
+            <button type="button" class="t2-fs-pill" data-fssm="helperDual" onclick="selectFsScheme('helperDual')">方案四·港岛三核</button>
+            <button type="button" class="t2-fs-pill" data-fssm="olympic" onclick="selectFsScheme('olympic')">方案五·奥运地铁</button>
+            <button type="button" class="t2-fs-pill" data-fssm="agent" onclick="selectFsScheme('agent')">🤝 中介推荐</button>
+            <span class="t2-style-sep" style="height:16px;"></span>
+            <button type="button" class="t2-fs-pill star-pill" id="t2FsStarBtn" onclick="toggleHeaderStarFilter()">☆ 只看收藏</button>
+            <select class="t2-fs-select" id="t2FsRouteSelect" onchange="selectFsRoute(this.value)" title="按校车子线路筛选高亮">
+              <option value="">🚌 全部12条校车线</option>
+            </select>
+          </div>
+          <div class="t2-fs-group">
+            <button type="button" class="t2-style-btn active" id="t2FsRoadBtn" onclick="setTab2MapStyle('road', event)">🏘️ 小区街道图</button>
+            <button type="button" class="t2-style-btn" id="t2FsGrayBtn" onclick="setTab2MapStyle('gray', event)">🗺️ 清爽浅灰图</button>
+            <button type="button" class="t2-style-btn mtr-on" id="t2FsLblBtn" onclick="toggleTab2Labels(event)">🏷️ 小区浮窗</button>
+            <input type="text" class="t2-fs-search" id="t2FsSearchInput" placeholder="搜小区/街道..." oninput="onFsSearchInput(this.value)" />
+            <span id="t2FsCountBadge" style="font-size:11px;font-weight:800;color:#1d4ed8;white-space:nowrap;"></span>
           </div>
         </div>
 
@@ -6295,6 +6418,12 @@ function syncTab2MtrToggleUI() {
     lblBtn.classList.toggle("mtr-off", !tab2ShowLabels);
     lblBtn.textContent = tab2ShowLabels ? "🏷️ 小区浮窗" : "🏷️ 浮窗已隐";
   }
+  const fsLblBtn = document.getElementById("t2FsLblBtn");
+  if (fsLblBtn) {
+    fsLblBtn.classList.toggle("mtr-on", tab2ShowLabels);
+    fsLblBtn.classList.toggle("mtr-off", !tab2ShowLabels);
+    fsLblBtn.textContent = tab2ShowLabels ? "🏷️ 小区浮窗" : "🏷️ 浮窗已隐";
+  }
   const wkLg = document.getElementById("wkLegendLine");
   if (wkLg) wkLg.style.display = tab2ShowMtr ? "block" : "none";
 }
@@ -6329,6 +6458,8 @@ function setTab2MapStyle(styleKey, ev) {
   tab2CurrentStyle = styleKey === "gray" ? "gray" : "road";
   document.getElementById("t2StyleRoadBtn")?.classList.toggle("active", tab2CurrentStyle === "road");
   document.getElementById("t2StyleGrayBtn")?.classList.toggle("active", tab2CurrentStyle === "gray");
+  document.getElementById("t2FsRoadBtn")?.classList.toggle("active", tab2CurrentStyle === "road");
+  document.getElementById("t2FsGrayBtn")?.classList.toggle("active", tab2CurrentStyle === "gray");
 
   if (tab2CurrentStyle === "gray") {
     if (tab2Map.hasLayer(tab2BaseTiles.esriStreet)) tab2Map.removeLayer(tab2BaseTiles.esriStreet);
@@ -6924,6 +7055,83 @@ function toggleFilters() {
 const T2_FS_ENTER_SVG = `<polyline points="3 7 3 3 7 3"></polyline><line x1="3" y1="3" x2="8" y2="8"></line><polyline points="13 3 17 3 17 7"></polyline><line x1="17" y1="3" x2="12" y2="8"></line><polyline points="17 13 17 17 13 17"></polyline><line x1="17" y1="17" x2="12" y2="12"></line><polyline points="7 17 3 17 3 13"></polyline><line x1="3" y1="17" x2="8" y2="12"></line>`;
 const T2_FS_EXIT_SVG = `<polyline points="8 3 8 8 3 8"></polyline><line x1="3" y1="3" x2="8" y2="8"></line><polyline points="12 3 12 8 17 8"></polyline><line x1="17" y1="3" x2="12" y2="8"></line><polyline points="12 17 12 12 17 12"></polyline><line x1="17" y1="17" x2="12" y2="12"></line><polyline points="8 17 8 12 3 12"></polyline><line x1="3" y1="17" x2="8" y2="12"></line>`;
 
+function syncFsFilterBarUI() {
+  const rSel = document.getElementById("t2FsRouteSelect");
+  if (rSel && rSel.options.length <= 1) {
+    Object.values(BUS_ROUTES).filter(r => r.id !== "WALK").forEach(rt => {
+      const opt = document.createElement("option");
+      opt.value = rt.id;
+      opt.textContent = `🚌 ${rt.name}`;
+      rSel.appendChild(opt);
+    });
+  }
+  if (rSel) rSel.value = state.activeRoute || "";
+
+  document.querySelectorAll("#t2FsFilterBar [data-fssm]").forEach(btn => {
+    const sm = btn.getAttribute("data-fssm");
+    if (sm === "ALL") {
+      btn.classList.toggle("active", state.ms.schemes.size === 0);
+    } else {
+      btn.classList.toggle("active", state.ms.schemes.size === 1 && state.ms.schemes.has(sm));
+    }
+  });
+
+  const starBtn = document.getElementById("t2FsStarBtn");
+  if (starBtn) {
+    starBtn.classList.toggle("active", !!state.onlyStarred);
+    starBtn.textContent = state.onlyStarred ? "★ 已筛收藏" : "☆ 只看收藏";
+  }
+
+  const fsSearch = document.getElementById("t2FsSearchInput");
+  if (fsSearch && document.activeElement !== fsSearch) {
+    fsSearch.value = state.q || "";
+  }
+
+  const cntBadge = document.getElementById("t2FsCountBadge");
+  if (cntBadge) {
+    cntBadge.textContent = `共 ${visibleRows.length} 套`;
+  }
+}
+
+function selectFsScheme(schemeMode) {
+  if (schemeMode === "ALL") {
+    state.ms.schemes.clear();
+    renderOpenMsMenuContent();
+    syncHeaderControlsUI();
+    renderAll();
+    zoomPreset("all");
+  } else {
+    toggleSchemeCardFilter(schemeMode);
+  }
+}
+
+function selectFsRoute(rid) {
+  if (!rid) {
+    clearRouteFilter();
+  } else {
+    state.activeRoute = rid;
+    renderLegend();
+    drawMap();
+    if (tab2Map) {
+      const rStops = getRouteRealStops(rid);
+      if (rStops.length) {
+        const pts = rStops.map(s => [s.lat, s.lng]);
+        pts.push([SCHOOL_COORD.lat, SCHOOL_COORD.lng]);
+        tab2Map.flyToBounds(L.latLngBounds(pts), { padding: [34, 34], maxZoom: 15.6, duration: 0.5 });
+      }
+    }
+  }
+  syncFsFilterBarUI();
+}
+
+function onFsSearchInput(val) {
+  state.q = (val || "").trim();
+  const mainInp = document.getElementById("searchInput");
+  if (mainInp && mainInp.value !== val) mainInp.value = val;
+  syncHeaderControlsUI();
+  renderAll();
+}
+
 function setTab2Fullscreen(enable) {
   const sec = document.getElementById("mapSection");
   if (!sec) return;
@@ -6932,8 +7140,10 @@ function setTab2Fullscreen(enable) {
     sec.classList.remove("is-collapsed");
     document.getElementById("mapBtnLabel").textContent = "隐藏地图";
   }
+  document.body.classList.toggle("tab2-map-fs", isNowFs);
   sec.classList.toggle("is-fullscreen", isNowFs);
   document.body.style.overflow = isNowFs ? "hidden" : "";
+  syncFsFilterBarUI();
 
   const cornerBtn = document.getElementById("t2FsCornerBtn");
   const cornerSvg = document.getElementById("t2FsCornerSvg");
@@ -7169,6 +7379,7 @@ function renderLegend() {
   }).join("");
 
   syncTab2MtrToggleUI();
+  if (typeof syncFsFilterBarUI === "function") syncFsFilterBarUI();
 }
 
 function toggleRoute(rid) {
@@ -7648,6 +7859,7 @@ function syncHeaderControlsUI() {
   const anyFilter = state.onlyStarred || hasAnyMsFilterActive() || state.sort !== "total_asc" || !!state.q;
   const rBtn = document.getElementById("resetFiltersBtn");
   if (rBtn) rBtn.style.display = anyFilter ? "inline-flex" : "none";
+  if (typeof syncFsFilterBarUI === "function") syncFsFilterBarUI();
 }
 
 function renderMsThCell(colKey, labelTxt, widthPct) {
@@ -8127,6 +8339,7 @@ function renderTableOnly() {
   const obsoleteRows = getObsoleteUnstarredRows();
   updateStarPillCount();
   document.getElementById("countLabel").textContent = `当前筛选共 ${visibleRows.length} 套真盘`;
+  if (typeof syncFsFilterBarUI === "function") syncFsFilterBarUI();
 
   const tbody = document.getElementById("listingBody");
   tbody.innerHTML = visibleRows.map(it => renderSingleRowHtml(it, false)).join("");
