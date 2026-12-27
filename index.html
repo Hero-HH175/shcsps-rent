@@ -3,7 +3,7 @@
 <head>
 <meta charset="UTF-8" />
 <meta name="viewport" content="width=device-width, initial-scale=1.0, minimum-scale=0.15, maximum-scale=5.0, user-scalable=yes" />
-<title>嘉诺撒圣心私立部 · 1.校车地铁楼盘图 ⇄ 2.严选房源总表 ⇄ 3.小四早间作息指南（V27.0 奥运全梯队版）</title>
+<title>嘉诺撒圣心私立部 · 1.校车地铁楼盘图 ⇄ 2.严选房源总表 ⇄ 3.小四早间作息指南（V28.0 全星标定位版）</title>
 <style>
   :root {
     --bg: #f1f5f9;
@@ -392,6 +392,38 @@
     user-select: none;
     touch-action: none;
     overscroll-behavior: contain;
+  }
+
+  .map-locator-toast {
+    position: absolute;
+    left: 8px;
+    right: 8px;
+    top: 8px;
+    z-index: 4;
+    pointer-events: none;
+    display: flex;
+    align-items: center;
+    gap: 6px;
+    padding: 5px 10px;
+    border-radius: 999px;
+    background: rgba(15, 23, 42, 0.90);
+    border: 1.5px solid #facc15;
+    box-shadow: 0 4px 14px rgba(15, 23, 42, 0.28), 0 0 0 3px rgba(250, 204, 21, 0.22);
+    color: #fef08a;
+    font-size: 11px;
+    font-weight: 800;
+    line-height: 1.25;
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    opacity: 0;
+    transform: translateY(-6px);
+    transition: opacity 0.2s ease, transform 0.2s ease;
+  }
+
+  .map-locator-toast.show {
+    opacity: 1;
+    transform: translateY(0);
   }
 
   .map-resize-right {
@@ -2252,7 +2284,7 @@ window.__SUPABASE_CONFIG__ = {
     <div class="hero-top-line">
       <h1>嘉诺撒圣心学校私立部（坚道34号）· 校车地铁楼盘图 &amp; 多人协同选房 &amp; 早间作息指南</h1>
       <div class="hero-right-group">
-        <span class="hero-badge">V27.0 书签三页版 · 奥运全梯队严选入库 · 表头复选筛选</span>
+        <span class="hero-badge">V28.0 书签三页版 · 全星标脉冲定位 · 方案框单选</span>
         <button type="button" class="cloud-mini-btn" style="background:rgba(16,185,129,0.32);border-color:rgba(110,231,183,0.6);" onclick="refreshListingsFeed(true)" title="同步全网最新上下架状态与租金变动">🔄 刷新房源</button>
         <span class="cloud-pill">
           <span class="cloud-dot syncing" id="cloudDot"></span>
@@ -2286,17 +2318,17 @@ window.__SUPABASE_CONFIG__ = {
 
     <div class="doc-sheet" id="docSheet">
       <div id="pageViewBusMap" style="display:block;width:100%;">
-        <iframe id="busMapIframe" class="bus-map-iframe" src="school_bus_map.html?v=24.0" data-src="school_bus_map.html?v=24.0" title="嘉诺撒圣心学校私立部 · 校车 × 地铁 × 关注楼盘地图 2026-2027"></iframe>
+        <iframe id="busMapIframe" class="bus-map-iframe" src="school_bus_map.html?v=28.0" data-src="school_bus_map.html?v=28.0" title="嘉诺撒圣心学校私立部 · 校车 × 地铁 × 关注楼盘地图 2026-2027"></iframe>
       </div>
 
       <div id="pageViewRent" style="display:none;flex-direction:column;gap:7px;">
 
-  <!-- Concise Top Explanation of All 6 Schemes (Click any card to filter unified table; click again to cancel!) -->
+  <!-- Concise Top Explanation of All 6 Schemes (Single-select cards; multi-select only in table header dropdown!) -->
   <div class="insight-wrap" id="insightWrap">
     <div class="collapse-header" onclick="toggleInsight()">
       <span class="collapse-title">
         <span>各选房方案核心区别速览</span>
-        <span style="font-weight:500;color:var(--muted);font-size:11.2px;" id="insightHintText">（点击任意方案卡片可一键筛选下方总表，再次点击恢复全部；点右侧可收起说明）</span>
+        <span style="font-weight:500;color:var(--muted);font-size:11.2px;" id="insightHintText">（点击任意方案框单选切换，再次点击恢复全部；如需多选请用下方表格「所属方案 ▾」下拉菜单）</span>
       </span>
       <button class="icon-toggle-btn" id="insightToggleBtn" type="button" title="收起/展开方案说明">
         <svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><polyline points="5 8 10 13 15 8"></polyline></svg>
@@ -2397,6 +2429,7 @@ window.__SUPABASE_CONFIG__ = {
         <div class="map-resize-frame" id="mapResizeFrame">
           <div class="canvas-wrap" id="canvasWrap">
             <canvas id="hkMap"></canvas>
+            <div class="map-locator-toast" id="mapLocatorToast"></div>
           </div>
           <div class="map-resize-right" id="mapResizeRight" title="左右拖动调整地图宽度（双击恢复默认）"></div>
           <div class="map-resize-bar" id="mapResizeBar" title="上下拖动自由调整地图高度（双击恢复默认）"></div>
@@ -2420,7 +2453,8 @@ window.__SUPABASE_CONFIG__ = {
         <div class="legend-body">
           <div class="legend-grid" id="routeLegendList"></div>
           <div style="margin-top:6px;padding-top:5px;border-top:1px dashed var(--border-strong);font-size:10.8px;color:var(--muted);display:flex;flex-wrap:wrap;gap:4px 10px;">
-            <span>★ <strong>红底校字：</strong>圣心私立部</span>
+            <span>🔴 <strong>红底校字：</strong>圣心私立部</span>
+            <span><strong style="color:#2563eb;">★ 彩星：</strong>在租房源(按校车线着色)</span>
             <span><strong style="color:#d97706;">★ 金星：</strong>自选收藏</span>
             <span><strong style="color:#7c3aed;">★ 紫星：</strong>中介推荐</span>
             <span id="wkLegendLine">◆ <strong>虚线：</strong>西九龙/东涌快轨</span>
@@ -4840,13 +4874,15 @@ function getItemSchemes(it) {
 function toggleSchemeCardFilter(schemeMode, ev) {
   if (ev) ev.stopPropagation();
   const s = state.ms.schemes;
-  if (s.has(schemeMode)) {
-    s.delete(schemeMode);
-  } else {
+  // Strictly single-select on top scheme boxes: selecting one cancels any other(s); clicking active card restores ALL
+  const wasOnlyThis = (s.size === 1 && s.has(schemeMode));
+  s.clear();
+  if (!wasOnlyThis) {
     s.add(schemeMode);
     if (schemeMode === "olympic") zoomPreset("olympic");
     else if (schemeMode === "agent") zoomPreset("core");
   }
+  renderOpenMsMenuContent();
   syncHeaderControlsUI();
   renderAll();
 }
@@ -5541,6 +5577,42 @@ function drawPoly(coords, fill, stroke, lineWidth = 1) {
   if (stroke) { ctx.strokeStyle = stroke; ctx.lineWidth = lineWidth; ctx.stroke(); }
 }
 
+let mapHighlightAnim = { itemId: null, startTs: 0, rafId: null, toastTimer: null };
+
+function triggerMapHighlightPulse(it) {
+  if (!it) return;
+  if (mapHighlightAnim.rafId) {
+    cancelAnimationFrame(mapHighlightAnim.rafId);
+    mapHighlightAnim.rafId = null;
+  }
+  mapHighlightAnim.itemId = it.id;
+  mapHighlightAnim.startTs = performance.now();
+
+  const toast = document.getElementById("mapLocatorToast");
+  if (toast) {
+    const shortName = it.name.split("（")[0];
+    toast.textContent = `📍 地图星标高亮：${shortName}（${it.zone} · HK$${it.rent.toLocaleString()}）`;
+    toast.classList.add("show");
+    if (mapHighlightAnim.toastTimer) clearTimeout(mapHighlightAnim.toastTimer);
+    mapHighlightAnim.toastTimer = setTimeout(() => {
+      toast.classList.remove("show");
+    }, 3000);
+  }
+
+  const DURATION_MS = 2600;
+  function step(now) {
+    const elapsed = now - mapHighlightAnim.startTs;
+    drawMap();
+    if (elapsed < DURATION_MS && state.selectedId === it.id) {
+      mapHighlightAnim.rafId = requestAnimationFrame(step);
+    } else {
+      mapHighlightAnim.rafId = null;
+      drawMap();
+    }
+  }
+  mapHighlightAnim.rafId = requestAnimationFrame(step);
+}
+
 function drawMap() {
   const w = canvas.clientWidth;
   const h = canvas.clientHeight;
@@ -5717,23 +5789,22 @@ function drawFivePointStar(ctx, cx, cy, spikes, outerR, innerR) {
   ctx.closePath();
 }
 
-  // 1) Draw unstarred non-selected Property Pins as compact circles
+  // 1) Draw unstarred non-selected Property Pins as delicate small Five-Pointed Stars ★ (colored by route or purple for agent)
   visibleRows.forEach(it => {
     if (it.id === state.selectedId || isItemStarred(it)) return;
     const p = project(it.lng, it.lat);
     const rtColor = (BUS_ROUTES[resolveRouteId(it)] || BUS_ROUTES.R06_CH).color;
     ctx.save();
-    ctx.fillStyle = rtColor;
+    ctx.fillStyle = it.isAgentRec ? "#a855f7" : rtColor;
     ctx.strokeStyle = "#ffffff";
-    ctx.lineWidth = 1.4;
-    ctx.beginPath();
-    ctx.arc(p.x, p.y, 4.2, 0, Math.PI * 2);
+    ctx.lineWidth = 1.15;
+    drawFivePointStar(ctx, p.x, p.y, 5, 5.2, 2.3);
     ctx.fill();
     ctx.stroke();
     ctx.restore();
   });
 
-  // 2) Draw ALL Starred Property Pins on top as delicate 1/4-size Five-Pointed Stars ★ (Purple for Agent Rec, Gold for Self-Starred!)
+  // 2) Draw ALL Starred Property Pins on top as golden/purple Five-Pointed Stars ★
   visibleRows.forEach(it => {
     if (it.id === state.selectedId || !isItemStarred(it)) return;
     const p = project(it.lng, it.lat);
@@ -5741,14 +5812,14 @@ function drawFivePointStar(ctx, cx, cy, spikes, outerR, innerR) {
     ctx.save();
     ctx.fillStyle = isAg ? "#c084fc" : "#facc15";
     ctx.strokeStyle = isAg ? "#4c1d95" : "#b91c1c";
-    ctx.lineWidth = 1.05;
-    drawFivePointStar(ctx, p.x, p.y, 5, 4.8, 2.1);
+    ctx.lineWidth = 1.2;
+    drawFivePointStar(ctx, p.x, p.y, 5, 6.2, 2.75);
     ctx.fill();
     ctx.stroke();
     ctx.restore();
   });
 
-  // Draw School Star Marker (34 Caine Rd)
+  // Draw School Marker (34 Caine Rd)
   const pSch = project(SCHOOL_COORD.lng, SCHOOL_COORD.lat);
   ctx.save();
   ctx.fillStyle = "#dc2626";
@@ -5769,7 +5840,7 @@ function drawFivePointStar(ctx, cx, cy, spikes, outerR, innerR) {
   ctx.fillText("嘉诺撒圣心(坚道34号)", pSch.x, pSch.y + 21);
   ctx.restore();
 
-  // Draw Selected Property Highlight + Connector
+  // Draw Selected Property Five-Pointed Star Highlight + Dynamic Radar Pulse + Callout
   if (selectedItem) {
     const pSel = project(selectedItem.lng, selectedItem.lat);
     const rt = BUS_ROUTES[resolveRouteId(selectedItem)] || BUS_ROUTES.R06_CH;
@@ -5794,57 +5865,108 @@ function drawFivePointStar(ctx, cx, cy, spikes, outerR, innerR) {
     ctx.stroke();
     ctx.restore();
 
-    // Outer halo + 1/4-size Star (if starred) or Circle (if unstarred)
-    ctx.save();
-    const selStarred = isItemStarred(selectedItem);
-    ctx.fillStyle = selStarred ? "rgba(250, 204, 21, 0.32)" : "rgba(37, 99, 235, 0.20)";
-    ctx.beginPath();
-    ctx.arc(pSel.x, pSel.y, selStarred ? 8.5 : 10, 0, Math.PI * 2);
-    ctx.fill();
+    const nowTs = performance.now();
+    const animElapsed = (mapHighlightAnim.itemId === selectedItem.id && mapHighlightAnim.rafId)
+      ? Math.max(0, nowTs - mapHighlightAnim.startTs)
+      : -1;
+    const isPulsing = animElapsed >= 0 && animElapsed < 2600;
 
-    if (selStarred) {
-      ctx.fillStyle = "#facc15";
-      ctx.strokeStyle = "#1d4ed8";
-      ctx.lineWidth = 1.3;
-      drawFivePointStar(ctx, pSel.x, pSel.y, 5, 6.0, 2.6);
-      ctx.fill();
-      ctx.stroke();
-    } else {
-      ctx.fillStyle = "#1d4ed8";
-      ctx.strokeStyle = "#fde047";
-      ctx.lineWidth = 2.2;
-      ctx.beginPath();
-      ctx.arc(pSel.x, pSel.y, 6, 0, Math.PI * 2);
-      ctx.fill();
-      ctx.stroke();
+    ctx.save();
+    if (isPulsing) {
+      // Dual concentric expanding radar ripples so user immediately spots where the property is on the map
+      for (let k = 0; k < 2; k++) {
+        const phase = ((animElapsed / 860) + k * 0.5) % 1;
+        const ringR = 7 + phase * 34;
+        const alpha = (1 - phase) * 0.78;
+        ctx.strokeStyle = k === 0 ? `rgba(220, 38, 38, ${alpha.toFixed(3)})` : `rgba(250, 204, 21, ${alpha.toFixed(3)})`;
+        ctx.lineWidth = 3.0 - phase * 1.6;
+        ctx.beginPath();
+        ctx.arc(pSel.x, pSel.y, ringR, 0, Math.PI * 2);
+        ctx.stroke();
+      }
     }
 
-    // Pin label with Rent on canvas (clean, no floating black box!)
-    ctx.fillStyle = "rgba(15, 23, 42, 0.88)";
-    const labelTxt = `${selectedItem.name.split("（")[0]} ($${(selectedItem.rent/1000).toFixed(1)}k)`;
-    ctx.font = "800 11.5px -apple-system, 'PingFang SC', sans-serif";
-    const tw = ctx.measureText(labelTxt).width + 12;
+    // Spotlight halo behind the selected Five-Pointed Star
+    const breathe = isPulsing ? Math.sin(animElapsed * 0.014) * 1.4 : 0;
+    const gradHalo = ctx.createRadialGradient(pSel.x, pSel.y, 2, pSel.x, pSel.y, 15 + breathe);
+    gradHalo.addColorStop(0, "rgba(250, 204, 21, 0.72)");
+    gradHalo.addColorStop(0.6, "rgba(239, 68, 68, 0.28)");
+    gradHalo.addColorStop(1, "rgba(239, 68, 68, 0)");
+    ctx.fillStyle = gradHalo;
     ctx.beginPath();
-    ctx.roundRect ? ctx.roundRect(pSel.x - tw / 2, pSel.y - 30, tw, 19, 5) : ctx.rect(pSel.x - tw / 2, pSel.y - 30, tw, 19);
+    ctx.arc(pSel.x, pSel.y, 15 + breathe, 0, Math.PI * 2);
     ctx.fill();
+
+    // Always render selected property as a crisp enlarged Five-Pointed Star ★
+    const starOuter = 7.6 + (isPulsing ? Math.max(0, breathe * 0.9) : 0);
+    const starInner = starOuter * 0.44;
     ctx.fillStyle = "#fde047";
+    ctx.strokeStyle = "#dc2626";
+    ctx.lineWidth = 1.8;
+    drawFivePointStar(ctx, pSel.x, pSel.y, 5, starOuter, starInner);
+    ctx.fill();
+    ctx.stroke();
+
+    // High-contrast callout badge with pointer arrow clamped inside canvas bounds
+    const labelTxt = `★ ${selectedItem.name.split("（")[0]} ($${(selectedItem.rent / 1000).toFixed(1)}k)`;
+    ctx.font = "800 11.5px -apple-system, 'PingFang SC', sans-serif";
+    const tw = ctx.measureText(labelTxt).width + 14;
+    const bounceY = isPulsing ? Math.abs(Math.sin(animElapsed * 0.011)) * 4.5 : 0;
+    const boxX = Math.max(6, Math.min(w - tw - 6, pSel.x - tw / 2));
+    const placeBelow = (pSel.y - 34 - bounceY < 34);
+    const boxY = placeBelow ? (pSel.y + 13 + bounceY) : (pSel.y - 32 - bounceY);
+
+    ctx.fillStyle = "rgba(15, 23, 42, 0.92)";
+    ctx.strokeStyle = "#facc15";
+    ctx.lineWidth = 1.4;
+    ctx.beginPath();
+    if (ctx.roundRect) ctx.roundRect(boxX, boxY, tw, 20, 6);
+    else ctx.rect(boxX, boxY, tw, 20);
+    ctx.fill();
+    ctx.stroke();
+
+    // Small pointer triangle pointing right at the star
+    const tipX = Math.max(boxX + 8, Math.min(boxX + tw - 8, pSel.x));
+    ctx.fillStyle = "#facc15";
+    ctx.beginPath();
+    if (placeBelow) {
+      ctx.moveTo(tipX - 4.5, boxY);
+      ctx.lineTo(tipX + 4.5, boxY);
+      ctx.lineTo(tipX, boxY - 5);
+    } else {
+      ctx.moveTo(tipX - 4.5, boxY + 20);
+      ctx.lineTo(tipX + 4.5, boxY + 20);
+      ctx.lineTo(tipX, boxY + 25);
+    }
+    ctx.closePath();
+    ctx.fill();
+
+    ctx.fillStyle = "#fef08a";
     ctx.textAlign = "center";
-    ctx.fillText(labelTxt, pSel.x, pSel.y - 16.5);
+    ctx.textBaseline = "middle";
+    ctx.fillText(labelTxt, boxX + tw / 2, boxY + 10.5);
     ctx.restore();
   }
 }
 
 function focusItemOnMap(it) {
   if (!it) return;
+  const sec = document.getElementById("mapSection");
+  if (sec && sec.classList.contains("is-collapsed")) {
+    sec.classList.remove("is-collapsed");
+    const lbl = document.getElementById("mapBtnLabel");
+    if (lbl) lbl.textContent = "隐藏地图";
+    resizeCanvas();
+  }
   const wFactor = Math.min(1, Math.max(0.62, (canvas.clientWidth || 300) / 430));
-  const midLng = (it.lng * 0.62 + SCHOOL_COORD.lng * 0.38);
-  const midLat = (it.lat * 0.62 + SCHOOL_COORD.lat * 0.38);
+  const midLng = (it.lng * 0.66 + SCHOOL_COORD.lng * 0.34);
+  const midLat = (it.lat * 0.66 + SCHOOL_COORD.lat * 0.34);
   const span = Math.max(Math.abs(it.lng - SCHOOL_COORD.lng), Math.abs(it.lat - SCHOOL_COORD.lat));
   cam.centerLng = midLng;
   cam.centerLat = midLat;
   const baseScale = span < 0.018 ? 11500 : (span < 0.045 ? 7200 : 4500);
   cam.scale = baseScale * wFactor;
-  drawMap();
+  triggerMapHighlightPulse(it);
 }
 
 function zoomPreset(type) {
@@ -6143,7 +6265,7 @@ window.addEventListener("mouseup", e => {
       state.activeRoute = null;
       renderLegend();
       renderTableOnly();
-      drawMap();
+      triggerMapHighlightPulse(hit);
       const rowEl = document.getElementById("row-" + hit.id);
       if (rowEl) rowEl.scrollIntoView({ behavior: "smooth", block: "nearest" });
     } else {
@@ -6738,7 +6860,7 @@ function syncHeaderControlsUI() {
 
   document.querySelectorAll("#schemeGuideGrid .sg-card").forEach(card => {
     const sm = card.getAttribute("data-sm");
-    card.classList.toggle("active", state.ms.schemes.has(sm));
+    card.classList.toggle("active", state.ms.schemes.size === 1 && state.ms.schemes.has(sm));
   });
 
   Object.keys(MS_COL_SCHEMA).forEach(colKey => {
@@ -6835,6 +6957,7 @@ function copyUrl(url, btn, ev) {
 
 function selectRow(id) {
   state.selectedId = id;
+  state.activeRoute = null;
   state.mapCardClosed = false;
   const it = getActivePool().find(x => x.id === id);
   renderLegend();
@@ -7128,7 +7251,7 @@ function renderSingleRowHtml(it, isObsoleteDrawer = false) {
     <div class="scheme-pills-wrap">
       ${nonAgentSchemes.length >= 2 ? `<span class="multi-scheme-count">跨 ${nonAgentSchemes.length} 方案优选</span>` : ""}
       ${getItemSchemes(it).map(sc => `
-        <span class="scheme-chip ${sc.cls} ${state.ms.schemes.has(sc.mode) ? "is-cur-mode" : ""}" onclick="toggleSchemeCardFilter('${sc.mode}', event)" title="点击复选/取消【${sc.short}】">${sc.short}</span>
+        <span class="scheme-chip ${sc.cls} ${state.ms.schemes.has(sc.mode) ? "is-cur-mode" : ""}" onclick="toggleSchemeCardFilter('${sc.mode}', event)" title="点击单选切换至【${sc.short}】（多选请用表头下拉菜单）">${sc.short}</span>
       `).join("")}
     </div>
   `;

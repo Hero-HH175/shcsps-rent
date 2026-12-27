@@ -830,14 +830,27 @@ svg.leaflet-image-layer.leaflet-interactive path {
   .mtr-tip{background:#2A2620;color:#FBF4E6;border:none;border-radius:6px;padding:3px 7px;font-size:11px;box-shadow:0 2px 8px rgba(0,0,0,.25)}
   .mtr-tip::before{display:none}
   .mtr-tip .tt-en{color:#C9B99F;margin-left:4px;font-size:10.5px}
-  /* 楼盘图钉 / 聚合 */
-  .prop-pin{
-    width:30px;height:30px;border-radius:9px;background:var(--wine);color:#FFF6E8;
-    display:flex;align-items:center;justify-content:center;border:2px solid #FFFDF8;
-    box-shadow:0 3px 9px rgba(60,15,25,.4);cursor:pointer;transition:transform .12s ease;
+  /* 楼盘五角星图钉 / 脉冲定位 / 聚合 */
+  @keyframes starRadarPulse{
+    0%{transform:translate(-50%,-50%) scale(.45);opacity:.92}
+    100%{transform:translate(-50%,-50%) scale(2.45);opacity:0}
   }
-  .prop-pin:hover{transform:scale(1.12)}
-  .prop-pin.viewed{background:#9C9388}
+  .prop-pin{
+    position:relative;width:26px;height:26px;background:transparent;color:var(--wine);
+    display:flex;align-items:center;justify-content:center;
+    filter:drop-shadow(0 2px 5px rgba(60,15,25,.42));cursor:pointer;transition:transform .14s ease;
+  }
+  .prop-pin:hover{transform:scale(1.18)}
+  .prop-pin.viewed{color:#8E857A}
+  .prop-pin.sel-star{color:#FACC15;transform:scale(1.24);z-index:10;filter:drop-shadow(0 3px 8px rgba(220,38,38,.55))}
+  .prop-pin.sel-star::before,.prop-pin.sel-star::after{
+    content:"";position:absolute;left:50%;top:50%;width:28px;height:28px;border-radius:50%;
+    border:2.4px solid #DC2626;box-shadow:0 0 0 2px rgba(250,204,21,.55);pointer-events:none;
+    animation:starRadarPulse 1.35s cubic-bezier(.16,.8,.3,1) infinite;
+  }
+  .prop-pin.sel-star::after{
+    border-color:#F59E0B;animation-delay:.65s;
+  }
   .prop-cluster{
     display:flex;align-items:center;justify-content:center;gap:4px;height:30px;width:100%;
     border-radius:999px;background:var(--wine);color:#FFF8EE;border:2px solid #FFFDF8;
@@ -891,7 +904,7 @@ svg.leaflet-image-layer.leaflet-interactive path {
   .map-badge .lg{display:flex;flex-wrap:wrap;gap:4px 10px;margin-top:5px}
   .map-badge .lg span{display:flex;align-items:center;gap:4px;white-space:nowrap}
   .map-badge .lg i{width:9px;height:9px;border-radius:50%;display:inline-block}
-  .map-badge .lg i.lg-prop{width:10px;height:10px;border-radius:3px;background:var(--wine)}
+  .map-badge .lg i.lg-prop{width:12px;height:12px;border-radius:0;background:transparent;color:var(--wine);font-style:normal;font-size:12px;line-height:12px;display:inline-flex;align-items:center;justify-content:center}
   .map-badge .lg i.lg-line{width:15px;height:3px;border-radius:2px;display:inline-block}
   .map-badge .lg i.lg-rail{width:10px;height:10px;border-radius:50%;background:#FFFDF8;border:2.5px solid #0B6FB5;box-sizing:border-box}
   .map-badge .lg i.lg-school{width:10px;height:10px;border-radius:2px;background:#1F1B16}
@@ -1307,7 +1320,10 @@ const STATUS_TXT = {new:'新增關注', cand:'手冊候選', viewed:'已實看'}
 
 function money(n){ return '$' + Number(n).toLocaleString(); }
 
-function houseSvg(){ return '<svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"><path d="M3 11.5 12 4l9 7.5"/><path d="M5.5 10v9.5h13V10"/><path d="M10 19.5v-5h4v5"/></svg>'; }
+function houseSvg(isSel){
+  const strokeCol = isSel ? '#DC2626' : '#FFFDF8';
+  return `<svg viewBox="0 0 24 24" width="22" height="22"><path d="M12 2.2l2.92 5.92 6.53.95-4.72 4.6 1.11 6.5L12 17.1l-5.84 3.07 1.11-6.5-4.72-4.6 6.53-.95L12 2.2z" fill="currentColor" stroke="${strokeCol}" stroke-width="1.85" stroke-linejoin="round"/></svg>`;
+}
 
 function popupHTML(p){
   const rows = p.listings.map(l => `
@@ -1328,12 +1344,13 @@ function popupHTML(p){
 }
 
 function makePin(p, atLatLng, zOff){
+  const isSel = (selectedId === p.id);
   const icon = L.divIcon({
     className:'',
-    html:`<div class="prop-pin${p.status === 'viewed' ? ' viewed' : ''}">${houseSvg()}</div>`,
-    iconSize:[30,30], iconAnchor:[15,15], popupAnchor:[0,-17]
+    html:`<div class="prop-pin${p.status === 'viewed' ? ' viewed' : ''}${isSel ? ' sel-star' : ''}" data-pin-id="${p.id}">${houseSvg(isSel)}</div>`,
+    iconSize:[26,26], iconAnchor:[13,13], popupAnchor:[0,-15]
   });
-  const m = L.marker(atLatLng, {icon, keyboard:false, zIndexOffset: zOff || 500});
+  const m = L.marker(atLatLng, {icon, keyboard:false, zIndexOffset: isSel ? 1500 : (zOff || 500)});
   m.bindPopup(popupHTML(p), {maxWidth:310, offset:[0,-8], autoPanPadding:[70,70]});
   m.on('click', ev => {
     if (suppressClick) return;
@@ -1800,13 +1817,19 @@ function onPropPicked(id, fromListOrLabel){
 }
 
 function openPopupFor(id){
+  selectedId = id;
+  renderProps();
   const m = pinById[id];
   if (!m) return;
   Object.keys(pinById).forEach(k => pinById[k].setZIndexOffset(k === id ? 1500 : (propById[k].status === 'viewed' ? 480 : 520)));
   m.openPopup();
-  selectedId = id;
   setCardActive(id);
   layoutLabels();
+  const p = propById[id];
+  const hp = document.getElementById('hintPill');
+  if (p && hp) {
+    hp.textContent = `★ 已在地图高亮定位：${p.name}（${p.district} · ${p.priceText}）`;
+  }
 }
 
 function setPropFilter(key, fly){
@@ -1849,7 +1872,7 @@ function computeAllBounds(){
 function buildLegend(){
   let h = '';
   KEYS.forEach(k => { h += `<span><i style="background:${BLOCKS[k].color}"></i>${BLOCKS[k].short}</span>`; });
-  h += '<span><i class="lg-rail"></i>港鐵站</span><span><i class="lg-prop"></i>關注樓盤</span><span><i class="lg-school"></i>校址</span>';
+  h += '<span><i class="lg-rail"></i>港鐵站</span><span><i class="lg-prop">★</i>關注樓盤</span><span><i class="lg-school"></i>校址</span>';
   MTR_LINES.forEach(l => { h += `<span><i class="lg-line" style="background:${l.color}"></i>${l.name}</span>`; });
   legendEl.innerHTML = h;
 }
