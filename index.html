@@ -3,7 +3,7 @@
 <head>
 <meta charset="UTF-8" />
 <meta name="viewport" content="width=device-width, initial-scale=1.0, minimum-scale=0.15, maximum-scale=5.0, user-scalable=yes" />
-<title>嘉诺撒圣心私立部 · 1.校车地铁楼盘图 ⇄ 2.严选房源总表 ⇄ 3.小四早间作息指南（V30.0 真实小区道路地图版）</title>
+<title>嘉诺撒圣心私立部 · 1.校车地铁楼盘图 ⇄ 2.严选房源总表 ⇄ 3.小四早间作息指南（V31.0 真实小区道路地图版）</title>
 <script src="leaflet_bundle.js?v=30.0"></script>
 <style>
   :root {
@@ -552,6 +552,24 @@
     box-shadow: 0 1px 4px rgba(29, 78, 216, 0.28);
   }
 
+  .t2-style-sep {
+    width: 1px;
+    background: #cbd5e1;
+    margin: 2px 1px;
+  }
+
+  .t2-style-btn.mtr-on {
+    background: #0f766e;
+    color: #ffffff;
+    box-shadow: 0 1px 4px rgba(15, 118, 110, 0.28);
+  }
+
+  .t2-style-btn.mtr-off {
+    background: #f1f5f9;
+    color: #94a3b8;
+    text-decoration: line-through;
+  }
+
   @keyframes t2StarRadar {
     0% { transform: translate(-50%, -50%) scale(0.42); opacity: 0.95; }
     100% { transform: translate(-50%, -50%) scale(2.65); opacity: 0; }
@@ -596,17 +614,18 @@
   }
 
   .t2-bus-pin {
-    width: 18px;
-    height: 18px;
+    width: 20px;
+    height: 20px;
     border-radius: 50%;
     color: #ffffff;
-    font-size: 9.5px;
-    font-weight: 800;
+    font-size: 10px;
+    font-weight: 900;
+    text-shadow: 0 1px 2px rgba(0, 0, 0, 0.55);
     display: flex;
     align-items: center;
     justify-content: center;
-    border: 1.6px solid #ffffff;
-    box-shadow: 0 1px 4px rgba(15, 23, 42, 0.32);
+    border: 2.1px solid #ffffff;
+    box-shadow: 0 2px 5px rgba(15, 23, 42, 0.42);
   }
 
   .t2-bus-pin.near-sel {
@@ -2462,7 +2481,7 @@ window.__SUPABASE_CONFIG__ = {
     <div class="hero-top-line">
       <h1>嘉诺撒圣心学校私立部（坚道34号）· 校车地铁楼盘图 &amp; 多人协同选房 &amp; 早间作息指南</h1>
       <div class="hero-right-group">
-        <span class="hero-badge">V30.0 书签三页版 · 真实小区道路地图 · 丝滑滚轮缩放 · 方案框单选</span>
+        <span class="hero-badge">V31.0 书签三页版 · 相邻校车线强撞色 · 可隐藏地铁线 · 方案框单选</span>
         <button type="button" class="cloud-mini-btn" style="background:rgba(16,185,129,0.32);border-color:rgba(110,231,183,0.6);" onclick="refreshListingsFeed(true)" title="同步全网最新上下架状态与租金变动">🔄 刷新房源</button>
         <span class="cloud-pill">
           <span class="cloud-dot syncing" id="cloudDot"></span>
@@ -2596,6 +2615,7 @@ window.__SUPABASE_CONFIG__ = {
             <button class="ctrl-btn" onclick="zoomBy(1.3)">＋</button>
             <button class="ctrl-btn" onclick="zoomBy(0.77)">－</button>
             <button class="ctrl-btn" onclick="clearRouteFilter()">全部线</button>
+            <button class="ctrl-btn" id="t2TopMtrBtn" onclick="toggleTab2Mtr(event)" title="显示或隐藏地图上的港铁线路与站点" style="color:#0f766e;border-color:#99f6e4;background:#f0fdfa;">🚇 隐藏地铁</button>
             <button class="ctrl-btn" onclick="resetMapWindow()" title="恢复默认左右比例与地图高度">重置比例</button>
             <button class="icon-toggle-btn" id="mapToggleBtn" type="button" onclick="toggleMapSection()" title="收起/展开地图">
               <svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><polyline points="5 8 10 13 15 8"></polyline></svg>
@@ -2608,9 +2628,11 @@ window.__SUPABASE_CONFIG__ = {
           <div class="canvas-wrap" id="canvasWrap">
             <div id="hkLeafletMap"></div>
             <div class="map-locator-toast" id="mapLocatorToast"></div>
-            <div class="t2-style-switch" id="t2StyleSwitch">
-              <button type="button" class="t2-style-btn active" id="t2StyleRoadBtn" onclick="setTab2MapStyle('road')" title="香港地政总署官方中文小区楼座与街道详图（最清晰看清小区与道路）">🏘️ 小区街道图</button>
-              <button type="button" class="t2-style-btn" id="t2StyleGrayBtn" onclick="setTab2MapStyle('gray')" title="同 Tab1 清爽浅灰底图 + 中文小区街道标注">🗺️ 清爽浅灰图</button>
+            <div class="t2-style-switch" id="t2StyleSwitch" onclick="event.stopPropagation()">
+              <button type="button" class="t2-style-btn active" id="t2StyleRoadBtn" onclick="setTab2MapStyle('road', event)" title="香港地政总署官方中文小区楼座与街道详图（最清晰看清小区与道路）">🏘️ 小区街道图</button>
+              <button type="button" class="t2-style-btn" id="t2StyleGrayBtn" onclick="setTab2MapStyle('gray', event)" title="同 Tab1 清爽浅灰底图 + 中文小区街道标注">🗺️ 清爽浅灰图</button>
+              <span class="t2-style-sep"></span>
+              <button type="button" class="t2-style-btn mtr-on" id="t2MtrToggleBtn" onclick="toggleTab2Mtr(event)" title="点击隐藏或显示港铁地铁线路与站点">🚇 地铁线</button>
             </div>
           </div>
           <div class="map-resize-right" id="mapResizeRight" title="左右拖动调整地图宽度（双击恢复默认）"></div>
@@ -3000,7 +3022,7 @@ const BUS_ROUTES = {
     ]
   },
   "R01_SSW": {
-    id: "R01_SSW", name: "① 柴湾·小西湾·杏花邨车(15站)", feeText: "$1,605/月（杏花邨直上东廊）", color: "#16a34a",
+    id: "R01_SSW", name: "① 柴湾·小西湾·杏花邨车(15站)", feeText: "$1,605/月（杏花邨直上东廊）", color: "#15803d",
     stops: [
       { name: "环翠道/柴湾站/富欣", lng: 114.24200, lat: 22.26450 },
       { name: "小西湾蓝湾半岛外(-8站)", lng: 114.25085, lat: 22.26628 },
@@ -3011,7 +3033,7 @@ const BUS_ROUTES = {
     ]
   },
   "R02_SWH": {
-    id: "R02_SWH", name: "② 西湾河·鰂鱼涌·康怡车(12站)", feeText: "$1,445/月（东廊20–25分）", color: "#0891b2",
+    id: "R02_SWH", name: "② 西湾河·鰂鱼涌·康怡车(12站)", feeText: "$1,445/月（东廊20–25分）", color: "#dc2626",
     stops: [
       { name: "爱东商场/峻峰花园", lng: 114.22777, lat: 22.28086 },
       { name: "西湾河嘉亨湾·逸涛湾(-8站)", lng: 114.22459, lat: 22.28508 },
@@ -3033,7 +3055,7 @@ const BUS_ROUTES = {
     ]
   },
   "R04_NP": {
-    id: "R04_NP", name: "④ 北角区专线(13站)", feeText: "$1,375/月（17–23分直达）", color: "#ef4444",
+    id: "R04_NP", name: "④ 北角区专线(13站)", feeText: "$1,375/月（17–23分直达）", color: "#7c3aed",
     stops: [
       { name: "歌顿道/电气道/城市花园", lng: 114.19220, lat: 22.28600 },
       { name: "和富中心/渣华道北角汇(-8站)", lng: 114.19850, lat: 22.29230 },
@@ -3045,7 +3067,7 @@ const BUS_ROUTES = {
     ]
   },
   "R05_WC": {
-    id: "R05_WC", name: "⑤ 北角半山·铜锣湾·湾仔线(17站)", feeText: "$1,135–1,495/月（最后8站10–16分）", color: "#f59e0b",
+    id: "R05_WC", name: "⑤ 北角半山·铜锣湾·湾仔线(17站)", feeText: "$1,135–1,495/月（最后8站10–16分）", color: "#d97706",
     stops: [
       { name: "宝马山/云景道/大坑道", lng: 114.19790, lat: 22.28670 },
       { name: "炮台山道富泽/豪廷峰(-9站)", lng: 114.19369, lat: 22.28758 },
@@ -3056,7 +3078,7 @@ const BUS_ROUTES = {
     ]
   },
   "R06_CH": {
-    id: "R06_CH", name: "⑥ 中环香港站·上环荷李活道(7站)", feeText: "$1,120/月（最便宜·7–10分）", color: "#10b981",
+    id: "R06_CH", name: "⑥ 中环香港站·上环荷李活道(7站)", feeText: "$1,120/月（最便宜·7–10分）", color: "#0f766e",
     stops: [
       { name: "中环机铁香港站(奥运接驳)", lng: 114.15800, lat: 22.28490 },
       { name: "大道中马百良/伟利商场", lng: 114.14950, lat: 22.28560 },
@@ -3066,7 +3088,7 @@ const BUS_ROUTES = {
     ]
   },
   "R07_SYP": {
-    id: "R07_SYP", name: "⑦ 西营盘德辅道西短途车(5站)", feeText: "$1,120/月（仅5站·10–13分）", color: "#14b8a6",
+    id: "R07_SYP", name: "⑦ 西营盘德辅道西短途车(5站)", feeText: "$1,120/月（仅5站·10–13分）", color: "#db2777",
     stops: [
       { name: "德辅道西均益二期", lng: 114.13828, lat: 22.28783 },
       { name: "德辅道西朝光街口/兆安大厦", lng: 114.14145, lat: 22.28813 },
@@ -3075,7 +3097,7 @@ const BUS_ROUTES = {
     ]
   },
   "R08_KT": {
-    id: "R08_KT", name: "⑧ 西环·石塘咀·坚尼地城车(11站)", feeText: "$1,120–1,135/月（泓都/广丰台最后2站）", color: "#2563eb",
+    id: "R08_KT", name: "⑧ 西环·石塘咀·坚尼地城车(11站)", feeText: "$1,120–1,135/月（泓都/广丰台最后2站）", color: "#1d4ed8",
     stops: [
       { name: "大道西通泰/石塘咀市政大厦", lng: 114.13605, lat: 22.28572 },
       { name: "卑路乍街再辉大厦/日本城", lng: 114.13012, lat: 22.28272 },
@@ -3085,7 +3107,7 @@ const BUS_ROUTES = {
     ]
   },
   "R09_BON": {
-    id: "R09_BON", name: "⑨ 般咸道·柏道半山短途车(5站)", feeText: "$1,120/月（仅5站·5–8分）", color: "#6366f1",
+    id: "R09_BON", name: "⑨ 般咸道·柏道半山短途车(5站)", feeText: "$1,120/月（仅5站·5–8分）", color: "#ea580c",
     stops: [
       { name: "般咸道颖章大厦(宁养台)", lng: 114.14086, lat: 22.28442 },
       { name: "柏道嘉丽苑/豫苑巴士站", lng: 114.14340, lat: 22.28425 },
@@ -3094,7 +3116,7 @@ const BUS_ROUTES = {
     ]
   },
   "R10_ML": {
-    id: "R10_ML", name: "⑩ 西半山线(蒲飞路·宝翠园·干德道)", feeText: "$1,120–1,295/月（注:满20人开）", color: "#8b5cf6",
+    id: "R10_ML", name: "⑩ 西半山线(蒲飞路·宝翠园·干德道)", feeText: "$1,120–1,295/月（注:满20人开）", color: "#65a30d",
     stops: [
       { name: "蒲飞路翰林轩/学士台", lng: 114.13023, lat: 22.28159 },
       { name: "宝翠园1,3,6座", lng: 114.13267, lat: 22.28474 },
@@ -3104,7 +3126,7 @@ const BUS_ROUTES = {
     ]
   },
   "R11_ALC": {
-    id: "R11_ALC", name: "⑪ 南区A：黄竹坑·鸭脷洲·海怡车(12站)", feeText: "$1,540–1,605/月（海怡后直飞）", color: "#db2777",
+    id: "R11_ALC", name: "⑪ 南区A：黄竹坑·鸭脷洲·海怡车(12站)", feeText: "$1,540–1,605/月（海怡后直飞）", color: "#0891b2",
     stops: [
       { name: "黄竹坑晋环对面/南涛阁", lng: 114.16884, lat: 22.24631 },
       { name: "鸭脷洲深湾轩/悦海华庭(-6站)", lng: 114.15850, lat: 22.24371 },
@@ -3114,7 +3136,7 @@ const BUS_ROUTES = {
     ]
   },
   "R12_POK": {
-    id: "R12_POK", name: "⑫ 南区B：香港仔·华富·置富·薄扶林(16站)", feeText: "$1,445–1,495/月（最后7站12–20分）", color: "#e11d48",
+    id: "R12_POK", name: "⑫ 南区B：香港仔·华富·置富·薄扶林(16站)", feeText: "$1,445–1,495/月（最后7站12–20分）", color: "#be123c",
     stops: [
       { name: "香港仔中心/逸港居/田湾", lng: 114.15459, lat: 22.24789 },
       { name: "华富邨/华贵邨", lng: 114.13928, lat: 22.25250 },
@@ -5000,6 +5022,7 @@ function savePersonalViewPrefs() {
       schemaVer: SCHEMA_VER,
       mode: state.mode,
       sort: state.sort,
+      showMtr: typeof tab2ShowMtr === "boolean" ? tab2ShowMtr : true,
       leftPaneW: document.getElementById("leftMapPane")?.style.width || "",
       mapH: document.getElementById("canvasWrap")?.style.height || ""
     }));
@@ -5711,6 +5734,7 @@ let tab2Map = null;
 let tab2Layers = null;
 let tab2BaseTiles = {};
 let tab2CurrentStyle = "road";
+let tab2ShowMtr = savedView.showMtr !== false;
 let mapHighlightAnim = { itemId: null, toastTimer: null };
 
 const ROUTE_TO_STATIC_BLOCK = {
@@ -5834,13 +5858,14 @@ function ensureTab2Map() {
   tab2BaseTiles.hkTcLabels.addTo(tab2Map);
 
   tab2Layers = {
-    mtr: L.layerGroup().addTo(tab2Map),
+    mtr: L.layerGroup(),
     busLines: L.layerGroup().addTo(tab2Map),
     busStops: L.layerGroup().addTo(tab2Map),
     connectors: L.layerGroup().addTo(tab2Map),
     props: L.layerGroup().addTo(tab2Map),
     school: L.layerGroup().addTo(tab2Map)
   };
+  if (tab2ShowMtr) tab2Layers.mtr.addTo(tab2Map);
 
   // Static MTR Network + West Kowloon High-Speed Rail Station
   const mtrStatic = (window.SHCSPS_MAP_STATIC && Array.isArray(window.SHCSPS_MAP_STATIC.MTR_LINES))
@@ -6018,7 +6043,41 @@ function ensureTab2Map() {
   return tab2Map;
 }
 
-function setTab2MapStyle(styleKey) {
+function syncTab2MtrToggleUI() {
+  const cornerBtn = document.getElementById("t2MtrToggleBtn");
+  if (cornerBtn) {
+    cornerBtn.classList.toggle("mtr-on", tab2ShowMtr);
+    cornerBtn.classList.toggle("mtr-off", !tab2ShowMtr);
+    cornerBtn.textContent = tab2ShowMtr ? "🚇 地铁线" : "🚇 地铁已隐";
+  }
+  const topBtn = document.getElementById("t2TopMtrBtn");
+  if (topBtn) {
+    topBtn.textContent = tab2ShowMtr ? "🚇 隐藏地铁" : "🚇 显示地铁";
+    topBtn.style.background = tab2ShowMtr ? "#f0fdfa" : "#f8fafc";
+    topBtn.style.color = tab2ShowMtr ? "#0f766e" : "#64748b";
+    topBtn.style.borderColor = tab2ShowMtr ? "#99f6e4" : "#cbd5e1";
+  }
+  const wkLg = document.getElementById("wkLegendLine");
+  if (wkLg) wkLg.style.display = tab2ShowMtr ? "block" : "none";
+}
+
+function toggleTab2Mtr(ev) {
+  if (ev) ev.stopPropagation();
+  ensureTab2Map();
+  tab2ShowMtr = !tab2ShowMtr;
+  if (tab2Map && tab2Layers && tab2Layers.mtr) {
+    if (tab2ShowMtr) {
+      if (!tab2Map.hasLayer(tab2Layers.mtr)) tab2Layers.mtr.addTo(tab2Map);
+    } else {
+      if (tab2Map.hasLayer(tab2Layers.mtr)) tab2Map.removeLayer(tab2Layers.mtr);
+    }
+  }
+  syncTab2MtrToggleUI();
+  savePersonalViewPrefs();
+}
+
+function setTab2MapStyle(styleKey, ev) {
+  if (ev) ev.stopPropagation();
   ensureTab2Map();
   if (!tab2Map) return;
   tab2CurrentStyle = styleKey === "gray" ? "gray" : "road";
@@ -6552,7 +6611,7 @@ function renderLegend() {
     `;
   }).join("");
 
-  document.getElementById("wkLegendLine").style.display = "block";
+  syncTab2MtrToggleUI();
 }
 
 function toggleRoute(rid) {
