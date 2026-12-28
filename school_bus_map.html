@@ -1584,9 +1584,9 @@ function layoutLabels(){
   let labelList = [];
   if (layProp && layLabels) {
     if (z >= DETAIL_ZOOM - 0.01) {
-      labelList = PROPS.filter(p => (propFilter === 'ALL' || p.district === propFilter) && pinPos[p.id]);
+      labelList = PROPS.filter(p => p.status !== 'viewed' && (propFilter === 'ALL' || p.district === propFilter) && pinPos[p.id]);
     } else {
-      labelList = PROPS.filter(p => overviewSingles.indexOf(p.id) >= 0 && (propFilter === 'ALL' || p.district === propFilter) && pinPos[p.id]);
+      labelList = PROPS.filter(p => p.status !== 'viewed' && overviewSingles.indexOf(p.id) >= 0 && (propFilter === 'ALL' || p.district === propFilter) && pinPos[p.id]);
     }
     // 只為視野內的圖釘放標籤（視野外的不會硬擠到邊緣）
     labelList = labelList.filter(p => {
@@ -2256,6 +2256,18 @@ window.addEventListener('message', ev => {
     const nk = normNameKey(d.item.name);
     const hit = PROPS.find(p => normNameKey(p.name) === nk);
     if (hit) onPropPicked(hit.id, true);
+  } else if (d.type === 'SHCSPS_PASS_ESTATES' && Array.isArray(d.passedEstates)) {
+    const passKeys = new Set(d.passedEstates.map(normNameKey));
+    PROPS.forEach(p => {
+      if (p._origStatus === undefined) p._origStatus = p.status;
+      if (passKeys.has(normNameKey(p.name))) {
+        p.status = 'viewed';
+      } else if (p._origStatus !== 'viewed') {
+        p.status = p._origStatus;
+      }
+    });
+    renderProps();
+    layoutLabels();
   }
 });
 </script>

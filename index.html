@@ -3,7 +3,7 @@
 <head>
 <meta charset="UTF-8" />
 <meta name="viewport" content="width=device-width, initial-scale=1.0, minimum-scale=0.15, maximum-scale=5.0, user-scalable=yes" />
-<title>嘉诺撒圣心私立部 · 1.校车地铁楼盘图 ⇄ 2.严选房源总表 ⇄ 3.小四早间作息指南（V41.0 极速丝滑滚动 · 按钮选中高对比版）</title>
+<title>嘉诺撒圣心私立部 · 1.校车地铁楼盘图 ⇄ 2.严选房源总表 ⇄ 3.小四早间作息指南（V42.0 淘汰盘灰星静默显示版）</title>
 <script src="leaflet_bundle.js?v=30.0"></script>
 <style>
   :root {
@@ -3135,7 +3135,7 @@ window.__SUPABASE_CONFIG__ = {
     <div class="hero-top-line">
       <h1>嘉诺撒圣心学校私立部（坚道34号）· 校车地铁楼盘图 &amp; 多人协同选房 &amp; 早间作息指南</h1>
       <div class="hero-right-group">
-        <span class="hero-badge">V41.0 书签三页版 · 极速丝滑滚动 · 按钮选中高对比与区域直达</span>
+        <span class="hero-badge">V42.0 书签三页版 · 淘汰房源灰星隐文字 · 极速丝滑滚动 · 搜索双端高亮</span>
         <button type="button" class="cloud-mini-btn" style="background:rgba(16,185,129,0.32);border-color:rgba(110,231,183,0.6);" onclick="refreshListingsFeed(true)" title="同步全网最新上下架状态与租金变动">🔄 刷新房源</button>
         <span class="cloud-pill">
           <span class="cloud-dot syncing" id="cloudDot"></span>
@@ -3169,7 +3169,7 @@ window.__SUPABASE_CONFIG__ = {
 
     <div class="doc-sheet" id="docSheet">
       <div id="pageViewBusMap" style="display:block;width:100%;">
-        <iframe id="busMapIframe" class="bus-map-iframe" src="school_bus_map.html?v=29.0" data-src="school_bus_map.html?v=29.0" title="嘉诺撒圣心学校私立部 · 校车 × 地铁 × 关注楼盘地图 2026-2027"></iframe>
+        <iframe id="busMapIframe" class="bus-map-iframe" src="school_bus_map.html?v=42.0" data-src="school_bus_map.html?v=42.0" title="嘉诺撒圣心学校私立部 · 校车 × 地铁 × 关注楼盘地图 2026-2027"></iframe>
       </div>
 
       <div id="pageViewRent" style="display:none;flex-direction:column;gap:7px;">
@@ -3441,6 +3441,7 @@ window.__SUPABASE_CONFIG__ = {
             <span><strong style="color:#e11d48;">★ 亮玫红星：</strong>在租房源</span>
             <span><strong style="color:#d97706;">★ 金星：</strong>自选收藏</span>
             <span><strong style="color:#7c3aed;">★ 紫星：</strong>中介推荐</span>
+            <span><strong style="color:#64748b;">★ 灰星：</strong>已淘汰(隐去文字)</span>
             <span id="wkLegendLine">◆ <strong>虚线：</strong>西九龙/东涌快轨</span>
           </div>
         </div>
@@ -6279,7 +6280,7 @@ function applyCloudRowsToMemoryAndDOM(rows, isFullLoad = false) {
       const ns = String(f.status || "");
       if (entry.status !== ns) {
         entry.status = ns;
-        if (state.tier === "FOLLOW") needFilterRefresh = true;
+        needFilterRefresh = true;
       }
     }
     if ("note" in f && !(`${r.item_key}::note` in PENDING_FIELD_VALS)) {
@@ -6313,6 +6314,7 @@ function applyCloudRowsToMemoryAndDOM(rows, isFullLoad = false) {
 
   persistLocalRowsCache();
   updateStarPillCount();
+  if (typeof syncPassedEstatesToTab1 === "function") syncPassedEstatesToTab1();
 
   if (isFullLoad) {
     renderAll();
@@ -7374,58 +7376,67 @@ function drawMap() {
     }
   }
 
-  // 4) Draw ALL Visible Properties as High-Contrast Double-Halo Five-Pointed Stars ★ (NO green stars! Rose-Red / Gold / Violet + crisp white outer halo!)
+  // 4) Draw ALL Visible Properties as High-Contrast Double-Halo Five-Pointed Stars ★ (Eliminated "pass" -> Gray Star ONLY, no permanent text!)
   visibleRows.forEach(it => {
     const pos = displayCoords[it.id] || [it.lat, it.lng];
     const isSel = it.id === state.selectedId;
+    const isPass = getItemStatus(it) === "pass";
     const starred = isItemStarred(it);
     const isAg = !!it.isAgentRec;
+    const isKwHit = !!state.q && !isPass;
 
-    const isKwHit = !!state.q;
-    // Non-green jewel colors + dark inner rim + bright white outer halo so every ★ pops off green parks, hills & roads!
+    // Non-green jewel colors + dark inner rim + bright white outer halo; eliminated ("pass") items render as muted gray five-pointed stars!
     let fillCol = isAg ? "#a855f7" : "#f43f5e";
     let strokeCol = isAg ? "#3b0764" : "#881337";
     let pxSize = 22;
     let strokeW = 1.65;
     let zOff = 600;
 
-    if (starred && !isSel) {
-      fillCol = isAg ? "#c084fc" : "#facc15";
-      strokeCol = isAg ? "#3b0764" : "#b91c1c";
-      pxSize = 25;
-      strokeW = 1.75;
-      zOff = 950;
-    }
-    if (isKwHit && !isSel) {
-      fillCol = "#fde047";
-      strokeCol = "#dc2626";
-      pxSize = 28;
-      strokeW = 1.95;
-      zOff = 1850;
-    }
-    if (isSel) {
-      fillCol = "#fde047";
-      strokeCol = "#dc2626";
-      pxSize = 31;
-      strokeW = 2.0;
-      zOff = 2200;
+    if (isPass) {
+      fillCol = "#94a3b8";
+      strokeCol = "#475569";
+      pxSize = isSel ? 24 : 19;
+      strokeW = 1.65;
+      zOff = isSel ? 1850 : 320;
+    } else {
+      if (starred && !isSel) {
+        fillCol = isAg ? "#c084fc" : "#facc15";
+        strokeCol = isAg ? "#3b0764" : "#b91c1c";
+        pxSize = 25;
+        strokeW = 1.75;
+        zOff = 950;
+      }
+      if (isKwHit && !isSel) {
+        fillCol = "#fde047";
+        strokeCol = "#dc2626";
+        pxSize = 28;
+        strokeW = 1.95;
+        zOff = 1850;
+      }
+      if (isSel) {
+        fillCol = "#fde047";
+        strokeCol = "#dc2626";
+        pxSize = 31;
+        strokeW = 2.0;
+        zOff = 2200;
+      }
     }
 
     const shortName = it.name.split("（")[0];
-    const pulseCls = isSel ? " sel-pulse" : (isKwHit ? " kw-pulse" : "");
+    const pulseCls = (isSel && !isPass) ? " sel-pulse" : (isKwHit ? " kw-pulse" : "");
     const mk = L.marker(pos, {
       keyboard: false,
       zIndexOffset: zOff,
       icon: L.divIcon({
         className: "",
-        html: `<div class="t2-star-pin${pulseCls}">${t2StarSvg(fillCol, strokeCol, pxSize, strokeW)}</div>`,
+        html: `<div class="t2-star-pin${pulseCls}" style="${isPass ? "opacity:0.86;" : ""}">${t2StarSvg(fillCol, strokeCol, pxSize, strokeW)}</div>`,
         iconSize: [pxSize, pxSize],
         iconAnchor: [pxSize / 2, pxSize / 2],
         popupAnchor: [0, -pxSize / 2 - 2]
       })
     });
 
-    if (isSel && !tab2ShowLabels) {
+    if (isSel && !tab2ShowLabels && !isPass) {
       mk.bindTooltip(`★ ${shortName} · HK$${it.rent.toLocaleString()}`, {
         permanent: true,
         direction: "top",
@@ -7433,7 +7444,8 @@ function drawMap() {
         className: "t2-sel-tip"
       });
     } else {
-      mk.bindTooltip(`★ ${shortName} · ${it.size}呎${it.rooms} · HK$${it.rent.toLocaleString()}`, {
+      const tipPrefix = isPass ? "❌已淘汰：" : "★ ";
+      mk.bindTooltip(`${tipPrefix}${shortName} · ${it.size}呎${it.rooms} · HK$${it.rent.toLocaleString()}`, {
         direction: "top",
         offset: [0, -10],
         className: "t2-tip"
@@ -7510,6 +7522,8 @@ function formatEstateShortCommute(it) {
 function buildEstateBestList() {
   const byEstate = new Map();
   visibleRows.forEach(it => {
+    // Eliminated ("pass" / ❌淘汰) properties show ONLY as gray five-pointed stars — NO floating text labels on map!
+    if (getItemStatus(it) === "pass") return;
     const ek = getEstateNameKey(it);
     if (!byEstate.has(ek)) byEstate.set(ek, []);
     byEstate.get(ek).push(it);
@@ -8923,6 +8937,23 @@ function escapeHtmlAttr(str) {
     .replace(/>/g, "&gt;");
 }
 
+function syncPassedEstatesToTab1() {
+  if (typeof notifyBusMapIframe !== "function") return;
+  const estMap = new Map();
+  getBaseWorkingPool().filter(x => !isItemDeleted(x)).forEach(it => {
+    const ek = getEstateNameKey(it);
+    if (!estMap.has(ek)) estMap.set(ek, []);
+    estMap.get(ek).push(it);
+  });
+  const passedEstates = [];
+  estMap.forEach((units, ek) => {
+    if (units.length > 0 && units.every(u => getItemStatus(u) === "pass")) {
+      passedEstates.push(ek);
+    }
+  });
+  notifyBusMapIframe({ type: "SHCSPS_PASS_ESTATES", passedEstates });
+}
+
 function cycleItemStatus(starKey, btn, ev) {
   ev.stopPropagation();
   const entry = getCollabEntry(starKey);
@@ -8930,13 +8961,23 @@ function cycleItemStatus(starKey, btn, ev) {
   const next = STATUS_CYCLE[(idx + 1) % STATUS_CYCLE.length];
   entry.status = next;
   const meta = STATUS_META[next] || STATUS_META[""];
-  btn.className = "status-pill" + (meta.cls ? " " + meta.cls : "");
-  btn.textContent = meta.label;
-  const tr = btn.closest("tr");
-  if (tr) tr.classList.toggle("row-pass", next === "pass");
+
+  // Sync both main table row and fullscreen top detail row if open
+  document.querySelectorAll(`.status-pill[data-starkey="${CSS.escape(starKey)}"]`).forEach(b => {
+    b.className = "status-pill" + (meta.cls ? " " + meta.cls : "");
+    b.textContent = meta.label;
+    const tr = b.closest("tr");
+    if (tr) tr.classList.toggle("row-pass", next === "pass");
+  });
+
   updateStarPillCount();
   pushCloudFieldNow(starKey, "status", next, false);
-  if (state.ms.zoneFlags.has("FOLLOW")) renderAll();
+  syncPassedEstatesToTab1();
+  if (state.ms.zoneFlags.has("FOLLOW")) {
+    renderAll();
+  } else {
+    drawMap();
+  }
 }
 
 function getBaseWorkingPool() {
