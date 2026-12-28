@@ -3,7 +3,7 @@
 <head>
 <meta charset="UTF-8" />
 <meta name="viewport" content="width=device-width, initial-scale=1.0, minimum-scale=0.15, maximum-scale=5.0, user-scalable=yes" />
-<title>嘉诺撒圣心私立部 · 1.校车地铁楼盘图 ⇄ 2.严选房源总表 ⇄ 3.小四早间作息指南（V39.0 全方案汇总与搜索双高亮版）</title>
+<title>嘉诺撒圣心私立部 · 1.校车地铁楼盘图 ⇄ 2.严选房源总表 ⇄ 3.小四早间作息指南（V40.0 新抓房源全量归并 · 丝滑秒选与双端地图高亮版）</title>
 <script src="leaflet_bundle.js?v=30.0"></script>
 <style>
   :root {
@@ -141,6 +141,103 @@
     padding: 0.5px 5px;
     border-radius: 999px;
     white-space: nowrap;
+  }
+
+  .region-strip-head {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 8px;
+    padding: 4px 10px 0;
+    border-top: 1px dashed var(--border-strong);
+    background: #f1f5f9;
+    font-size: 11px;
+    font-weight: 800;
+    color: #0f766e;
+  }
+
+  .region-guide-grid {
+    display: grid;
+    grid-template-columns: repeat(7, minmax(0, 1fr));
+    gap: 5px;
+    padding: 5px 10px 8px;
+    background: #f1f5f9;
+  }
+
+  @media (max-width: 1200px) {
+    .region-guide-grid {
+      grid-template-columns: repeat(4, minmax(0, 1fr));
+    }
+  }
+
+  @media (max-width: 680px) {
+    .region-guide-grid {
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+  }
+
+  .rg-card {
+    border: 1px solid #cbd5e1;
+    border-radius: 7px;
+    padding: 5px 7px;
+    background: #ffffff;
+    cursor: pointer;
+    transition: all 0.14s ease;
+    display: flex;
+    flex-direction: column;
+    gap: 2px;
+  }
+
+  .rg-card:hover {
+    border-color: #0d9488;
+    transform: translateY(-1px);
+    box-shadow: 0 2px 6px rgba(13, 148, 136, 0.14);
+  }
+
+  .rg-card.active {
+    border-color: #0f766e;
+    background: linear-gradient(135deg, #f0fdfa 0%, #ccfbf1 100%);
+    box-shadow: 0 0 0 2px rgba(15, 118, 110, 0.28);
+  }
+
+  .rg-head {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 3px;
+    font-size: 11px;
+    font-weight: 900;
+    color: var(--ink);
+  }
+
+  .rg-card.active .rg-head {
+    color: #0f766e;
+  }
+
+  .rg-cnt {
+    font-size: 9.4px;
+    font-weight: 800;
+    padding: 0.5px 5px;
+    border-radius: 999px;
+    background: #f0fdfa;
+    color: #0f766e;
+    border: 1px solid #99f6e4;
+    white-space: nowrap;
+  }
+
+  .rg-card.active .rg-cnt {
+    background: #0f766e;
+    color: #ffffff;
+    border-color: #0f766e;
+  }
+
+  .rg-desc {
+    font-size: 9.8px;
+    color: var(--muted);
+    line-height: 1.26;
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
   }
 
   .sg-desc {
@@ -913,6 +1010,16 @@
     font-weight: 700;
   }
 
+  .t2-prop-label .new-pill {
+    font-size: 9px;
+    line-height: 13px;
+    border-radius: 4px;
+    padding: 0 3.5px;
+    color: #ffffff;
+    background: linear-gradient(135deg, #ff1e56 0%, #ff6b00 100%);
+    font-weight: 800;
+  }
+
   .t2-prop-label .pr {
     margin-left: auto;
     padding-left: 6px;
@@ -1416,6 +1523,36 @@
     box-shadow: 0 2px 7px rgba(29, 78, 216, 0.26);
   }
 
+  .only-new-btn {
+    display: inline-flex;
+    align-items: center;
+    gap: 5px;
+    border: 1.5px solid #ea580c;
+    background: linear-gradient(90deg, #fff7ed 0%, #ffedd5 100%);
+    color: #c2410c;
+    font-size: 12px;
+    font-weight: 800;
+    padding: 4.5px 12px;
+    border-radius: 7px;
+    cursor: pointer;
+    box-shadow: 0 2px 6px rgba(234, 88, 12, 0.14);
+    transition: all 0.14s ease;
+  }
+
+  .only-new-btn:hover {
+    background: linear-gradient(135deg, #ea580c 0%, #dc2626 100%);
+    border-color: #c2410c;
+    color: #ffffff;
+    transform: translateY(-0.5px);
+  }
+
+  .only-new-btn.is-new-active {
+    background: linear-gradient(135deg, #ff1e56 0%, #ea580c 100%);
+    border-color: #be123c;
+    color: #ffffff;
+    box-shadow: 0 2px 8px rgba(225, 29, 72, 0.34);
+  }
+
   mark.kw-hl {
     background: linear-gradient(180deg, #fef08a 0%, #fde047 100%);
     color: #991b1b;
@@ -1863,13 +2000,17 @@
     word-break: break-word;
     overflow-wrap: anywhere;
     line-height: 1.34;
+    -webkit-user-select: text;
+    user-select: text;
   }
 
   tbody tr:hover {
     background: #eff6ff !important;
   }
 
-  tbody tr.selected-row {
+  tbody tr.selected-row,
+  tbody tr.row-is-new.selected-row,
+  tbody tr.row-agent-rec.selected-row {
     background: #dbeafe !important;
     outline: 2px solid #2563eb;
     outline-offset: -2px;
@@ -2954,7 +3095,7 @@ window.__SUPABASE_CONFIG__ = {
     <div class="hero-top-line">
       <h1>嘉诺撒圣心学校私立部（坚道34号）· 校车地铁楼盘图 &amp; 多人协同选房 &amp; 早间作息指南</h1>
       <div class="hero-right-group">
-        <span class="hero-badge">V39.0 书签三页版 · 全方案一键汇总 · 搜索词表格与地图双端高亮</span>
+        <span class="hero-badge">V40.0 书签三页版 · 新抓房源自动归并全方案与地图 · 丝滑秒选双端高亮</span>
         <button type="button" class="cloud-mini-btn" style="background:rgba(16,185,129,0.32);border-color:rgba(110,231,183,0.6);" onclick="refreshListingsFeed(true)" title="同步全网最新上下架状态与租金变动">🔄 刷新房源</button>
         <span class="cloud-pill">
           <span class="cloud-dot syncing" id="cloudDot"></span>
@@ -2988,7 +3129,7 @@ window.__SUPABASE_CONFIG__ = {
 
     <div class="doc-sheet" id="docSheet">
       <div id="pageViewBusMap" style="display:block;width:100%;">
-        <iframe id="busMapIframe" class="bus-map-iframe" src="school_bus_map.html?v=28.0" data-src="school_bus_map.html?v=28.0" title="嘉诺撒圣心学校私立部 · 校车 × 地铁 × 关注楼盘地图 2026-2027"></iframe>
+        <iframe id="busMapIframe" class="bus-map-iframe" src="school_bus_map.html?v=29.0" data-src="school_bus_map.html?v=29.0" title="嘉诺撒圣心学校私立部 · 校车 × 地铁 × 关注楼盘地图 2026-2027"></iframe>
       </div>
 
       <div id="pageViewRent" style="display:none;flex-direction:column;gap:7px;">
@@ -3048,6 +3189,60 @@ window.__SUPABASE_CONFIG__ = {
             <span class="sg-tag sc-agent" id="cnt-agent">紫底区分</span>
           </div>
           <div class="sg-desc">美联/中原/屋网实推盘 · <strong>同盘同价已合并标紫签；不同报价紫底单列对比</strong></div>
+        </div>
+      </div>
+      <div class="region-strip-head">
+        <span>📍 按区域划分快速看房（点击任意地区，表格与地图直接聚焦显示该地区全部房源；再次点击恢复全港）</span>
+      </div>
+      <div class="region-guide-grid" id="regionGuideGrid">
+        <div class="rg-card" data-zn="九龙奥运站" onclick="toggleRegionCardFilter('九龙奥运站', event)">
+          <div class="rg-head">
+            <span>九龙奥运</span>
+            <span class="rg-cnt" id="cnt-zn-oly">0套</span>
+          </div>
+          <div class="rg-desc" title="维港湾·君汇港·柏景湾·浪澄湾·港湾豪庭">维港湾·君汇港·浪澄湾·港湾豪庭</div>
+        </div>
+        <div class="rg-card" data-zn="西半山/中上环" onclick="toggleRegionCardFilter('西半山/中上环', event)">
+          <div class="rg-head">
+            <span>西半山·中上环</span>
+            <span class="rg-cnt" id="cnt-zn-cw">0套</span>
+          </div>
+          <div class="rg-desc" title="坚道·般咸道·柏道·荷李活道·聚贤居·蔚晴轩">坚道·般咸道·聚贤居·蔚晴轩</div>
+        </div>
+        <div class="rg-card" data-zn="西营盘/石塘咀/港大" onclick="toggleRegionCardFilter('西营盘/石塘咀/港大', event)">
+          <div class="rg-head">
+            <span>西营盘·港大</span>
+            <span class="rg-cnt" id="cnt-zn-syp">0套</span>
+          </div>
+          <div class="rg-desc" title="尚逸·艺里坊·广丰台·晓誉·学士台">尚逸·艺里坊·广丰台·学士台</div>
+        </div>
+        <div class="rg-card" data-zn="坚尼地城海旁" onclick="toggleRegionCardFilter('坚尼地城海旁', event)">
+          <div class="rg-head">
+            <span>坚尼地城</span>
+            <span class="rg-cnt" id="cnt-zn-kt">0套</span>
+          </div>
+          <div class="rg-desc" title="泓都·高逸华轩·益丰花园·坚城中心">泓都·高逸华轩·海旁校车尾站</div>
+        </div>
+        <div class="rg-card" data-zn="湾仔" onclick="toggleRegionCardFilter('湾仔', event)">
+          <div class="rg-head">
+            <span>湾仔·铜锣湾</span>
+            <span class="rg-cnt" id="cnt-zn-wc">0套</span>
+          </div>
+          <div class="rg-desc" title="尚翘峰·湾仔道·皇后大道东·近皇岗直巴">尚翘峰·皇后大道东·近直巴</div>
+        </div>
+        <div class="rg-card" data-zn="北角/太古/西湾河" onclick="toggleRegionCardFilter('北角/太古/西湾河', event)">
+          <div class="rg-head">
+            <span>北角·太古·西湾河</span>
+            <span class="rg-cnt" id="cnt-zn-east">0套</span>
+          </div>
+          <div class="rg-desc" title="嘉亨湾·逸涛湾·康怡·晓峰·海德园·杏花邨">嘉亨湾·康怡·晓峰·海德园</div>
+        </div>
+        <div class="rg-card" data-zn="南区海怡" onclick="toggleRegionCardFilter('南区海怡', event)">
+          <div class="rg-head">
+            <span>南区·黄竹坑</span>
+            <span class="rg-cnt" id="cnt-zn-south">0套</span>
+          </div>
+          <div class="rg-desc" title="海怡半岛·深湾轩·港岛南岸·鸭脷洲·澄天">海怡半岛·深湾轩·鸭脷洲</div>
         </div>
       </div>
     </div>
@@ -3114,6 +3309,7 @@ window.__SUPABASE_CONFIG__ = {
             <button type="button" class="t2-fs-pill" data-fssm="agent" onclick="selectFsScheme('agent')">🤝 中介推荐</button>
             <span class="t2-style-sep" style="height:16px;"></span>
             <button type="button" class="t2-fs-pill star-pill" id="t2FsStarBtn" onclick="toggleHeaderStarFilter()">☆ 只看收藏</button>
+            <button type="button" class="t2-fs-pill" id="t2FsNewBtn" onclick="toggleOnlyNewListingsFilter()" style="border-color:#fdba74;color:#c2410c;">🔥 仅看近期新抓盘</button>
             <select class="t2-fs-select" id="t2FsRouteSelect" onchange="selectFsRoute(this.value)" title="按校车子线路筛选高亮">
               <option value="">🚌 全部12条校车线</option>
             </select>
@@ -3221,7 +3417,10 @@ window.__SUPABASE_CONFIG__ = {
           <button type="button" class="all-schemes-btn is-all-active" id="showAllSchemesBtn" onclick="showAllSchemesInOneTable()">
             <span id="showAllSchemesBtnTxt">📋 显示所有方案房源</span>
           </button>
-          <span id="tableScopeHint" style="font-size:11.3px;font-weight:700;color:#475569;">当前已将全部方案房源汇总显示在同一张表内</span>
+          <button type="button" class="only-new-btn" id="onlyNewListingsBtn" onclick="toggleOnlyNewListingsFilter()" title="一键筛选查看全网近期自动新抓取的在租房源（再次点击恢复全部）">
+            <span id="onlyNewListingsBtnTxt">🔥 仅看近期新抓盘</span>
+          </button>
+          <span id="tableScopeHint" style="font-size:11.3px;font-weight:700;color:#475569;">当前已将全部方案（含近期新抓盘）汇总显示在同一张表与地图内</span>
         </div>
         <span id="searchMatchHint" style="display:none;font-size:11.2px;font-weight:800;color:#b45309;background:#fef3c7;border:1px solid #fcd34d;padding:2px 8px;border-radius:999px;"></span>
       </div>
@@ -5425,6 +5624,15 @@ function getActivePool() {
   return UNIFIED_LISTINGS;
 }
 
+function hasActiveTextSelection() {
+  try {
+    const sel = window.getSelection && window.getSelection();
+    return !!(sel && !sel.isCollapsed && String(sel.toString() || "").trim().length > 0);
+  } catch (e) {
+    return false;
+  }
+}
+
 // ==================== 4. 状态管理 + 永久防丢收藏 + Supabase 多人实时云协同引擎 ====================
 const APP_ID = "shcsps-rent";
 const SHARED_NS_PREFIX = "shcsps_rent::";
@@ -5475,6 +5683,8 @@ function getCollabEntry(itemKey) {
 function findAnyListingByStarKey(starKey) {
   const inUnified = UNIFIED_LISTINGS.find(x => getStarKey(x) === starKey);
   if (inUnified) return inUnified;
+  const inCrawled = CRAWLED_NEW_CANDIDATES.find(x => getStarKey(x) === starKey);
+  if (inCrawled) return inCrawled;
   const allArchive = [...OLYMPIC_LISTINGS, ...HELPER_DUAL_LISTINGS, ...HELPER_LISTINGS, ...LISTINGS];
   return allArchive.find(x => getStarKey(x) === starKey) || null;
 }
@@ -5610,6 +5820,7 @@ function createEmptyMsSets() {
 let state = {
   mode: "unified",
   onlyStarred: false,
+  onlyNew: false,
   ms: createEmptyMsSets(),
   tier: "ALL_MAIN",
   q: "",
@@ -5619,6 +5830,16 @@ let state = {
   mapCardMinimized: false,
   mapCardClosed: false
 };
+
+const REGION_CARD_DEFS = [
+  { zone: "九龙奥运站", cntId: "cnt-zn-oly", label: "九龙奥运" },
+  { zone: "西半山/中上环", cntId: "cnt-zn-cw", label: "西半山·中上环" },
+  { zone: "西营盘/石塘咀/港大", cntId: "cnt-zn-syp", label: "西营盘·港大" },
+  { zone: "坚尼地城海旁", cntId: "cnt-zn-kt", label: "坚尼地城" },
+  { zone: "湾仔", cntId: "cnt-zn-wc", label: "湾仔·铜锣湾" },
+  { zone: "北角/太古/西湾河", cntId: "cnt-zn-east", label: "北角·太古·西湾河" },
+  { zone: "南区海怡", cntId: "cnt-zn-south", label: "南区·黄竹坑" }
+];
 
 const SCHEME_DEFS = [
   { mode: "agent", short: "🤝中介推荐", cls: "sc-agent" },
@@ -5634,6 +5855,54 @@ function getItemSchemes(it) {
   return SCHEME_DEFS.filter(d => arr.includes(d.mode));
 }
 
+function focusMapOnCurrentVisibleRows(toastTitle = "") {
+  const sec = document.getElementById("mapSection");
+  if (sec && sec.classList.contains("is-collapsed")) {
+    sec.classList.remove("is-collapsed");
+    const lbl = document.getElementById("mapBtnLabel");
+    if (lbl) lbl.textContent = "隐藏地图";
+  }
+  ensureTab2Map();
+  if (!tab2Map) return;
+  tab2Map.invalidateSize({ pan: false });
+
+  if (!visibleRows.length) {
+    drawMap();
+    return;
+  }
+
+  if (!visibleRows.some(x => x.id === state.selectedId)) {
+    state.selectedId = visibleRows[0].id;
+    updateSelectedRowDOM();
+    renderLegend();
+    renderFsSelectedPropPanel();
+  }
+
+  const lats = visibleRows.map(r => r.lat);
+  const lngs = visibleRows.map(r => r.lng);
+  const span = Math.max(Math.max(...lats) - Math.min(...lats), Math.max(...lngs) - Math.min(...lngs));
+  if (span < 0.0028) {
+    const avgLat = lats.reduce((a, b) => a + b, 0) / lats.length;
+    const avgLng = lngs.reduce((a, b) => a + b, 0) / lngs.length;
+    tab2Map.flyTo([avgLat, avgLng], 16.25, { duration: 0.45 });
+  } else {
+    const pts = visibleRows.map(r => [r.lat, r.lng]);
+    tab2Map.flyToBounds(L.latLngBounds(pts), { padding: [42, 42], maxZoom: 15.85, duration: 0.45 });
+  }
+  drawMap();
+  tab2Map.once("moveend", () => { drawMap(); });
+
+  if (toastTitle) {
+    const toast = document.getElementById("mapLocatorToast");
+    if (toast) {
+      toast.textContent = `${toastTitle}（共 ${visibleRows.length} 套在租房源）`;
+      toast.classList.add("show");
+      if (mapHighlightAnim.toastTimer) clearTimeout(mapHighlightAnim.toastTimer);
+      mapHighlightAnim.toastTimer = setTimeout(() => toast.classList.remove("show"), 3000);
+    }
+  }
+}
+
 function toggleSchemeCardFilter(schemeMode, ev) {
   if (ev) ev.stopPropagation();
   const s = state.ms.schemes;
@@ -5642,12 +5911,85 @@ function toggleSchemeCardFilter(schemeMode, ev) {
   s.clear();
   if (!wasOnlyThis) {
     s.add(schemeMode);
-    if (schemeMode === "olympic") zoomPreset("olympic");
-    else if (schemeMode === "agent") zoomPreset("core");
+    // If an active region filter has 0 houses in this scheme, auto-clear region filter so scheme always shows results!
+    if (state.ms.zones.size > 0 && getFilteredRows().length === 0) {
+      state.ms.zones.clear();
+    }
   }
   renderOpenMsMenuContent();
   syncHeaderControlsUI();
   renderAll();
+  if (!wasOnlyThis) {
+    const scDef = SCHEME_DEFS.find(d => d.mode === schemeMode);
+    focusMapOnCurrentVisibleRows(`📌 已切换至【${scDef ? scDef.short : schemeMode}】`);
+  } else {
+    zoomPreset("all");
+  }
+}
+
+function toggleRegionCardFilter(zoneKey, ev) {
+  if (ev) ev.stopPropagation();
+  const zSet = state.ms.zones;
+  const wasOnlyThis = (zSet.size === 1 && zSet.has(zoneKey));
+  zSet.clear();
+  if (!wasOnlyThis) {
+    zSet.add(zoneKey);
+    // If another narrow filter (like incompatible scheme or search) yields 0 rows for this region, relax it so region always displays!
+    if (getFilteredRows().length === 0) {
+      state.ms.schemes.clear();
+      if (getFilteredRows().length === 0) {
+        state.onlyNew = false;
+        state.ms.zoneFlags.delete("ONLY_NEW");
+        state.onlyStarred = false;
+        state.q = "";
+        const si = document.getElementById("searchInput");
+        if (si) si.value = "";
+      }
+    }
+  }
+  renderOpenMsMenuContent();
+  syncHeaderControlsUI();
+  renderAll();
+  const regDef = REGION_CARD_DEFS.find(r => r.zone === zoneKey);
+  if (!wasOnlyThis) {
+    focusMapOnCurrentVisibleRows(`📍 地图已聚焦【${regDef ? regDef.label : zoneKey}】片区`);
+  } else {
+    zoomPreset("all");
+  }
+  notifyBusMapIframe({ type: "SHCSPS_FILTER_REGION", zone: wasOnlyThis ? "ALL" : zoneKey });
+}
+
+function toggleOnlyNewListingsFilter(ev) {
+  if (ev) ev.stopPropagation();
+  state.onlyNew = !state.onlyNew;
+  if (state.onlyNew) {
+    state.ms.zoneFlags.add("ONLY_NEW");
+    // If current narrow filters hide all new listings, relax them so new listings show immediately
+    if (getFilteredRows().length === 0) {
+      state.ms.schemes.clear();
+      state.ms.zones.clear();
+      state.onlyStarred = false;
+    }
+  } else {
+    state.ms.zoneFlags.delete("ONLY_NEW");
+  }
+  renderOpenMsMenuContent();
+  syncHeaderControlsUI();
+  renderAll();
+  if (state.onlyNew) {
+    focusMapOnCurrentVisibleRows("🔥 已筛选近期自动新抓房源");
+  } else {
+    zoomPreset("all");
+  }
+}
+
+function notifyBusMapIframe(payload) {
+  try {
+    const ifr = document.getElementById("busMapIframe");
+    if (ifr && ifr.contentWindow) {
+      ifr.contentWindow.postMessage(payload, "*");
+    }
+  } catch (e) {}
 }
 
 function jumpToScheme(targetMode, starKey, ev) {
@@ -5930,7 +6272,7 @@ function applyCloudRowsToMemoryAndDOM(rows, isFullLoad = false) {
 
   if (isFullLoad) {
     renderAll();
-  } else if (needFilterRefresh && (!document.activeElement || !document.activeElement.classList.contains("collab-note-inp"))) {
+  } else if (needFilterRefresh && !hasActiveTextSelection() && (!document.activeElement || !document.activeElement.classList.contains("collab-note-inp"))) {
     renderAll();
   }
 }
@@ -6012,8 +6354,119 @@ async function unlockWithPasscode(passcode) {
   startLiveSyncLoop();
 }
 
-// ==================== 4B. 全网房源上下架状态与租金变动同步引擎（仅保留精选与中介盘，可选展开新抓盘） ====================
+// ==================== 4B. 全网房源上下架状态、新抓房源全量归并与租金变动同步引擎 ====================
 const CRAWLED_NEW_CANDIDATES = [];
+
+function canonicalizeZoneForItem(rawZone, nameStr, addrStr, modesArr) {
+  const z = String(rawZone || "").trim();
+  const validZones = ["九龙奥运站", "西半山/中上环", "西营盘/石塘咀/港大", "坚尼地城海旁", "湾仔", "北角/太古/西湾河", "南区海怡"];
+  if (validZones.includes(z)) return z;
+
+  const txt = `${z} ${nameStr || ""} ${addrStr || ""}`;
+  if ((modesArr || []).includes("olympic") || /奥运|大角咀|港湾豪庭|浪澄湾|维港湾|君汇港|柏景湾|帝柏海湾|海桃湾|凯帆轩|利奥坊/.test(txt)) {
+    return "九龙奥运站";
+  }
+  if (/黄竹坑|南区|海怡|深湾轩|鸭脷洲|香港仔|薄扶林|置富|华富|华贵|田湾|澄天|倚南/.test(txt)) {
+    return "南区海怡";
+  }
+  if (/坚尼地城|坚弥地城|泓都|高逸华轩|益丰|坚城|加多近|卑路乍/.test(txt)) {
+    return "坚尼地城海旁";
+  }
+  if (/西营盘|石塘咀|港大|尚逸|艺里坊|广丰台|晓誉|学士台|德辅道西|第三街|第一街/.test(txt)) {
+    return "西营盘/石塘咀/港大";
+  }
+  if (/西半山|中半山|般咸道|柏道|坚道|英辉台|干德道|罗便臣道|上环|中环|荷李活|聚贤居/.test(txt)) {
+    return "西半山/中上环";
+  }
+  if (/湾仔|铜锣湾|大坑|跑马地|天后|尚翘峰|皇后大道东/.test(txt)) {
+    return "湾仔";
+  }
+  if (/北角|炮台山|鰂鱼涌|太古|康怡|西湾河|筲箕湾|杏花|柴湾|小西湾|嘉亨湾|逸涛湾|海德园|晓峰/.test(txt)) {
+    return "北角/太古/西湾河";
+  }
+  return "西半山/中上环";
+}
+
+function inferSchemesForCrawledListing(nl, canonZone) {
+  const s = new Set(Array.isArray(nl.modes) ? nl.modes : []);
+  const rmTxt = `${nl.rooms || ""} ${nl.helperType || ""} ${nl.name || ""}`;
+  const is3BrOrMaid = /[34]房|工人|储物/.test(rmTxt);
+  const rent = Number(nl.rent) || 0;
+  const wk = Number(nl.wkMins) || 99;
+
+  if (canonZone === "九龙奥运站") {
+    s.add("olympic");
+    if (is3BrOrMaid && rent <= 33500) {
+      s.add("helper");
+    }
+  } else {
+    if (is3BrOrMaid && rent <= 33500) {
+      s.add("helper");
+      if (wk <= 27) s.add("helperDual");
+    } else if (/2房|两房/.test(rmTxt) && rent <= 30500) {
+      s.add("schoolOnly");
+      if (wk <= 27) s.add("dual");
+    }
+  }
+  if (s.size === 0) {
+    s.add(canonZone === "九龙奥运站" ? "olympic" : "schoolOnly");
+  }
+  return Array.from(s);
+}
+
+function ensureValidLatLngForListing(cand) {
+  let lat = Number(cand.lat);
+  let lng = Number(cand.lng);
+  if (lat > 100 && lng < 30) {
+    const tmp = lat; lat = lng; lng = tmp;
+  }
+  if (Number.isFinite(lat) && Number.isFinite(lng) && lat >= 22.18 && lat <= 22.56 && lng >= 113.82 && lng <= 114.45) {
+    cand.lat = lat;
+    cand.lng = lng;
+    return true;
+  }
+  // Fallback 1: match same estate name in existing listings
+  const estKey = getEstateNameKey(cand);
+  const matchEst = UNIFIED_LISTINGS.find(x => getEstateNameKey(x) === estKey && Number.isFinite(x.lat) && Number.isFinite(x.lng));
+  if (matchEst) {
+    cand.lat = matchEst.lat;
+    cand.lng = matchEst.lng;
+    return true;
+  }
+  // Fallback 2: Olympic MTR or route stop
+  if (cand.zone === "九龙奥运站") {
+    cand.lat = OLYMPIC_MTR_COORD.lat;
+    cand.lng = OLYMPIC_MTR_COORD.lng;
+    return true;
+  }
+  const rt = BUS_ROUTES[resolveRouteId(cand)];
+  if (rt && rt.stops && rt.stops.length > 0) {
+    cand.lat = rt.stops[0].lat;
+    cand.lng = rt.stops[0].lng;
+    return true;
+  }
+  return false;
+}
+
+function normalizeCrawledListing(nl) {
+  if (!nl) return null;
+  const addrCheck = `${nl.name || ""} ${nl.addr || ""}`;
+  // Guard against non-target Kowloon districts (e.g. Hammer Hill Rd Diamond Hill)
+  if (/斧山道|钻石山|黄大仙|将军澳|元朗|屯门/.test(addrCheck)) return null;
+
+  const canonZone = canonicalizeZoneForItem(nl.zone, nl.name, nl.addr, nl.modes);
+  const schemes = inferSchemesForCrawledListing(nl, canonZone);
+  const cand = Object.assign({}, nl, {
+    zone: canonZone,
+    isNew: true,
+    schemes,
+    tier: nl.tier || nl.olyTier || nl.hdTier || nl.helperTier || nl.schoolTier || "A",
+    badge: nl.badge || nl.olyBadge || nl.hdBadge || nl.helperBadge || nl.schoolBadge || "全网新盘"
+  });
+  cand.routeId = resolveRouteId(cand);
+  if (!ensureValidLatLngForListing(cand)) return null;
+  return cand;
+}
 
 function applyLiveFeedPayload(feed) {
   if (!feed || typeof feed !== "object") return { addedCnt: 0, offCnt: 0, priceCnt: 0 };
@@ -6045,44 +6498,45 @@ function applyLiveFeedPayload(feed) {
     }
   });
 
-  // Store newly crawled unstarred candidates separately (only shown if user explicitly picks "🔥查看全网新抓候选盘" or stars one!)
+  // Automatically normalize & unify ALL newly crawled listings into UNIFIED_LISTINGS (and map + schemes!)
   let addedCnt = 0;
   (feed.newListings || []).forEach(nl => {
     const sk = getStarKey(nl);
     if (!sk || DYNAMIC_INJECTED_KEYS.has(sk)) return;
     if (UNIFIED_LISTINGS.some(x => getStarKey(x) === sk)) return;
+    const cand = normalizeCrawledListing(nl);
+    if (!cand) return;
     DYNAMIC_INJECTED_KEYS.add(sk);
     addedCnt++;
-    const cand = Object.assign({}, nl, {
-      isNew: true,
-      schemes: nl.modes || ["schoolOnly"],
-      tier: nl.olyTier || nl.hdTier || nl.helperTier || nl.schoolTier || "A",
-      badge: nl.olyBadge || nl.hdBadge || nl.helperBadge || nl.schoolBadge || "全网新盘"
-    });
     CRAWLED_NEW_CANDIDATES.push(cand);
-    // If user already starred this new candidate previously, keep it in UNIFIED_LISTINGS!
-    if (isItemStarred(cand)) {
-      UNIFIED_LISTINGS.push(cand);
-    }
+    UNIFIED_LISTINGS.push(cand);
   });
 
   const badge = document.getElementById("feedUpdatedBadge");
   if (badge && LIVE_FEED_UPDATED_AT) {
-    badge.textContent = `全网巡检更新：${LIVE_FEED_UPDATED_AT} · 默认按房租+校车总账升序`;
+    badge.textContent = `全网巡检更新：${LIVE_FEED_UPDATED_AT} · 新抓房源已同步入表与地图`;
   }
   updateTabCounts();
   renderAll();
+  notifyBusMapIframe({ type: "SHCSPS_FEED_UPDATED", feed });
   return { addedCnt, offCnt: OFF_MARKET_KEYS.size, priceCnt };
 }
 
 function updateTabCounts() {
-  const activeItems = UNIFIED_LISTINGS.filter(it => !isItemDeleted(it));
+  const activeItems = UNIFIED_LISTINGS.filter(it => !isItemDeleted(it) && (!isItemOffMarket(it) || isItemStarred(it)));
   ["dual", "schoolOnly", "helper", "helperDual", "olympic", "agent"].forEach(sm => {
     const el = document.getElementById("cnt-" + sm);
     if (!el) return;
     const cnt = activeItems.filter(it => (it.schemes || []).includes(sm)).length;
     const labelPrefix = sm === "agent" ? "紫底区分" : (sm === "olympic" ? "$20k–32k" : (["dual", "schoolOnly"].includes(sm) ? "≤3万" : "≤3.3万"));
     el.textContent = `${labelPrefix} · ${cnt}套`;
+  });
+
+  REGION_CARD_DEFS.forEach(reg => {
+    const el = document.getElementById(reg.cntId);
+    if (!el) return;
+    const cnt = activeItems.filter(it => it.zone === reg.zone).length;
+    el.textContent = `${cnt}套`;
   });
 }
 
@@ -6104,10 +6558,12 @@ async function refreshListingsFeed(showToast = false) {
 
     if (showToast && toast) {
       const offInPool = UNIFIED_LISTINGS.filter(x => isItemOffMarket(x) && !isItemDeleted(x)).length;
+      const newActiveCnt = UNIFIED_LISTINGS.filter(x => x.isNew && !isItemDeleted(x) && (!isItemOffMarket(x) || isItemStarred(x))).length;
       toast.style.display = "flex";
       toast.innerHTML = `
-        <span>✅ <strong>房源状态刷新完成！</strong>已核验全网 <strong>${(feed.scannedTotal || 3565).toLocaleString()}</strong> 套在租盘（${feed.updatedAt || "刚刚"}）· 当前精选总表已下架 <strong>${offInPool}</strong> 套 · 另有全网新抓候选盘 <strong style="color:#c2410c;">${CRAWLED_NEW_CANDIDATES.length}</strong> 套（可在首行「屋苑」下拉框点选查看）</span>
+        <span>✅ <strong>房源状态刷新完成！</strong>已核验全网 <strong>${(feed.scannedTotal || 3565).toLocaleString()}</strong> 套在租盘（${feed.updatedAt || "刚刚"}）· 近期自动新抓 <strong style="color:#c2410c;">${newActiveCnt}</strong> 套已自动归并至对应方案、表格与地图 · 已下架折叠 <strong>${offInPool}</strong> 套</span>
         <span style="display:inline-flex;gap:8px;align-items:center;">
+          <button type="button" class="ctrl-btn" style="border-color:#ea580c;color:#c2410c;background:#fff7ed;" onclick="if(!state.onlyNew) toggleOnlyNewListingsFilter();">🔥 仅看新抓盘(${newActiveCnt})</button>
           <a href="https://github.com/Hero-HH175/shcsps-rent/actions/workflows/refresh_listings.yml" target="_blank" rel="noopener noreferrer" style="color:#0284c7;font-weight:800;text-decoration:none;">⚡触发GitHub实时重抓 ↗</a>
           <button type="button" class="ctrl-btn" onclick="document.getElementById('refreshToast').style.display='none'">收起</button>
         </span>
@@ -6945,8 +7401,8 @@ function drawMap() {
       fsPropPanelOpen = true;
       state.selectedId = it.id;
       state.activeRoute = null;
+      updateSelectedRowDOM();
       renderLegend();
-      renderTableOnly();
       renderFsSelectedPropPanel();
       if (tab2Map) {
         tab2Map.invalidateSize({ pan: false });
@@ -6955,6 +7411,7 @@ function drawMap() {
         }
       }
       triggerMapHighlightPulse(it);
+      notifyBusMapIframe({ type: "SHCSPS_SELECT_LISTING", item: { id: it.id, name: it.name, lat: it.lat, lng: it.lng, zone: it.zone } });
       if (!document.body.classList.contains("tab2-map-fs")) {
         const rowEl = document.getElementById("row-" + it.id);
         if (rowEl) rowEl.scrollIntoView({ behavior: "smooth", block: "nearest" });
@@ -7018,17 +7475,21 @@ function buildEstateBestList() {
   byEstate.forEach((units, estateName) => {
     const sorted = [...units].sort((a, b) => calcEstateValueScore(a) - calcEstateValueScore(b));
     const best = sorted[0];
+    const selUnit = units.find(u => u.id === state.selectedId) || null;
+    const displayUnit = selUnit || best;
     const minRent = Math.min(...units.map(u => u.rent));
-    const hasSel = units.some(u => u.id === state.selectedId);
+    const hasSel = !!selUnit;
     const hasStar = units.some(u => isItemStarred(u));
-    const pos = tab2DisplayCoords[best.id] || [best.lat, best.lng];
+    const hasNew = units.some(u => !!u.isNew);
+    const pos = tab2DisplayCoords[displayUnit.id] || [displayUnit.lat, displayUnit.lng];
     out.push({
       estateName,
-      best,
+      best: displayUnit,
       count: units.length,
       minRent,
       hasSel,
       hasStar,
+      hasNew,
       score: calcEstateValueScore(best),
       lat: pos[0],
       lng: pos[1]
@@ -7087,27 +7548,30 @@ function layoutTab2EstateLabels() {
   obstacles.push({ x: 4, y: H - 38, w: Math.min(W - 8, 295), h: 34 }); // bottom-left style bar
   obstacles.push({ x: W - 46, y: 6, w: 42, h: 112 }); // top-right zoom +/- and fullscreen icon button
 
-  const placedRects = [];
-  const dirs = [0, 180, -90, 90, -36, -144, 36, 144, -64, -116, 64, 116];
-  const gaps = [8, 22, 40, 62, 88, 118, 152, 192];
+  const isKwActive = !!state.q;
 
-  estates.forEach(eg => {
+  // Pass 1 (DOM Write Batch): Build all label DOM nodes in one DocumentFragment to avoid layout thrashing!
+  const frag = document.createDocumentFragment();
+  const pending = estates.map(eg => {
     const it = eg.best;
     const rt = BUS_ROUTES[resolveRouteId(it)] || BUS_ROUTES.R06_CH;
-    const borderCol = it.isAgentRec ? "#7c3aed" : rt.color;
+    const borderCol = it.isAgentRec ? "#7c3aed" : (it.isNew ? "#ea580c" : rt.color);
     const psf = Math.round(it.rent / Math.max(300, it.size || 450));
     const rmTxt = formatEstateShortRoom(it);
     const commTxt = formatEstateShortCommute(it);
-    const priceSuffix = (eg.count > 1 && it.rent === eg.minRent) ? "起" : "";
-    const cntBadge = eg.count > 1 ? `<span class="cnt">优选/${eg.count}套</span>` : "";
-
-    const isKwActive = !!state.q;
+    const priceSuffix = (!eg.hasSel && eg.count > 1 && it.rent === eg.minRent) ? "起" : "";
+    const cntBadge = eg.count > 1 ? `<span class="cnt">${eg.hasSel ? `已选/${eg.count}套` : `优选/${eg.count}套`}</span>` : "";
+    const newBadge = (it.isNew || eg.hasNew) ? `<span class="new-pill">🔥新</span>` : "";
     const estDispHtml = isKwActive ? highlightSearchHtml(eg.estateName, state.q) : eg.estateName;
+
     const el = document.createElement("div");
     el.className = "t2-ovl-item t2-prop-label" + (eg.hasSel ? " sel" : "") + (isKwActive ? " kw-match" : "");
     el.style.borderLeftColor = borderCol;
+    el.style.left = "-9999px";
+    el.style.top = "-9999px";
     el.innerHTML = `
       <div class="pl1">
+        ${newBadge}
         <b>${estDispHtml}</b>
         <span class="rm">${rmTxt}</span>
         ${cntBadge}
@@ -7118,12 +7582,24 @@ function layoutTab2EstateLabels() {
         <span class="hint">${commTxt}</span>
       </div>
     `;
-    el.style.left = "-9999px";
-    el.style.top = "-9999px";
-    ovl.appendChild(el);
+    frag.appendChild(el);
+    return { eg, it, el, borderCol, w: 0, h: 0 };
+  });
+  ovl.appendChild(frag);
 
-    const w = el.offsetWidth;
-    const h = el.offsetHeight;
+  // Pass 2 (Single DOM Read Batch): Measure all widths & heights in one layout pass!
+  for (let i = 0; i < pending.length; i++) {
+    pending[i].w = pending[i].el.offsetWidth;
+    pending[i].h = pending[i].el.offsetHeight;
+  }
+
+  // Pass 3 (Pure Memory Placement + Batch Style Write):
+  const placedRects = [];
+  const dirs = [0, 180, -90, 90, -36, -144, 36, 144, -64, -116, 64, 116];
+  const gaps = [8, 22, 40, 62, 88, 118, 152, 192];
+  const svgFrag = document.createDocumentFragment();
+
+  pending.forEach(({ eg, it, el, borderCol, w, h }) => {
     const ax = eg._ax, ay = eg._ay;
     let best = null;
 
@@ -7160,7 +7636,6 @@ function layoutTab2EstateLabels() {
       best = { left: fx, top: fy, rect: fRect, labelOv: fOv, leader: 14 };
     }
 
-    // At zoomed-out overview, hide crowded lower-priority cards that would overlap existing cards (selected or searched cards always stay!)
     const maxAllowOv = z >= 14.8 ? w * h * 0.28 : w * h * 0.08;
     if (!eg.hasSel && !isKwActive && best.labelOv > maxAllowOv) {
       el.remove();
@@ -7185,7 +7660,7 @@ function layoutTab2EstateLabels() {
       lineEl.setAttribute("stroke-width", eg.hasSel ? "1.6" : "1.25");
       lineEl.setAttribute("stroke-opacity", eg.hasSel ? "0.85" : "0.65");
       lineEl.setAttribute("stroke-linecap", "round");
-      ovlSvg.appendChild(lineEl);
+      svgFrag.appendChild(lineEl);
     }
 
     el.addEventListener("click", ev => {
@@ -7208,6 +7683,8 @@ function layoutTab2EstateLabels() {
       h
     });
   });
+
+  ovlSvg.appendChild(svgFrag);
 }
 
 function positionTab2EstateLabels() {
@@ -7241,8 +7718,10 @@ function focusItemOnMap(it) {
 
   // Zoom right to neighborhood street & estate level (z >= 16.3) so towers, roads & bus stops are crystal clear!
   const targetZoom = Math.max(tab2Map.getZoom(), 16.35);
-  tab2Map.flyTo([it.lat, it.lng], Math.min(17.5, targetZoom), { duration: 0.5 });
+  const pos = (tab2DisplayCoords && tab2DisplayCoords[it.id]) ? tab2DisplayCoords[it.id] : [it.lat, it.lng];
+  tab2Map.flyTo(pos, Math.min(17.5, targetZoom), { duration: 0.45 });
   triggerMapHighlightPulse(it);
+  tab2Map.once("moveend", () => { drawMap(); });
 }
 
 function zoomPreset(type) {
@@ -7316,6 +7795,13 @@ function syncFsFilterBarUI() {
   if (starBtn) {
     starBtn.classList.toggle("active", !!state.onlyStarred);
     starBtn.textContent = state.onlyStarred ? "★ 已筛收藏" : "☆ 只看收藏";
+  }
+
+  const newBtn = document.getElementById("t2FsNewBtn");
+  if (newBtn) {
+    const newCnt = UNIFIED_LISTINGS.filter(x => x.isNew && !isItemDeleted(x) && (!isItemOffMarket(x) || isItemStarred(x))).length;
+    newBtn.classList.toggle("active", !!state.onlyNew);
+    newBtn.textContent = state.onlyNew ? `🔥 已筛新抓(${newCnt})` : `🔥 仅看新抓(${newCnt})`;
   }
 
   const fsSearch = document.getElementById("t2FsSearchInput");
@@ -7713,6 +8199,7 @@ function toggleRoute(rid) {
 
 function resetFilterStateForMode() {
   state.onlyStarred = false;
+  state.onlyNew = false;
   state.ms = createEmptyMsSets();
   state.tier = "ALL_MAIN";
   state.sort = "total_asc";
@@ -7760,11 +8247,12 @@ const MS_COL_SCHEMA = {
         ]
       },
       {
-        header: "跟进状态 / 扩展盘源",
+        header: "跟进状态 / 近期新盘筛选",
         setKey: "zoneFlags",
         options: [
           ["FOLLOW", "📞 仅看待约看 / 重点谈"],
-          ["INC_NEW", "🔥 并入全网新抓候选盘"]
+          ["ONLY_NEW", "🔥 仅看近期自动新抓盘"],
+          ["HIDE_NEW", "⭐ 仅看人工精选(隐藏新抓盘)"]
         ]
       }
     ]
@@ -8106,10 +8594,20 @@ function toggleMsOption(setKey, val, ev) {
   if (!s) return;
   if (s.has(val)) s.delete(val);
   else s.add(val);
+  if (setKey === "zoneFlags" && val === "ONLY_NEW") {
+    state.onlyNew = s.has("ONLY_NEW");
+    if (state.onlyNew) s.delete("HIDE_NEW");
+  } else if (setKey === "zoneFlags" && val === "HIDE_NEW" && s.has("HIDE_NEW")) {
+    s.delete("ONLY_NEW");
+    state.onlyNew = false;
+  }
   state.tier = state.ms.portalFlags.has("TRASH") ? "TRASH" : "ALL_MAIN";
   renderOpenMsMenuContent();
   syncHeaderControlsUI();
   renderAll();
+  if (setKey === "zones") {
+    focusMapOnCurrentVisibleRows(s.size > 0 ? "📍 地图已同步聚焦所选片区" : "");
+  }
 }
 
 function setMsSort(sortVal, ev) {
@@ -8139,6 +8637,7 @@ function clearMsCol(colKey) {
   (cfg.sections || []).forEach(sec => {
     if (state.ms[sec.setKey]) state.ms[sec.setKey].clear();
   });
+  if (colKey === "zoneTier") state.onlyNew = false;
   if (colKey === "priceSort") state.sort = "total_asc";
   state.tier = state.ms.portalFlags.has("TRASH") ? "TRASH" : "ALL_MAIN";
   renderOpenMsMenuContent();
@@ -8161,6 +8660,11 @@ function syncHeaderControlsUI() {
     card.classList.toggle("active", state.ms.schemes.size === 1 && state.ms.schemes.has(sm));
   });
 
+  document.querySelectorAll("#regionGuideGrid .rg-card").forEach(card => {
+    const zn = card.getAttribute("data-zn");
+    card.classList.toggle("active", state.ms.zones.size === 1 && state.ms.zones.has(zn));
+  });
+
   Object.keys(MS_COL_SCHEMA).forEach(colKey => {
     const btn = document.getElementById("msBtn-" + colKey);
     if (!btn) return;
@@ -8171,7 +8675,7 @@ function syncHeaderControlsUI() {
     btn.classList.toggle("active-filter", sum.active);
   });
 
-  const anyFilter = state.onlyStarred || hasAnyMsFilterActive() || state.sort !== "total_asc" || !!state.q;
+  const anyFilter = state.onlyStarred || state.onlyNew || hasAnyMsFilterActive() || state.sort !== "total_asc" || !!state.q;
   const rBtn = document.getElementById("resetFiltersBtn");
   if (rBtn) rBtn.style.display = anyFilter ? "inline-flex" : "none";
 
@@ -8180,21 +8684,34 @@ function syncHeaderControlsUI() {
   const clrBtn = document.getElementById("clearSearchBtn");
   if (clrBtn) clrBtn.style.display = state.q ? "inline-flex" : "none";
 
-  const totalAllCnt = getBaseWorkingPool().filter(it => !isItemDeleted(it) && (!isItemOffMarket(it) || isItemStarred(it))).length;
-  const isShowingAll = !state.onlyStarred && !hasAnyMsFilterActive() && !state.q;
+  const activeAllPool = UNIFIED_LISTINGS.filter(it => !isItemDeleted(it) && (!isItemOffMarket(it) || isItemStarred(it)));
+  const totalAllCnt = activeAllPool.length;
+  const newActiveCnt = activeAllPool.filter(it => !!it.isNew).length;
+  const isShowingAll = !state.onlyStarred && !state.onlyNew && !hasAnyMsFilterActive() && !state.q;
   const allBtn = document.getElementById("showAllSchemesBtn");
   const allBtnTxt = document.getElementById("showAllSchemesBtnTxt");
+  const onlyNewBtn = document.getElementById("onlyNewListingsBtn");
+  const onlyNewBtnTxt = document.getElementById("onlyNewListingsBtnTxt");
   const scopeHint = document.getElementById("tableScopeHint");
+
   if (allBtn) allBtn.classList.toggle("is-all-active", isShowingAll);
   if (allBtnTxt) {
     allBtnTxt.textContent = isShowingAll
-      ? `📋 已显示全部方案房源（共 ${totalAllCnt} 套）`
-      : `📋 显示所有方案房源（一键汇集全部 ${totalAllCnt} 套）`;
+      ? `📋 已显示所有方案房源（共 ${totalAllCnt} 套）`
+      : `📋 显示所有方案房源（共 ${totalAllCnt} 套）`;
+  }
+  if (onlyNewBtn) onlyNewBtn.classList.toggle("is-new-active", !!state.onlyNew);
+  if (onlyNewBtnTxt) {
+    onlyNewBtnTxt.textContent = state.onlyNew
+      ? `🔥 正在看近期新抓盘（${newActiveCnt}套 · 再点恢复）`
+      : `🔥 仅看近期新抓盘（${newActiveCnt}套）`;
   }
   if (scopeHint) {
-    scopeHint.textContent = isShowingAll
-      ? "当前已将全部 6 类方案房源汇总显示在同一张表内"
-      : "当前已启用筛选过滤 · 点击左侧按钮即可恢复显示所有方案全部房源";
+    scopeHint.textContent = state.onlyNew
+      ? `当前仅显示近期自动新抓取房源（共 ${visibleRows.length} 套）· 点击表格任意行即在左侧地图定位高亮`
+      : (isShowingAll
+          ? `当前已将全部 6 类方案及近期新抓房源汇总显示在同一张表与地图内（点击行即地图高亮）`
+          : "当前已启用筛选过滤 · 点击左侧「显示所有方案房源」即可恢复全量房源");
   }
 
   if (typeof syncFsFilterBarUI === "function") syncFsFilterBarUI();
@@ -8277,16 +8794,48 @@ function copyUrl(url, btn, ev) {
   }
 }
 
+function updateSelectedRowDOM() {
+  document.querySelectorAll("#listingBody tr.selected-row, #obsoleteBody tr.selected-row").forEach(tr => {
+    tr.classList.remove("selected-row");
+  });
+  if (state.selectedId) {
+    const rowEl = document.getElementById("row-" + state.selectedId);
+    if (rowEl) rowEl.classList.add("selected-row");
+  }
+}
+
+function handleTableRowClick(id, ev) {
+  // Preserve native text selection & copy (Cmd+C / Right-click Copy) without hijacking or clearing selection!
+  if (hasActiveTextSelection()) return;
+  if (ev && ev.target && ev.target.closest("button, a, input, label, .scheme-chip")) return;
+  selectRow(id);
+}
+
+let selectRowRaf = 0;
+
 function selectRow(id) {
   fsPropPanelOpen = true;
   state.selectedId = id;
   state.activeRoute = null;
   state.mapCardClosed = false;
-  const it = getActivePool().find(x => x.id === id);
-  renderLegend();
-  renderTableOnly();
-  renderFsSelectedPropPanel();
-  focusItemOnMap(it);
+
+  // 1. Instant <0.1ms surgical DOM class toggle (NEVER rebuilds tbody.innerHTML, so zero lag & zero selection loss!)
+  updateSelectedRowDOM();
+
+  // 2. Next-frame map flyTo, radar pulse, route highlight & cross-tab sync
+  if (selectRowRaf) cancelAnimationFrame(selectRowRaf);
+  selectRowRaf = requestAnimationFrame(() => {
+    selectRowRaf = 0;
+    const it = getActivePool().find(x => x.id === id);
+    renderLegend();
+    renderFsSelectedPropPanel();
+    if (it) {
+      focusItemOnMap(it);
+      notifyBusMapIframe({ type: "SHCSPS_SELECT_LISTING", item: { id: it.id, name: it.name, lat: it.lat, lng: it.lng, zone: it.zone } });
+    } else {
+      drawMap();
+    }
+  });
 }
 
 function getItemTier(it) {
@@ -8302,8 +8851,7 @@ function getItemRank(it) {
 }
 
 function updateStarPillCount() {
-  const pool = state.ms.zoneFlags.has("INC_NEW") ? [...UNIFIED_LISTINGS, ...CRAWLED_NEW_CANDIDATES] : UNIFIED_LISTINGS;
-  const activePool = pool.filter(x => !isItemDeleted(x));
+  const activePool = UNIFIED_LISTINGS.filter(x => !isItemDeleted(x));
   const starCnt = activePool.filter(isItemStarred).length;
   const thStar = document.getElementById("thStarToggle");
   if (thStar) {
@@ -8348,9 +8896,6 @@ function cycleItemStatus(starKey, btn, ev) {
 }
 
 function getBaseWorkingPool() {
-  if (state.ms.zoneFlags.has("INC_NEW")) {
-    return [...UNIFIED_LISTINGS, ...CRAWLED_NEW_CANDIDATES];
-  }
   return UNIFIED_LISTINGS;
 }
 
@@ -8560,6 +9105,8 @@ function matchesCommonFilters(it) {
   if (isDel) return false;
 
   if (state.onlyStarred && !isItemStarred(it)) return false;
+  if ((state.onlyNew || state.ms.zoneFlags.has("ONLY_NEW")) && !it.isNew) return false;
+  if (state.ms.zoneFlags.has("HIDE_NEW") && it.isNew) return false;
 
   // 1. Zones & Follow-up Flags
   if (state.ms.zones.size > 0 && !state.ms.zones.has(it.zone)) return false;
@@ -8768,7 +9315,7 @@ function renderSingleRowHtml(it, isObsoleteDrawer = false) {
   `;
 
   return `
-    <tr id="row-${it.id}" class="tier-${itemTier} ${isSel} ${passCls} ${newCls} ${agentRowCls} ${offRowCls} ${kwRowCls}" ${rowTitleAttr} onclick="selectRow('${it.id}')">
+    <tr id="row-${it.id}" data-rowid="${it.id}" class="tier-${itemTier} ${isSel} ${passCls} ${newCls} ${agentRowCls} ${offRowCls} ${kwRowCls}" ${rowTitleAttr} onclick="handleTableRowClick('${it.id}', event)">
       <td class="star-col" style="vertical-align:middle;" onclick="event.stopPropagation()">
         <input type="checkbox" class="star-chk" data-starkey="${escapeHtmlAttr(starKey)}" ${checked} title="实时同步收藏（地图显示五角星★）" />
       </td>
@@ -8783,9 +9330,9 @@ function renderSingleRowHtml(it, isObsoleteDrawer = false) {
           ${nameSpan}
         </div>
         <div class="estate-sub">${hl(it.addr)}</div>
-        <div class="collab-inline-row" onclick="event.stopPropagation()">
+        <div class="collab-inline-row">
           <button type="button" class="status-pill ${stMeta.cls}" data-starkey="${escapeHtmlAttr(starKey)}" onclick="cycleItemStatus('${escapeHtmlAttr(starKey)}', this, event)" title="点击切换看房状态（全家人实时同步）">${stMeta.label}</button>
-          <input type="text" class="collab-note-inp ${noteCls}" data-starkey="${escapeHtmlAttr(starKey)}" value="${escapeHtmlAttr(noteVal)}" placeholder="📝 共享看房/议价备注..." />
+          <input type="text" class="collab-note-inp ${noteCls}" data-starkey="${escapeHtmlAttr(starKey)}" value="${escapeHtmlAttr(noteVal)}" onclick="event.stopPropagation()" placeholder="📝 共享看房/议价备注..." />
         </div>
       </td>
       <td>${schemesHtml}</td>
@@ -8800,10 +9347,10 @@ function renderSingleRowHtml(it, isObsoleteDrawer = false) {
       </td>
       ${priceDiffCellHtml}
       ${middleCols}
-      <td onclick="event.stopPropagation()">
+      <td>
         <div class="agency-badge ${agClass}">${hl(it.portal)}</div>
         <div class="estate-sub" style="margin-bottom:3px;">${hl(it.agency)}</div>
-        <div class="btn-group">
+        <div class="btn-group" onclick="event.stopPropagation()">
           <a class="link-btn" href="${it.url}" target="_blank" rel="noopener noreferrer">看盘↗</a>
           <button class="copy-btn" onclick="copyUrl('${it.url}', this, event)">复制</button>
           <button class="del-btn" onclick="toggleDeleteItem('${escapeHtmlAttr(starKey)}', event)" title="${state.tier === "TRASH" ? "恢复此房源" : "删除此房源"}">${state.tier === "TRASH" ? "↩️恢复" : "🗑️删"}</button>
@@ -8823,11 +9370,11 @@ function bindRowEvents(container) {
       savePermanentStarBackup(sk, flag);
       updateStarPillCount();
       pushCloudFieldNow(sk, "starred", flag, false);
-      // Immediately re-render map (for 5-point star ★), main table & fullscreen top panel
+      // Immediately re-render map (for 5-point star ★); avoid unnecessary tbody rebuild unless filtering by star/off-market!
       if (state.onlyStarred || state.tier === "STAR" || OFF_MARKET_KEYS.has(sk)) {
         renderAll();
       } else {
-        renderTableOnly();
+        syncHeaderControlsUI();
         drawMap();
       }
       if (typeof renderFsSelectedPropPanel === "function") renderFsSelectedPropPanel();

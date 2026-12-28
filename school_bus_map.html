@@ -1733,9 +1733,13 @@ function positionLabels(){
 // ============================================================
 const pchipsEl = document.getElementById('pchips');
 const plistEl = document.getElementById('plist');
-const DISTRICTS = ['西半山','西營盤·石塘咀','上環','堅尼地城','灣仔','北角半山','北角','鰂魚涌','西灣河','柴灣','南區'];
+const DISTRICTS = ['九龍奧運','西半山','西營盤·石塘咀','上環','堅尼地城','灣仔','北角半山','北角','鰂魚涌','西灣河','柴灣','南區'];
 const DISTRICT_COUNTS = {};
-PROPS.forEach(p => { DISTRICT_COUNTS[p.district] = (DISTRICT_COUNTS[p.district] || 0) + 1; });
+function recomputeDistrictCounts(){
+  Object.keys(DISTRICT_COUNTS).forEach(k => delete DISTRICT_COUNTS[k]);
+  PROPS.forEach(p => { DISTRICT_COUNTS[p.district] = (DISTRICT_COUNTS[p.district] || 0) + 1; });
+}
+recomputeDistrictCounts();
 
 function buildPchips(){
   pchipsEl.innerHTML = '';
@@ -2128,7 +2132,7 @@ setTimeout(() => {
 }, 380);
 
 // 地鐵站數 & 樓盤數寫入副標題
-(function(){
+function refreshHeaderSubline(){
   const nSt = stationList.length;
   const nL = MTR_LINES.length;
   const nLst = PROPS.reduce((a, p) => a + p.listings.length, 0);
@@ -2136,7 +2140,124 @@ setTimeout(() => {
     `${STATIONS.length} 個校車站 · ${nSt} 個港鐵站（${nL} 條線）· ${PROPS.length} 個關注屋苑（${nLst} 套房源）· 校址：中環堅道 34 號`;
   document.getElementById('cntProp').textContent = PROPS.length;
   document.getElementById('cntBus').textContent = STATIONS.length;
-})();
+}
+refreshHeaderSubline();
+
+// 動態同步 live_listings.json 新抓取房源 + 跨頁聯動高亮
+const DYNAMIC_MERGED_KEYS = new Set();
+const S2T_MAP = {
+  '湾':'灣','汇':'匯','轩':'軒','园':'園','台':'台','翘':'翹','阁':'閣','峰':'峰','华':'華','广':'廣','丰':'豐',
+  '达':'達','晓':'曉','隽':'雋','维':'維','凯':'凱','滨':'濱','铁':'鐵','奥':'奧','运':'運','环':'環','坚':'堅',
+  '鲗':'鰂','鱼':'魚','筲':'筲','蓝':'藍','鸭':'鴨','黄':'黃','泽':'澤','骏':'駿','丽':'麗','宝':'寶','学':'學',
+  '恒':'恒','龙':'龍','乐':'樂','楼':'樓','号':'號','层':'層','厅':'廳','厨':'廚','储':'儲','间':'間','区':'區',
+  '东':'東','边':'邊','场':'場','专':'專','线':'線','车':'車','费':'費','钟':'鐘','锁':'鎖','独':'獨','悦':'悅','涛':'濤','晋':'晉'
+};
+function normNameKey(str){
+  let s = String(str || '').split('（')[0].trim().split(/\s+/)[0];
+  let out = '';
+  for (let i = 0; i < s.length; i++) out += S2T_MAP[s[i]] || s[i];
+  return out.toUpperCase();
+}
+function inferTab1District(nl){
+  const t = `${nl.zone || ''} ${nl.addr || ''} ${nl.name || ''}`;
+  if (/奥运|奧運|大角咀|港湾豪庭|浪澄湾|维港湾|君汇港|柏景湾|帝柏海湾|海桃湾/.test(t)) return '九龍奧運';
+  if (/黄竹坑|黃竹坑|南区|南區|海怡|深湾轩|鸭脷洲|香港仔|置富|薄扶林|澄天|倚南/.test(t)) return '南區';
+  if (/柴湾|柴灣|小西湾|杏花|海德园|新翠|乐翠/.test(t)) return '柴灣';
+  if (/西湾河|西灣河|筲箕湾|嘉亨湾|逸涛湾/.test(t)) return '西灣河';
+  if (/鰂鱼涌|鲗鱼涌|太古|康怡|海光/.test(t)) return '鰂魚涌';
+  if (/炮台山|北角半山|宝马山|豪廷峰|富泽/.test(t)) return '北角半山';
+  if (/北角|晓峰|和富/.test(t)) return '北角';
+  if (/湾仔|灣仔|铜锣湾|大坑|天后|尚翘峰/.test(t)) return '灣仔';
+  if (/坚尼地城|堅尼地城|泓都|高逸华轩|益丰|坚城/.test(t)) return '堅尼地城';
+  if (/上环|上環|中环|荷李活|聚贤居|帝后/.test(t)) return '上環';
+  if (/西营盘|西營盤|石塘咀|尚逸|艺里坊|广丰台|晓誉/.test(t)) return '西營盤·石塘咀';
+  return '西半山';
+}
+
+function mergeLiveFeedIntoTab1(feed){
+  if (!feed || !Array.isArray(feed.newListings)) return;
+  let changed = false;
+  feed.newListings.forEach(nl => {
+    const sk = String(nl.starKey || nl.id || '').toLowerCase();
+    if (!sk || DYNAMIC_MERGED_KEYS.has(sk)) return;
+    if (/斧山道|钻石山|将军澳|元朗|屯门/.test(`${nl.name || ''} ${nl.addr || ''}`)) return;
+    const lat = Number(nl.lat), lon = Number(nl.lng);
+    if (!Number.isFinite(lat) || !Number.isFinite(lon) || lat < 22.18 || lat > 22.56) return;
+    DYNAMIC_MERGED_KEYS.add(sk);
+
+    const estRaw = String(nl.name || '').split('（')[0].trim().split(/\s+/)[0];
+    const nk = normNameKey(estRaw);
+    const unitPart = (String(nl.name || '').split('（')[1] || '').replace(/）$/, '') || (nl.rooms || '在租');
+    const listingEntry = {
+      unit: `🔥 新抓 · ${unitPart}`,
+      size: `${nl.size || ''}呎`,
+      rooms: nl.rooms || '2房',
+      price: `$${Number(nl.rent || 0).toLocaleString()}`,
+      per: nl.size ? `@$${Math.round(nl.rent / nl.size)}/呎` : '',
+      total: nl.busFee ? `含校車$${Number(nl.rent + nl.busFee).toLocaleString()}` : ''
+    };
+
+    let exist = PROPS.find(p => normNameKey(p.name) === nk);
+    if (exist) {
+      exist.listings.push(listingEntry);
+      changed = true;
+    } else {
+      const dist = inferTab1District(nl);
+      const newId = 'dyn_' + (nl.id || Math.random().toString(36).slice(2, 8)).replace(/[^a-zA-Z0-9_]/g, '_');
+      const newProp = {
+        id: newId,
+        name: estRaw,
+        district: dist,
+        status: 'new',
+        addr: nl.addr || dist,
+        lat: lat,
+        lon: lon,
+        age: nl.age !== undefined ? `${nl.age}年` : '—',
+        kitchen: (nl.helperType || '梗廚'),
+        facility: '屋苑配套',
+        commute: (nl.schoolDesc || '').replace(/<[^>]+>/g, '') || `約${nl.schoolMins || 20}分鐘到校`,
+        listings: [listingEntry],
+        priceText: `$${Number(nl.rent || 0).toLocaleString()}`,
+        lblSize: `${nl.size || ''}呎`,
+        lblRoom: nl.rooms || '2房',
+        lblPrice: `$${Number(nl.rent || 0).toLocaleString()}`,
+        lblHint: `🔥新抓·${nl.schoolMins || 20}分`,
+        note: `全網自動新抓在租盤（${nl.agency || nl.portal || '實盤'}）`
+      };
+      newProp._i = PROPS.length;
+      PROPS.push(newProp);
+      propById[newId] = newProp;
+      changed = true;
+    }
+  });
+
+  if (changed) {
+    recomputeDistrictCounts();
+    computeAllBounds();
+    buildPchips();
+    buildPlist();
+    refreshHeaderSubline();
+    renderProps();
+    layoutLabels();
+  }
+}
+
+fetch(`./live_listings.json?t=${Date.now()}`, {cache:'no-store'})
+  .then(r => r.ok ? r.json() : null)
+  .then(feed => { if (feed) mergeLiveFeedIntoTab1(feed); })
+  .catch(() => {});
+
+window.addEventListener('message', ev => {
+  const d = ev && ev.data;
+  if (!d || typeof d !== 'object') return;
+  if (d.type === 'SHCSPS_FEED_UPDATED' && d.feed) {
+    mergeLiveFeedIntoTab1(d.feed);
+  } else if (d.type === 'SHCSPS_SELECT_LISTING' && d.item) {
+    const nk = normNameKey(d.item.name);
+    const hit = PROPS.find(p => normNameKey(p.name) === nk);
+    if (hit) onPropPicked(hit.id, true);
+  }
+});
 </script>
 </body>
 </html>
