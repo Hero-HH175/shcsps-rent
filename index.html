@@ -3,7 +3,7 @@
 <head>
 <meta charset="UTF-8" />
 <meta name="viewport" content="width=device-width, initial-scale=1.0, minimum-scale=0.15, maximum-scale=5.0, user-scalable=yes" />
-<title>嘉诺撒圣心私立部 · 1.校车地铁楼盘图 ⇄ 2.严选房源总表 ⇄ 3.小四早间作息指南（V42.0 淘汰盘灰星静默显示版）</title>
+<title>嘉诺撒圣心私立部 · 1.校车地铁楼盘图 ⇄ 2.严选房源总表 ⇄ 3.小四早间作息指南（V43.0 新增12/28中原西营盘与奥运带看双标签版）</title>
 <script src="leaflet_bundle.js?v=30.0"></script>
 <style>
   :root {
@@ -243,6 +243,92 @@
     white-space: nowrap;
     overflow: hidden;
     text-overflow: ellipsis;
+  }
+
+  /* Dedicated Agent Recommendation Batch Row (Directly BELOW Region Guide Grid!) */
+  .agent-batch-row {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    flex-wrap: wrap;
+    padding: 6px 10px 8px;
+    border-top: 1px dashed #c4b5fd;
+    background: linear-gradient(90deg, #faf5ff 0%, #f5f3ff 100%);
+  }
+
+  .agent-batch-label {
+    font-size: 11px;
+    font-weight: 900;
+    color: #5b21b6;
+    white-space: nowrap;
+    display: inline-flex;
+    align-items: center;
+    gap: 4px;
+  }
+
+  .ab-card {
+    border: 1.5px solid #c4b5fd;
+    border-radius: 8px;
+    padding: 5px 10px;
+    background: #ffffff;
+    cursor: pointer;
+    transition: all 0.14s ease;
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    flex-wrap: wrap;
+    box-shadow: 0 1px 4px rgba(109, 40, 217, 0.08);
+  }
+
+  .ab-card:hover {
+    border-color: #7c3aed;
+    transform: translateY(-1px);
+    box-shadow: 0 3px 8px rgba(109, 40, 217, 0.18);
+  }
+
+  .ab-card.active {
+    background: linear-gradient(135deg, #6d28d9 0%, #5b21b6 100%);
+    border-color: #4c1d95;
+    color: #ffffff;
+    box-shadow: 0 0 0 2.5px rgba(139, 92, 246, 0.38), 0 4px 12px rgba(91, 33, 182, 0.28);
+  }
+
+  .ab-title {
+    font-size: 11.6px;
+    font-weight: 900;
+    color: #5b21b6;
+    white-space: nowrap;
+  }
+
+  .ab-card.active .ab-title {
+    color: #ffffff;
+  }
+
+  .ab-cnt {
+    font-size: 10px;
+    font-weight: 800;
+    padding: 1px 6px;
+    border-radius: 999px;
+    background: #f3e8ff;
+    color: #6d28d9;
+    border: 1px solid #d8b4fe;
+    white-space: nowrap;
+  }
+
+  .ab-card.active .ab-cnt {
+    background: #fde047;
+    color: #4c1d95;
+    border-color: #facc15;
+  }
+
+  .ab-sub {
+    font-size: 10.2px;
+    color: #64748b;
+    font-weight: 600;
+  }
+
+  .ab-card.active .ab-sub {
+    color: #ede9fe;
   }
 
   .sg-desc {
@@ -3135,7 +3221,7 @@ window.__SUPABASE_CONFIG__ = {
     <div class="hero-top-line">
       <h1>嘉诺撒圣心学校私立部（坚道34号）· 校车地铁楼盘图 &amp; 多人协同选房 &amp; 早间作息指南</h1>
       <div class="hero-right-group">
-        <span class="hero-badge">V42.0 书签三页版 · 淘汰房源灰星隐文字 · 极速丝滑滚动 · 搜索双端高亮</span>
+        <span class="hero-badge">V43.0 书签三页版 · 新增12/28中原西营盘与奥运带看双专签 · 淘汰灰星隐文字</span>
         <button type="button" class="cloud-mini-btn" style="background:rgba(16,185,129,0.32);border-color:rgba(110,231,183,0.6);" onclick="refreshListingsFeed(true)" title="同步全网最新上下架状态与租金变动">🔄 刷新房源</button>
         <span class="cloud-pill">
           <span class="cloud-dot syncing" id="cloudDot"></span>
@@ -3285,6 +3371,20 @@ window.__SUPABASE_CONFIG__ = {
           <div class="rg-desc" title="海怡半岛·深湾轩·港岛南岸·鸭脷洲·澄天">海怡半岛·深湾轩·鸭脷洲</div>
         </div>
       </div>
+      <!-- Dedicated Single Row Below Region Division for 12/28 Centaline Recommended & Viewing Batches -->
+      <div class="agent-batch-row" id="agentBatchRow">
+        <span class="agent-batch-label">🤝 中介带看/推荐批次：</span>
+        <div class="ab-card" id="batchCard-centa1228" data-batch="centa1228" onclick="toggleAgentBatchFilter('centa1228', event)" title="点击单独筛选 12/28 中原西半山采文轩分行 Mandy Chan (61997636) 推荐的全部 11 套房源；再次点击恢复全港">
+          <span class="ab-title">📋 12/28中原推荐西营盘</span>
+          <span class="ab-cnt" id="cnt-batch-centa1228">11套</span>
+          <span class="ab-sub">采文轩分行 Mandy Chan · 宝恒苑$24k · 怡丰阁3房$24.8k · 蔚庭轩$27k · THE MVP 3套 · 福泽$31.5k · 恒龙阁$34k · 星钻/高云台$34.8k</span>
+        </div>
+        <div class="ab-card" id="batchCard-centa1228_oly" data-batch="centa1228_oly" onclick="toggleAgentBatchFilter('centa1228_oly', event)" title="点击单独筛选 12/28 中原带看的奥运站全部 8 套房源（含红笔实看手记）；再次点击恢复全港">
+          <span class="ab-title">🏠 12/28中原带看奥运房源</span>
+          <span class="ab-cnt" id="cnt-batch-centa1228_oly">8套</span>
+          <span class="ab-sub">含红笔实看手记 · 海桃湾1座9D(有床)/3座9A(开放厨)$27k · 君汇港3座5H(安静)/5座8B$24.5k/6座31A$25k/35E$28k · 柏景湾8座/9座$26k</span>
+        </div>
+      </div>
     </div>
   </div>
 
@@ -3347,6 +3447,8 @@ window.__SUPABASE_CONFIG__ = {
             <button type="button" class="t2-fs-pill" data-fssm="helperDual" onclick="selectFsScheme('helperDual')">方案四·港岛三核</button>
             <button type="button" class="t2-fs-pill" data-fssm="olympic" onclick="selectFsScheme('olympic')">方案五·奥运地铁</button>
             <button type="button" class="t2-fs-pill" data-fssm="agent" onclick="selectFsScheme('agent')">🤝 中介推荐</button>
+            <button type="button" class="t2-fs-pill" id="t2FsBatchCenta1228Btn" onclick="toggleAgentBatchFilter('centa1228', event)">📋 12/28中原推荐西营盘</button>
+            <button type="button" class="t2-fs-pill" id="t2FsBatchCenta1228OlyBtn" onclick="toggleAgentBatchFilter('centa1228_oly', event)">🏠 12/28中原带看奥运</button>
             <span class="t2-style-sep" style="height:16px;"></span>
             <button type="button" class="t2-fs-pill star-pill" id="t2FsStarBtn" onclick="toggleHeaderStarFilter()">☆ 只看收藏</button>
             <button type="button" class="t2-fs-pill new-pill-btn" id="t2FsNewBtn" onclick="toggleOnlyNewListingsFilter()">🔥 仅看近期新抓盘</button>
@@ -5247,11 +5349,12 @@ const UNIFIED_LISTINGS = [
   },
   {
     id: "u-LAM199", starKey: "https://hk.centanet.com/findproperty/detail/%e7%a6%8f%e6%be%a4%e8%8a%b1%e5%9c%92_lam199",
-    name: "福泽花园 B座 17楼3室（721呎正3房·自选与中介双重合！）", zone: "西半山/中上环", addr: "西半山西摩道11号（距圣心仅244米·1988年恒基）",
+    name: "福泽花园 B座 17楼B3室（721呎正3房·自选与12/28中原同推！）", zone: "西半山/中上环", addr: "西半山西摩道11号（距圣心仅244米·1988年恒基）",
     lng: 114.15075, lat: 22.28123, routeId: "WALK", stopName: "纯平路步行4分钟免校车",
     rooms: "正3房+大梗厨", helperType: "独立有窗第3房住菲佣（721呎阔绰）", size: 721, age: 38, origRent: 33000, origLabel: "美联原叫", rent: 31500, busFee: 0, schoolMins: 4,
-    tier: "B3", badge: "三核总冠军+美联同推", rank: 1, isAgentMerged: true,
-    auditType: "DOWN", auditBadge: "📉 已降 -$1,500", auditNote: "美联官网原叫$33,000 → 现与中原同步下调至$31,500(-4.5%)",
+    tier: "B3", badge: "三核总冠军+中原#6同推", rank: 1, isAgentMerged: true,
+    agentBatch: "centa1228", batchSeq: 6, batchTag: "📋12/28中原西营盘 #6",
+    auditType: "DOWN", auditBadge: "📉 已降 -$1,500", auditNote: "美联原叫$33,000 → 12/28中原楼盘纸(LAM199)与外网同步报$31,500(@$44/呎)",
     schoolDesc: "<strong>纯平路步行4分钟进校门（立省$1,120校车费！）</strong>",
     wkMins: 20, wkDesc: "<span class='commute-fast'>20分到西九龙(0换乘)</span>：早顺下行扶梯滑进<strong>香港站→东涌线1站九龙站</strong>",
     portal: "中原+美联", agency: "中原 LAM199 / 美联 M100325205", url: "https://hk.centanet.com/findproperty/detail/%E7%A6%8F%E6%BE%A4%E8%8A%B1%E5%9C%92_LAM199",
@@ -5529,27 +5632,29 @@ const UNIFIED_LISTINGS = [
   // --- D. V27.0 新增：方案五「奥运站双泳池会所+独立梗厨」2房与3房全梯队严选 Top 11（12-27 实时核验） ---
   {
     id: "u-SYF892", starKey: "https://hk.centanet.com/findproperty/detail/%e6%b5%b7%e6%a1%83%e7%81%a3_syf892",
-    name: "海桃湾 1座 D室（🥇奥运2房第1名·C口1分钟·18年505呎大2房！）", zone: "九龙奥运站", addr: "奥运樱桃街38号（南丰18年半新·紧贴奥运站C口与奥海城二期）",
+    name: "海桃湾 1座 9楼D室（🥇奥运2房第1名·✍️实看手记:有床·向北）", zone: "九龙奥运站", addr: "奥运樱桃街38号（2008-10入伙·紧贴奥运站C口1分钟·奥海城二期旁）",
     lng: 114.16140, lat: 22.31860, routeId: "R06_CH", stopName: "奥运站→香港站接⑥车$1,120校车", mtrWalk: 1,
-    rooms: "正2房+梗厨(露台)", helperType: "505呎阔厅两房梗厨（室内外双泳池会所）", size: 505, age: 18, rent: 27000, busFee: 1120, schoolMins: 18,
-    tier: "S", badge: "🥇奥运2房冠军·地铁1分钟", rank: 1,
-    auditType: "OK", auditBadge: "✅ 12-27实价一致", auditNote: "中原SYF892实时在租$27,000（@$53/呎）",
+    rooms: "2房1厕+梗厨(露台)", helperType: "505呎阔厅两房梗厨（✍️实看屋内有床·双泳池会所）", size: 505, age: 18, rent: 27000, busFee: 1120, schoolMins: 18,
+    tier: "S", badge: "🥇实看#1·有床·地铁1分", rank: 1, isAgentMerged: true,
+    agentBatch: "centa1228_oly", batchSeq: 1, batchTag: "🏠12/28带看奥运 #1",
+    auditType: "OK", auditBadge: "✍️ 实看：有床·向北", auditNote: "12/28中原带看#1(SYF892)报$27,000(@$53/呎)与官网一致 · 红笔手记：【有床】、向北",
     schoolDesc: "<strong>下楼1–2分钟进奥运站C口→东涌线5分香港站→接7:18⑥车校车($1,120·门到校仅约18分！)</strong>",
     wkMins: 9, wkDesc: "<span class='commute-fast'>9分到西九龙高铁(全场最快！)</span>：下楼1分进奥运站→1站九龙站+圆方跨境巴",
-    portal: "中原地产", agency: "中原钥匙盘 SYF892", url: "https://hk.centanet.com/findproperty/detail/%E6%B5%B7%E6%A1%83%E7%81%A3_SYF892",
-    schemes: ["olympic"], defaultStarred: false
+    portal: "中原地产", agency: "12/28中原带看 SYF892", url: "https://hk.centanet.com/findproperty/detail/%E6%B5%B7%E6%A1%83%E7%81%A3_SYF892",
+    schemes: ["olympic", "agent"], defaultStarred: false
   },
   {
     id: "u-SWI772", starKey: "https://hk.centanet.com/findproperty/detail/%e5%90%9b%e5%8c%af%e6%b8%af_swi772",
-    name: "君汇港 5座（🥈奥运2房第2名·新鸿基20年474呎仅$24.5k！）", zone: "九龙奥运站", addr: "奥运深旺道8号（新鸿基+港铁五星双泳池会所·天桥连B口）",
+    name: "君汇港 5座 8楼B室（🥈奥运2房第2名·向东·新鸿基474呎仅$24.5k！）", zone: "九龙奥运站", addr: "奥运深旺道8号（2006-09入伙·新鸿基+港铁五星双泳池会所·天桥连B口）",
     lng: 114.15926, lat: 22.32197, routeId: "R06_CH", stopName: "奥运站→香港站接⑥车$1,120校车", mtrWalk: 5,
-    rooms: "正2房+梗厨", helperType: "474呎新鸿基两房梗厨（五星双泳池会所）", size: 474, age: 20, rent: 24500, busFee: 1120, schoolMins: 21,
-    tier: "S", badge: "🥈新鸿基双泳池仅$24.5k!", rank: 2,
-    auditType: "OK", auditBadge: "✅ 12-27实价一致", auditNote: "中原SWI772实时在租$24,500（@$52/呎，比尚翘峰省$4.5k/月）",
+    rooms: "2房1厕+梗厨", helperType: "474呎向东新鸿基两房梗厨（五星双泳池会所）", size: 474, age: 20, rent: 24500, busFee: 1120, schoolMins: 21,
+    tier: "S", badge: "🥈实看#4·向东仅$24.5k!", rank: 2, isAgentMerged: true,
+    agentBatch: "centa1228_oly", batchSeq: 4, batchTag: "🏠12/28带看奥运 #4",
+    auditType: "OK", auditBadge: "✅ 实看#4一致($24.5k)", auditNote: "12/28中原带看#4(SWI772)报$24,500(@$52/呎)与官网一致 · 红笔连框君汇港组最低价！",
     schoolDesc: "<strong>有盖天桥5分进奥运站B口→东涌线5分香港站→接$1,120校车（约21分）</strong>",
     wkMins: 12, wkDesc: "<span class='commute-fast'>12分到西九龙高铁</span>：奥运站1站九龙站 + 圆方1楼跨境巴",
-    portal: "中原地产", agency: "中原钥匙盘 SWI772", url: "https://hk.centanet.com/findproperty/detail/%E5%90%9B%E5%8C%AF%E6%B8%AF_SWI772",
-    schemes: ["olympic"], defaultStarred: false
+    portal: "中原地产", agency: "12/28中原带看 SWI772", url: "https://hk.centanet.com/findproperty/detail/%E5%90%9B%E5%8C%AF%E6%B8%AF_SWI772",
+    schemes: ["olympic", "agent"], defaultStarred: false
   },
   {
     id: "u-SWJ260", starKey: "https://hk.centanet.com/findproperty/detail/%e5%90%9b%e5%8c%af%e6%b8%af_swj260",
@@ -5658,6 +5763,216 @@ const UNIFIED_LISTINGS = [
     wkMins: 12, wkDesc: "<span class='commute-fast'>12分到西九龙高铁</span>：奥运站1站九龙站",
     portal: "中原地产", agency: "中原实盘 SWK423", url: "https://hk.centanet.com/findproperty/detail/%E5%90%9B%E5%8C%AF%E6%B8%AF_SWK423",
     schemes: ["olympic", "helper"], defaultStarred: false
+  },
+  // --- E. V43.0 新增：12/28 中原西半山采文轩分行 Mandy Chan (61997636) 推荐西营盘/西半山批次（共11套，含#6福泽花园LAM199合并） ---
+  {
+    id: "ag1228-LAW181", starKey: "https://hk.centanet.com/findproperty/detail/%e5%af%b6%e6%81%86%e8%8b%91_law181",
+    name: "宝恒苑 5楼C室（般咸道12号·步行6分免校车·470呎仅$24k！）", zone: "西半山/中上环", addr: "西半山般咸道12号（1990-11入伙·建647/实470呎·单幢纯住宅）",
+    lng: 114.14631, lat: 22.28361, routeId: "WALK", stopName: "般咸道平走6–7分免校车",
+    rooms: "2房1厕+梗厨", helperType: "470呎实用两房梗厨（无泳池·西半山超低门槛）", size: 470, age: 36, rent: 24000, busFee: 0, schoolMins: 7,
+    tier: "A", badge: "般咸道步7分仅$24k!", rank: 5, isAgentRec: true, keepSheetRent: true,
+    agentBatch: "centa1228", batchSeq: 1, batchTag: "📋12/28中原西营盘 #1",
+    auditType: "OK", auditBadge: "✅ 官网实价一致", auditNote: "12/28中原Mandy推荐#1(LAW181)报$24,000(@$51/呎)，与中原官网实时挂牌一致",
+    schoolDesc: "<strong>般咸道接坚道平走约6–7分钟直达圣心校门（$0校车费！）</strong>；或门口⑨车宝威阁站4分",
+    wkMins: 19, wkDesc: "<span class='commute-fast'>19分到西九龙</span>：般咸道搭巴士直落上环信德巴/西隧口过海",
+    portal: "中原地产", agency: "中原Mandy推荐 LAW181", url: "https://hk.centanet.com/findproperty/detail/%E5%AF%B6%E6%81%86%E8%8B%91_LAW181",
+    schemes: ["agent", "dual", "schoolOnly"], defaultStarred: false
+  },
+  {
+    id: "ag1228-LIO451", starKey: "centa1228-lio451",
+    name: "怡丰阁 12楼A室（第三街101号·罕见438呎大则改3房仅$24.8k）", zone: "西营盘/石塘咀/港大", addr: "西营盘第三街101号（1991-01入伙·建543/实438呎·近西营盘站B3口）",
+    lng: 114.14118, lat: 22.28598, routeId: "R08_KT", stopName: "⑧车：第三街广丰台尾站(步2分)",
+    rooms: "3房1厕(紧凑)+梗厨", helperType: "438呎大则A室3房1厕（前次高层A室成交$30k！）", size: 438, age: 35, rent: 24800, busFee: 1135, schoolMins: 12,
+    tier: "B3", badge: "门店438呎3房内盘", rank: 14, isAgentRec: true, keepSheetRent: true,
+    agentBatch: "centa1228", batchSeq: 2, batchTag: "📋12/28中原西营盘 #2",
+    auditType: "OK", auditBadge: "🔒 中原门店内盘", auditNote: "外网仅挂344呎小2房($20k–22k)；此套LIO451为438呎最大A室3房内盘($24.8k，比前次A室成交低$5.2k，无泳池)",
+    schoolDesc: "<strong>步行2分钟到第三街广丰台⑧车尾站</strong>（$1,135·约12分到校）；或上坡般咸道⑨车",
+    wkMins: 15, wkDesc: "<span class='commute-fast'>15分到西九龙(0换乘)</span>：西营盘邮局/水街搭970一站入西隧",
+    portal: "中原地产", agency: "中原Mandy内盘 LIO451", url: "https://hk.centanet.com/findproperty/list/rent?q=%E6%80%A1%E8%B1%90%E9%96%A3",
+    schemes: ["agent", "helperDual", "helper", "dual", "schoolOnly"], defaultStarred: false
+  },
+  {
+    id: "ag1228-LAD759", starKey: "https://hk.centanet.com/findproperty/detail/%e6%9d%b1%e5%8d%97%e5%a4%a7%e5%bb%88_lad759",
+    name: "东南大厦 8楼D室（第二街28号·近东边街校车站·437呎$25k）", zone: "西营盘/石塘咀/港大", addr: "西营盘第二街28号（1983-02入伙·建560/实437呎·民生单幢）",
+    lng: 114.14274, lat: 22.28587, routeId: "R07_SYP", stopName: "⑦车：东边街永亨银行(5站短途)",
+    rooms: "2房1厕+梗厨", helperType: "437呎两房一厕梗厨（43年民生楼·无泳池）", size: 437, age: 43, rent: 25000, busFee: 1120, schoolMins: 11,
+    tier: "A", badge: "⑦车5站短途·$25k", rank: 18, isAgentRec: true, keepSheetRent: true,
+    agentBatch: "centa1228", batchSeq: 3, batchTag: "📋12/28中原西营盘 #3",
+    auditType: "OK", auditBadge: "✅ 官网实价一致", auditNote: "12/28中原Mandy推荐#3(LAD759)报$25,000(@$57/呎)，与中原官网一致；楼龄43年留意室内水电翻新",
+    schoolDesc: "<strong>步行2分接⑦车「东边街永亨银行」短途车</strong>（$1,120·仅5站约11分到校）",
+    wkMins: 15, wkDesc: "<span class='commute-fast'>15分到西九龙(0换乘)</span>：走3分德辅道西搭970/905一站入西隧",
+    portal: "中原地产", agency: "中原Mandy推荐 LAD759", url: "https://hk.centanet.com/findproperty/detail/%E6%9D%B1%E5%8D%97%E5%A4%A7%E5%BB%88_LAD759",
+    schemes: ["agent", "dual", "schoolOnly"], defaultStarred: false
+  },
+  {
+    id: "ag1228-LAU750", starKey: "centa1228-lau750",
+    name: "蔚庭轩 7楼B室（柏道18号·向西泳池盘·中原报$27k vs 美联挂$26k！）", zone: "西半山/中上环", addr: "西半山柏道18号（1997-09入伙·建588/实446呎·室内泳池+健身室）",
+    lng: 114.14281, lat: 22.28426, routeId: "R09_BON", stopName: "⑨车：柏道嘉丽苑/平走10分",
+    rooms: "2房1厕+梗厨", helperType: "446呎向西两房梗厨（室内泳池会所）", size: 446, age: 29, origRent: 27000, origLabel: "中原纸报", rent: 27000, busFee: 0, schoolMins: 10,
+    tier: "A", badge: "美联同户挂$26k可砍！", rank: 13, isAgentRec: true, keepSheetRent: true,
+    agentBatch: "centa1228", batchSeq: 4, batchTag: "📋12/28中原西营盘 #4",
+    auditType: "MISMATCH", auditBadge: "⚠️ 美联外网低 -$1,000", auditNote: "中原LAU750报$27,000(@$61/呎)；但同室7楼B在美联官网(M100158462)及SQF#92980公开实挂仅$26,000！",
+    schoolDesc: "<strong>柏道接般咸道平走10–11分钟到校（$0校车费）</strong>；或门口⑨车嘉丽苑站5分($1,120)",
+    wkMins: 18, wkDesc: "<span class='commute-fast'>18分到西九龙(0换乘)</span>：走5分薄扶林道搭970零停站入西隧",
+    portal: "中原地产", agency: "中原Mandy推荐 LAU750", url: "https://www.midland.com.hk/zh-hk/property/%E6%B8%AF%E5%B3%B6-%E8%A5%BF%E5%8D%8A%E5%B1%B1-%E8%94%9A%E5%BA%AD%E8%BB%92%E4%BD%8E%E5%B1%A4B%E5%AE%A4-M100158462",
+    schemes: ["agent", "dual", "schoolOnly"], defaultStarred: false
+  },
+  {
+    id: "ag1228-LJJ880", starKey: "https://hk.centanet.com/findproperty/detail/the-mvp_ljj880",
+    name: "THE MVP 6楼F室（般咸道28号·2026全新入伙！室内恒温泳池$30k）", zone: "西半山/中上环", addr: "西半山般咸道28号（2026-09全新入伙·英皇旗舰17米室内恒温泳池会所）",
+    lng: 114.14391, lat: 22.28446, routeId: "WALK", stopName: "般咸道平走8–9分免校车",
+    rooms: "2房1厕(全新开厨)", helperType: "454呎2026全新两房（包差饷管理费·注:开放式厨房）", size: 454, age: 0, rent: 30000, busFee: 0, schoolMins: 8,
+    tier: "S", badge: "🔥2026全新恒温池$30k", rank: 8, isAgentRec: true, keepSheetRent: true,
+    agentBatch: "centa1228", batchSeq: 5, batchTag: "📋12/28中原西营盘 #5",
+    auditType: "OK", auditBadge: "✅ 官网实价一致", auditNote: "12/28中原Mandy推荐#5(LJJ880)报$30,000(@$66/呎)，与官网一致；3万内唯一THE MVP全新2房！",
+    schoolDesc: "<strong>般咸道平路走8–9分钟直达圣心（$0校车费）</strong>；或对面⑨车「柏道宝威阁」5分($1,120)",
+    wkMins: 18, wkDesc: "<span class='commute-fast'>18分到西九龙</span>：般咸道/薄扶林道970一站入西隧",
+    portal: "中原地产", agency: "中原Mandy推荐 LJJ880", url: "https://hk.centanet.com/findproperty/detail/The-MVP_LJJ880",
+    schemes: ["agent", "dual", "schoolOnly"], defaultStarred: false
+  },
+  {
+    id: "ag1228-LJJ907", starKey: "https://hk.centanet.com/findproperty/detail/the-mvp_ljj907",
+    name: "THE MVP 11楼E室（般咸道28号·2026全新中层456呎2房）", zone: "西半山/中上环", addr: "西半山般咸道28号（2026-09全新入伙·17米室内恒温泳池+健身会所）",
+    lng: 114.14397, lat: 22.28451, routeId: "WALK", stopName: "般咸道平走8–9分免校车",
+    rooms: "2房1厕(全新开厨)", helperType: "456呎全新中层两房（对比6F $30k及27E $33k）", size: 456, age: 0, rent: 32000, busFee: 0, schoolMins: 8,
+    tier: "A", badge: "2026全新中层·试谈$30k", rank: 16, isAgentRec: true, keepSheetRent: true,
+    agentBatch: "centa1228", batchSeq: 7, batchTag: "📋12/28中原西营盘 #7",
+    auditType: "OK", auditBadge: "✅ 官网实价一致", auditNote: "12/28中原Mandy推荐#7(LJJ907)报$32,000(@$70/呎)一致；可对标6F($30k)尝试议价",
+    schoolDesc: "<strong>般咸道平路步行8–9分钟到校（$0校车费）</strong>；或对面⑨车宝威阁站5分",
+    wkMins: 18, wkDesc: "<span class='commute-fast'>18分到西九龙</span>：薄扶林道970零停站入西隧",
+    portal: "中原地产", agency: "中原Mandy推荐 LJJ907", url: "https://hk.centanet.com/findproperty/detail/The-MVP_LJJ907",
+    schemes: ["agent", "dual", "schoolOnly"], defaultStarred: false
+  },
+  {
+    id: "ag1228-LJJ914", starKey: "centa1228-ljj914",
+    name: "THE MVP 27楼E室（般咸道28号·2026全新27楼高层·仅比11楼贵$1k）", zone: "西半山/中上环", addr: "西半山般咸道28号（2026-09全新入伙·27楼极高层开扬视野）",
+    lng: 114.14385, lat: 22.28441, routeId: "WALK", stopName: "般咸道平走8–9分免校车",
+    rooms: "2房1厕(高层开厨)", helperType: "456呎27楼极高层两房（室内恒温泳池会所）", size: 456, age: 0, rent: 33000, busFee: 0, schoolMins: 8,
+    tier: "A", badge: "27楼极高层·内盘", rank: 19, isAgentRec: true, keepSheetRent: true,
+    agentBatch: "centa1228", batchSeq: 8, batchTag: "📋12/28中原西营盘 #8",
+    auditType: "OK", auditBadge: "🔒 中原高层内盘", auditNote: "12/28中原Mandy内盘#8(LJJ914)报$33,000(@$72/呎)；比11楼E室高16层仅多$1,000",
+    schoolDesc: "<strong>般咸道平路步行8–9分钟到校（$0校车费）</strong>；或对面⑨车宝威阁站5分",
+    wkMins: 18, wkDesc: "<span class='commute-fast'>18分到西九龙</span>：薄扶林道970一站入西隧",
+    portal: "中原地产", agency: "中原Mandy内盘 LJJ914", url: "https://hk.centanet.com/findproperty/list/rent?q=The%20MVP",
+    schemes: ["agent", "dual", "schoolOnly"], defaultStarred: false
+  },
+  {
+    id: "ag1228-LIQ490", starKey: "https://hk.centanet.com/findproperty/detail/%e6%81%86%e9%be%8d%e9%96%a3_liq490",
+    name: "恒龙阁 3楼A室（坚道28号·校门正隔壁45米！双卫3房套分行减$1k）", zone: "西半山/中上环", addr: "西半山坚道28号（1996-07入伙·建869/实570呎·圣心34号紧邻！）",
+    lng: 114.15334, lat: 22.28029, routeId: "WALK", stopName: "校门隔壁45米步行1分钟！",
+    rooms: "3房1套2厕+梗厨", helperType: "独立第3房住菲佣 + 双卫主雇分厕（570呎）", size: 570, age: 30, origRent: 35000, origLabel: "中原外网", rent: 34000, busFee: 0, schoolMins: 1,
+    tier: "B3", badge: "校门隔壁45米·减$1k!", rank: 7, isAgentRec: true, keepSheetRent: true,
+    agentBatch: "centa1228", batchSeq: 9, batchTag: "📋12/28中原西营盘 #9",
+    auditType: "DOWN", auditBadge: "📉 分行价低 -$1,000", auditNote: "中原官网(LIQ490)公开挂$35,000；采文轩分行纸(^cdb)特报$34,000(@$60/呎，无泳池)",
+    schoolDesc: "<strong>🏆 全场最近！坚道28号走到34号圣心校门仅45米（下楼1分钟进校门，$0校车费！）</strong>",
+    wkMins: 18, wkDesc: "<span class='commute-fast'>18分到西九龙(0换乘)</span>：走2分上半山自动扶梯直落香港站→1站九龙站",
+    portal: "中原地产", agency: "中原采文轩 ^cdb LIQ490", url: "https://hk.centanet.com/findproperty/detail/%E6%81%86%E9%BE%8D%E9%96%A3_LIQ490",
+    schemes: ["agent", "helperDual", "helper"], defaultStarred: false
+  },
+  {
+    id: "ag1228-LIW840", starKey: "centa1228-liw840",
+    name: "星钻 The Nova 20楼B室（第三街88号·10年半新泳池名盘·502呎高层）", zone: "西营盘/石塘咀/港大", addr: "西营盘第三街88号（2016-02入伙·中海+市建局·室外泳池+园林健身会所）",
+    lng: 114.14145, lat: 22.28557, routeId: "R07_SYP", stopName: "西营盘站C口2分/⑦⑧车校车",
+    rooms: "2房1厕(半新高层)", helperType: "502呎10年半新高层两房（泳池会所·MO预约看房）", size: 502, age: 10, rent: 34800, busFee: 1120, schoolMins: 11,
+    tier: "A", badge: "10年半新泳池高层(MO)", rank: 20, isAgentRec: true, keepSheetRent: true,
+    agentBatch: "centa1228", batchSeq: 10, batchTag: "📋12/28中原西营盘 #10",
+    auditType: "OK", auditBadge: "🔒 高层内盘(MO预约)", auditNote: "12/28中原Mandy内盘#10(LIW840)报$34,800(@$69/呎)，备注MO需管理处预约；现场核实梗厨/开厨及议价空间",
+    schoolDesc: "<strong>步行3分接⑦/⑧车校车站</strong>（$1,120–1,135·约11分到校）；或上般咸道⑨车",
+    wkMins: 15, wkDesc: "<span class='commute-fast'>15分到西九龙(0换乘)</span>：西营盘邮局搭970一站入西隧",
+    portal: "中原地产", agency: "中原Mandy内盘 LIW840", url: "https://hk.centanet.com/findproperty/list/rent?q=%E6%98%9F%E9%91%BD",
+    schemes: ["agent", "dual", "schoolOnly"], defaultStarred: false
+  },
+  {
+    id: "ag1228-LAO110", starKey: "https://hk.centanet.com/findproperty/detail/%e9%ab%98%e9%9b%b2%e8%87%ba_lao110",
+    name: "高云台 6楼C室（西摩道2号·带泳池776呎巨型双卫3房套·@$45/呎！）", zone: "西半山/中上环", addr: "西半山西摩道2号（1994-07入伙·建991/实776呎·室外泳池+儿童游乐设施）",
+    lng: 114.15001, lat: 22.28151, routeId: "WALK", stopName: "纯平路步行5分钟免校车",
+    rooms: "3房1套2厕+大梗厨", helperType: "776呎阔绰3房1套双厕+菲佣房（带泳池，仅@$45/呎！）", size: 776, age: 32, rent: 34800, busFee: 0, schoolMins: 5,
+    tier: "B3", badge: "776呎泳池3房套@$45!", rank: 8, isAgentRec: true, keepSheetRent: true,
+    agentBatch: "centa1228", batchSeq: 11, batchTag: "📋12/28中原西营盘 #11",
+    auditType: "WARN", auditBadge: "⚠️ 租售同放($1290万)", auditNote: "12/28中原Mandy推荐#11(LAO110)租$34,800(@$45/呎极平！)同步售$1,290万，签约须留意生约退租条款",
+    schoolDesc: "<strong>西摩道接坚道平走约5分钟进校门（立省$1,120校车费！）</strong>",
+    wkMins: 19, wkDesc: "<span class='commute-fast'>19分到西九龙(0换乘)</span>：旁接半山自动扶梯滑落香港站→1站九龙站",
+    portal: "中原地产", agency: "中原Mandy推荐 LAO110", url: "https://hk.centanet.com/findproperty/detail/%E9%AB%98%E9%9B%B2%E8%87%BA_LAO110",
+    schemes: ["agent", "helperDual", "helper"], defaultStarred: false
+  },
+  // --- F. V43.0 新增：12/28 中原带看奥运站房源批次（共8套，含#1海桃湾SYF892与#4君汇港SWI772合并，完整保留红笔实看手记！） ---
+  {
+    id: "ag1228o-SYG142", starKey: "centa1228o-syg142",
+    name: "海桃湾 3座 9楼A室（✍️实看手记:开放厨+床拉柜子·西南509呎）", zone: "九龙奥运站", addr: "奥运樱桃街38号（2008-10入伙·近奥运站C口·向西南）",
+    lng: 114.16122, lat: 22.31845, routeId: "R06_CH", stopName: "奥运站→香港站接⑥车$1,120校车", mtrWalk: 2,
+    rooms: "2房1厕(⚠️开放厨)", helperType: "509呎西南向两房（✍️实看：开放厨，床拉柜子）", size: 509, age: 18, rent: 27000, busFee: 1120, schoolMins: 18,
+    tier: "A", badge: "✍️实看:开放厨·拉柜床", rank: 15, isAgentRec: true, keepSheetRent: true,
+    agentBatch: "centa1228_oly", batchSeq: 2, batchTag: "🏠12/28带看奥运 #2",
+    auditType: "WARN", auditBadge: "✍️ 开放厨·床拉柜子", auditNote: "12/28中原带看#2(SYG142)报$27,000(@$53/呎) · 红笔实看手记：【开放厨，床拉柜子】（不如1座9D梗厨有床）",
+    schoolDesc: "<strong>下楼2分钟进奥运站C口→东涌线5分香港站→接7:18⑥车校车($1,120·约18分)</strong>",
+    wkMins: 9, wkDesc: "<span class='commute-fast'>9分到西九龙高铁</span>：下楼进奥运站→1站九龙站",
+    portal: "中原地产", agency: "12/28中原带看 SYG142", url: "https://hk.centanet.com/findproperty/list/rent?q=%E6%B5%B7%E6%A1%83%E7%81%A3",
+    schemes: ["olympic", "agent"], defaultStarred: false
+  },
+  {
+    id: "ag1228o-SWK110", starKey: "https://hk.centanet.com/findproperty/detail/%e5%90%9b%e5%8c%af%e6%b8%af_swk110",
+    name: "君汇港 名汇(3座) 5楼H室（✍️红笔打✓:离地铁远点但安静点·红圈$25k）", zone: "九龙奥运站", addr: "奥运深旺道8号（2006-09入伙·名汇3座尊尚座·向东482呎）",
+    lng: 114.15898, lat: 22.32175, routeId: "R06_CH", stopName: "奥运站→香港站接⑥车$1,120校车", mtrWalk: 6,
+    rooms: "2房1厕+梗厨", helperType: "482呎名汇3座向东梗厨2房（新鸿基五星双泳池会所）", size: 482, age: 20, rent: 25000, busFee: 1120, schoolMins: 22,
+    tier: "S", badge: "✍️红笔打✓·安静$25k", rank: 4, isAgentRec: true, keepSheetRent: true,
+    agentBatch: "centa1228_oly", batchSeq: 3, batchTag: "🏠12/28带看奥运 #3",
+    auditType: "WARN", auditBadge: "✍️ 安静点(租售同放)", auditNote: "12/28带看#3(SWK110)红笔打✓并圈$25,000(@$52/呎)，手记：【离地铁远点，安静点】；注：同步挂售$900万",
+    schoolDesc: "<strong>天桥约6–7分进奥运站B口→东涌线5分香港站→接$1,120校车（约22分）</strong>",
+    wkMins: 13, wkDesc: "<span class='commute-fast'>13分到西九龙高铁</span>：奥运站1站九龙站 + 圆方跨境巴",
+    portal: "中原地产", agency: "12/28中原带看 SWK110", url: "https://hk.centanet.com/findproperty/detail/%E5%90%9B%E5%8C%AF%E6%B8%AF_SWK110",
+    schemes: ["olympic", "agent"], defaultStarred: false
+  },
+  {
+    id: "ag1228o-SWJ317", starKey: "centa1228o-swj317",
+    name: "君汇港 6座 31楼A室（31楼极高层向东开扬景·482呎梗厨仅$25k！）", zone: "九龙奥运站", addr: "奥运深旺道8号（2006-09入伙·6座更近天桥B口·31楼极高层向东）",
+    lng: 114.15948, lat: 22.32204, routeId: "R06_CH", stopName: "奥运站→香港站接⑥车$1,120校车", mtrWalk: 5,
+    rooms: "2房1厕+梗厨", helperType: "482呎31楼极高层向东两房梗厨（新鸿基双泳池会所）", size: 482, age: 20, rent: 25000, busFee: 1120, schoolMins: 21,
+    tier: "S", badge: "🔥31楼极高层仅$25k!", rank: 2, isAgentRec: true, keepSheetRent: true,
+    agentBatch: "centa1228_oly", batchSeq: 5, batchTag: "🏠12/28带看奥运 #5",
+    auditType: "OK", auditBadge: "🔒 31楼高层内盘$25k", auditNote: "12/28带看#5(SWJ317)报$25,000(@$52/呎·纯租无挂售)，31楼极高层向东与低层同价，性价比极突出！",
+    schoolDesc: "<strong>天桥5分进奥运站B口→东涌线5分香港站→接$1,120官方校车（约21分）</strong>",
+    wkMins: 12, wkDesc: "<span class='commute-fast'>12分到西九龙高铁</span>：奥运站1站九龙站",
+    portal: "中原地产", agency: "12/28中原带看 SWJ317", url: "https://hk.centanet.com/findproperty/list/rent?q=%E5%90%9B%E5%8C%AF%E6%B8%AF",
+    schemes: ["olympic", "agent"], defaultStarred: false
+  },
+  {
+    id: "ag1228o-SWK548", starKey: "https://hk.centanet.com/findproperty/detail/%e5%90%9b%e5%8c%af%e6%b8%af_swk548",
+    name: "君汇港 6座 35楼E室（35楼顶层区间向西海景·478呎梗厨2房）", zone: "九龙奥运站", addr: "奥运深旺道8号（2006-09入伙·建621/实478呎·35楼向西海景）",
+    lng: 114.15936, lat: 22.32218, routeId: "R06_CH", stopName: "奥运站→香港站接⑥车$1,120校车", mtrWalk: 5,
+    rooms: "2房1厕+梗厨", helperType: "478呎35楼向西海景两房梗厨（新鸿基双泳池会所）", size: 478, age: 20, rent: 28000, busFee: 1120, schoolMins: 21,
+    tier: "A", badge: "35楼向西海景·$28k", rank: 9, isAgentRec: true, keepSheetRent: true,
+    agentBatch: "centa1228_oly", batchSeq: 6, batchTag: "🏠12/28带看奥运 #6",
+    auditType: "OK", auditBadge: "✅ 官网实价一致", auditNote: "12/28带看#6(SWK548)报$28,000(@$59/呎)，与中原官网实时挂牌一致（比同座31A向东贵$3,000）",
+    schoolDesc: "<strong>天桥5分进奥运站B口→东涌线5分香港站→接$1,120官方校车</strong>",
+    wkMins: 12, wkDesc: "<span class='commute-fast'>12分到西九龙高铁</span>：奥运站1站九龙站",
+    portal: "中原地产", agency: "12/28中原带看 SWK548", url: "https://hk.centanet.com/findproperty/detail/%E5%90%9B%E5%8C%AF%E6%B8%AF_SWK548",
+    schemes: ["olympic", "agent"], defaultStarred: false
+  },
+  {
+    id: "ag1228o-SUE506", starKey: "https://hk.centanet.com/findproperty/detail/%e6%9f%8f%e6%99%af%e7%81%a3_sue506",
+    name: "柏景湾 1期 8座 28楼H室（奥海城2期正上盖·28楼高层向东南$26k）", zone: "九龙奥运站", addr: "奥运海庭道18号（2001-02入伙·下电梯直落奥海城二期与奥运站D口）",
+    lng: 114.16328, lat: 22.31622, routeId: "R06_CH", stopName: "奥运站→香港站接⑥车$1,120校车", mtrWalk: 3,
+    rooms: "2房1厕+梗厨", helperType: "449呎28楼东南向两房梗厨（巨型园林双泳池）", size: 449, age: 25, rent: 26000, busFee: 1120, schoolMins: 19,
+    tier: "S", badge: "正上盖28楼东南$26k", rank: 6, isAgentRec: true, keepSheetRent: true,
+    agentBatch: "centa1228_oly", batchSeq: 7, batchTag: "🏠12/28带看奥运 #7",
+    auditType: "WARN", auditBadge: "⚠️ 租售同放($1000万)", auditNote: "12/28带看#7(SUE506)报$26,000(@$58/呎)与官网一致，东南高层采光佳；注：同步挂售$1,000万",
+    schoolDesc: "<strong>电梯直落奥海城与奥运站D口(3分)→5分香港站→接$1,120校车（全程19分！）</strong>",
+    wkMins: 10, wkDesc: "<span class='commute-fast'>10分到西九龙高铁</span>：正上盖1站2分达九龙站",
+    portal: "中原地产", agency: "12/28中原带看 SUE506", url: "https://hk.centanet.com/findproperty/detail/%E6%9F%8F%E6%99%AF%E7%81%A3_SUE506",
+    schemes: ["olympic", "agent"], defaultStarred: false
+  },
+  {
+    id: "ag1228o-SVO838", starKey: "https://hk.centanet.com/findproperty/detail/%e6%9f%8f%e6%99%af%e7%81%a3_svo838",
+    name: "柏景湾 1期 9座 19楼E室（奥海城2期正上盖·✍️划记东北向·纯租$26k）", zone: "九龙奥运站", addr: "奥运海庭道18号（2001-02入伙·下楼即奥海城二期与奥运站D口零淋雨）",
+    lng: 114.16358, lat: 22.31602, routeId: "R06_CH", stopName: "奥运站→香港站接⑥车$1,120校车", mtrWalk: 3,
+    rooms: "2房1厕+梗厨", helperType: "449呎19楼东北向两房梗厨（纯租盘无挂售·双泳池）", size: 449, age: 25, rent: 26000, busFee: 1120, schoolMins: 19,
+    tier: "A", badge: "正上盖19楼纯租$26k", rank: 7, isAgentRec: true, keepSheetRent: true,
+    agentBatch: "centa1228_oly", batchSeq: 8, batchTag: "🏠12/28带看奥运 #8",
+    auditType: "OK", auditBadge: "✅ 纯租实价一致", auditNote: "12/28带看#8(SVO838)报$26,000(@$58/呎)与官网一致（✍️纸上红笔划记东北向；纯放租无挂售更稳妥）",
+    schoolDesc: "<strong>电梯直落奥海城与奥运站D口(3分)→5分香港站→接$1,120校车（全程19分）</strong>",
+    wkMins: 10, wkDesc: "<span class='commute-fast'>10分到西九龙高铁</span>：正上盖1站2分达九龙站",
+    portal: "中原地产", agency: "12/28中原带看 SVO838", url: "https://hk.centanet.com/findproperty/detail/%E6%9F%8F%E6%99%AF%E7%81%A3_SVO838",
+    schemes: ["olympic", "agent"], defaultStarred: false
   }
 ];
 
@@ -5862,6 +6177,7 @@ let state = {
   mode: "unified",
   onlyStarred: false,
   onlyNew: false,
+  agentBatch: "",
   ms: createEmptyMsSets(),
   tier: "ALL_MAIN",
   q: "",
@@ -5871,6 +6187,11 @@ let state = {
   mapCardMinimized: false,
   mapCardClosed: false
 };
+
+const AGENT_BATCH_DEFS = [
+  { batch: "centa1228", cntId: "cnt-batch-centa1228", label: "12/28中原推荐西营盘" },
+  { batch: "centa1228_oly", cntId: "cnt-batch-centa1228_oly", label: "12/28中原带看奥运房源" }
+];
 
 const REGION_CARD_DEFS = [
   { zone: "九龙奥运站", cntId: "cnt-zn-oly", label: "九龙奥运" },
@@ -5946,6 +6267,7 @@ function focusMapOnCurrentVisibleRows(toastTitle = "") {
 
 function toggleSchemeCardFilter(schemeMode, ev) {
   if (ev) ev.stopPropagation();
+  state.agentBatch = "";
   const s = state.ms.schemes;
   // Strictly single-select on top scheme boxes: selecting one cancels any other(s); clicking active card restores ALL
   const wasOnlyThis = (s.size === 1 && s.has(schemeMode));
@@ -5970,6 +6292,7 @@ function toggleSchemeCardFilter(schemeMode, ev) {
 
 function toggleRegionCardFilter(zoneKey, ev) {
   if (ev) ev.stopPropagation();
+  state.agentBatch = "";
   const zSet = state.ms.zones;
   const wasOnlyThis = (zSet.size === 1 && zSet.has(zoneKey));
   zSet.clear();
@@ -6000,8 +6323,37 @@ function toggleRegionCardFilter(zoneKey, ev) {
   notifyBusMapIframe({ type: "SHCSPS_FILTER_REGION", zone: wasOnlyThis ? "ALL" : zoneKey });
 }
 
+function toggleAgentBatchFilter(batchKey, ev) {
+  if (ev) ev.stopPropagation();
+  const wasOnlyThis = (state.agentBatch === batchKey);
+  state.agentBatch = wasOnlyThis ? "" : batchKey;
+  if (!wasOnlyThis) {
+    state.ms.schemes.clear();
+    state.ms.zones.clear();
+    state.onlyStarred = false;
+    state.onlyNew = false;
+    state.ms.zoneFlags.delete("ONLY_NEW");
+    state.q = "";
+    const si = document.getElementById("searchInput");
+    if (si) si.value = "";
+    const fsi = document.getElementById("t2FsSearchInput");
+    if (fsi) fsi.value = "";
+  }
+  renderOpenMsMenuContent();
+  syncHeaderControlsUI();
+  renderAll();
+  if (typeof renderFsSelectedPropPanel === "function") renderFsSelectedPropPanel();
+  if (!wasOnlyThis) {
+    const bDef = AGENT_BATCH_DEFS.find(b => b.batch === batchKey);
+    focusMapOnCurrentVisibleRows(`📋 已筛选【${bDef ? bDef.label : batchKey}】`);
+  } else {
+    zoomPreset("all");
+  }
+}
+
 function toggleOnlyNewListingsFilter(ev) {
   if (ev) ev.stopPropagation();
+  state.agentBatch = "";
   state.onlyNew = !state.onlyNew;
   if (state.onlyNew) {
     state.ms.zoneFlags.add("ONLY_NEW");
@@ -6523,6 +6875,7 @@ function applyLiveFeedPayload(feed) {
   const priceUpdates = feed.priceUpdates || {};
   let priceCnt = 0;
   UNIFIED_LISTINGS.forEach(it => {
+    if (it.keepSheetRent) return;
     const sk = getStarKey(it);
     if (priceUpdates[sk] && priceUpdates[sk] !== it.rent) {
       if (!it.origRent) {
@@ -6582,6 +6935,13 @@ function updateTabCounts() {
     const el = document.getElementById(reg.cntId);
     if (!el) return;
     const cnt = activeItems.filter(it => it.zone === reg.zone).length;
+    el.textContent = `${cnt}套`;
+  });
+
+  AGENT_BATCH_DEFS.forEach(b => {
+    const el = document.getElementById(b.cntId);
+    if (!el) return;
+    const cnt = activeItems.filter(it => it.agentBatch === b.batch).length;
     el.textContent = `${cnt}套`;
   });
 }
@@ -7843,11 +8203,13 @@ function syncFsFilterBarUI() {
   document.querySelectorAll("#t2FsFilterBar [data-fssm]").forEach(btn => {
     const sm = btn.getAttribute("data-fssm");
     if (sm === "ALL") {
-      btn.classList.toggle("active", state.ms.schemes.size === 0);
+      btn.classList.toggle("active", state.ms.schemes.size === 0 && !state.agentBatch);
     } else {
-      btn.classList.toggle("active", state.ms.schemes.size === 1 && state.ms.schemes.has(sm));
+      btn.classList.toggle("active", state.ms.schemes.size === 1 && state.ms.schemes.has(sm) && !state.agentBatch);
     }
   });
+  document.getElementById("t2FsBatchCenta1228Btn")?.classList.toggle("active", state.agentBatch === "centa1228");
+  document.getElementById("t2FsBatchCenta1228OlyBtn")?.classList.toggle("active", state.agentBatch === "centa1228_oly");
 
   const starBtn = document.getElementById("t2FsStarBtn");
   if (starBtn) {
@@ -7875,6 +8237,7 @@ function syncFsFilterBarUI() {
 
 function selectFsScheme(schemeMode) {
   if (schemeMode === "ALL") {
+    state.agentBatch = "";
     state.ms.schemes.clear();
     renderOpenMsMenuContent();
     syncHeaderControlsUI();
@@ -8258,6 +8621,7 @@ function toggleRoute(rid) {
 function resetFilterStateForMode() {
   state.onlyStarred = false;
   state.onlyNew = false;
+  state.agentBatch = "";
   state.ms = createEmptyMsSets();
   state.tier = "ALL_MAIN";
   state.sort = "total_asc";
@@ -8723,6 +9087,11 @@ function syncHeaderControlsUI() {
     card.classList.toggle("active", state.ms.zones.size === 1 && state.ms.zones.has(zn));
   });
 
+  document.querySelectorAll("#agentBatchRow .ab-card").forEach(card => {
+    const bk = card.getAttribute("data-batch");
+    card.classList.toggle("active", state.agentBatch === bk);
+  });
+
   Object.keys(MS_COL_SCHEMA).forEach(colKey => {
     const btn = document.getElementById("msBtn-" + colKey);
     if (!btn) return;
@@ -8733,7 +9102,7 @@ function syncHeaderControlsUI() {
     btn.classList.toggle("active-filter", sum.active);
   });
 
-  const anyFilter = state.onlyStarred || state.onlyNew || hasAnyMsFilterActive() || state.sort !== "total_asc" || !!state.q;
+  const anyFilter = state.onlyStarred || state.onlyNew || !!state.agentBatch || hasAnyMsFilterActive() || state.sort !== "total_asc" || !!state.q;
   const rBtn = document.getElementById("resetFiltersBtn");
   if (rBtn) rBtn.style.display = anyFilter ? "inline-flex" : "none";
 
@@ -8745,7 +9114,7 @@ function syncHeaderControlsUI() {
   const activeAllPool = UNIFIED_LISTINGS.filter(it => !isItemDeleted(it) && (!isItemOffMarket(it) || isItemStarred(it)));
   const totalAllCnt = activeAllPool.length;
   const newActiveCnt = activeAllPool.filter(it => !!it.isNew).length;
-  const isShowingAll = !state.onlyStarred && !state.onlyNew && !hasAnyMsFilterActive() && !state.q;
+  const isShowingAll = !state.onlyStarred && !state.onlyNew && !state.agentBatch && !hasAnyMsFilterActive() && !state.q;
   const allBtn = document.getElementById("showAllSchemesBtn");
   const allBtnTxt = document.getElementById("showAllSchemesBtnTxt");
   const onlyNewBtn = document.getElementById("onlyNewListingsBtn");
@@ -9143,12 +9512,13 @@ function handleSearchQueryInput(rawVal, fromFs = false) {
   if (!fromFs && mainInp && mainInp.value !== val) mainInp.value = val;
   if (fromFs && mainInp) mainInp.value = val;
 
-  // If user searches an estate name while a narrow scheme/star filter was active and yields 0 rows, auto-expand to all schemes so search always finds it!
+  // If user searches an estate name while a narrow scheme/star/batch filter was active and yields 0 rows, auto-expand to all schemes so search always finds it!
   if (state.q && getFilteredRows().length === 0) {
     const anyInFullPool = getBaseWorkingPool().some(it => !isItemDeleted(it) && itemMatchesSearchQuery(it, state.q));
-    if (anyInFullPool && (state.ms.schemes.size > 0 || state.onlyStarred)) {
+    if (anyInFullPool && (state.ms.schemes.size > 0 || state.onlyStarred || state.agentBatch)) {
       state.ms.schemes.clear();
       state.onlyStarred = false;
+      state.agentBatch = "";
       renderOpenMsMenuContent();
     }
   }
@@ -9190,6 +9560,7 @@ function matchesCommonFilters(it) {
   if (isDel) return false;
 
   if (state.onlyStarred && !isItemStarred(it)) return false;
+  if (state.agentBatch && it.agentBatch !== state.agentBatch) return false;
   if ((state.onlyNew || state.ms.zoneFlags.has("ONLY_NEW")) && !it.isNew) return false;
   if (state.ms.zoneFlags.has("HIDE_NEW") && it.isNew) return false;
 
@@ -9300,6 +9671,9 @@ function matchesCommonFilters(it) {
 }
 
 function compareRows(a, b) {
+  if (state.agentBatch && state.sort === "total_asc") {
+    return (a.batchSeq || 99) - (b.batchSeq || 99) || (a.rent + a.busFee) - (b.rent + b.busFee);
+  }
   const rkA = getItemRank(a);
   const rkB = getItemRank(b);
   if (state.sort === "mtr_asc") return (a.mtrWalk || 99) - (b.mtrWalk || 99) || (a.rent + a.busFee) - (b.rent + b.busFee);
@@ -9409,7 +9783,7 @@ function renderSingleRowHtml(it, isObsoleteDrawer = false) {
           ${isObsoleteDrawer ? `<span class="tag tag-obsolete">OBSOLETE</span>` : ""}
           ${starredOff ? `<span class="tag tag-off" title="已下架">⚠️已下架</span>` : ""}
           ${(it.isNew && !offMkt) ? `<span class="new-flag-badge">🔥 新房源</span>` : ""}
-          ${it.isAgentRec ? `<span class="agent-diff-tag">🤝 中介单列</span>` : ""}
+          ${it.batchTag ? `<span class="tag" style="background:#ede9fe;color:#4c1d95;border:1px solid #c4b5fd;">${it.batchTag}</span>` : (it.isAgentRec ? `<span class="agent-diff-tag">🤝 中介单列</span>` : "")}
           <span class="tag tag-${itemTier}">${hl(badgeTxt)}</span>
           ${it.mtrWalk ? `<span class="tag" style="background:#ffedd5;color:#c2410c;border:1px solid #fdba74;">奥运站${it.mtrWalk}分</span>` : ""}
           ${nameSpan}
