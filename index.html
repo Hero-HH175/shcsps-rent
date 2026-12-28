@@ -3,7 +3,7 @@
 <head>
 <meta charset="UTF-8" />
 <meta name="viewport" content="width=device-width, initial-scale=1.0, minimum-scale=0.15, maximum-scale=5.0, user-scalable=yes" />
-<title>嘉诺撒圣心私立部 · 1.校车地铁楼盘图 ⇄ 2.严选房源总表 ⇄ 3.小四早间作息指南（V38.0 全屏顶栏默认展开版）</title>
+<title>嘉诺撒圣心私立部 · 1.校车地铁楼盘图 ⇄ 2.严选房源总表 ⇄ 3.小四早间作息指南（V39.0 全方案汇总与搜索双高亮版）</title>
 <script src="leaflet_bundle.js?v=30.0"></script>
 <style>
   :root {
@@ -869,11 +869,12 @@
     z-index: 15;
   }
 
-  .t2-prop-label.sel {
+  .t2-prop-label.sel,
+  .t2-prop-label.kw-match {
     background: #fffef5;
     border-color: #eab308;
     border-left-color: #dc2626 !important;
-    box-shadow: 0 0 0 2px rgba(250, 204, 21, 0.58), 0 6px 16px rgba(185, 28, 28, 0.22);
+    box-shadow: 0 0 0 2.5px rgba(250, 204, 21, 0.65), 0 6px 16px rgba(185, 28, 28, 0.24);
     z-index: 25;
   }
 
@@ -960,12 +961,15 @@
     transform: scale(1.22);
   }
 
-  .t2-star-pin.sel-pulse {
+  .t2-star-pin.sel-pulse,
+  .t2-star-pin.kw-pulse {
     filter: drop-shadow(0 3px 8px rgba(220, 38, 38, 0.58));
   }
 
   .t2-star-pin.sel-pulse::before,
-  .t2-star-pin.sel-pulse::after {
+  .t2-star-pin.sel-pulse::after,
+  .t2-star-pin.kw-pulse::before,
+  .t2-star-pin.kw-pulse::after {
     content: "";
     position: absolute;
     left: 50%;
@@ -979,7 +983,8 @@
     animation: t2StarRadar 1.3s cubic-bezier(0.16, 0.8, 0.3, 1) infinite;
   }
 
-  .t2-star-pin.sel-pulse::after {
+  .t2-star-pin.sel-pulse::after,
+  .t2-star-pin.kw-pulse::after {
     border-color: #f59e0b;
     animation-delay: 0.65s;
   }
@@ -1317,14 +1322,111 @@
     color: #ffffff;
   }
 
+  .search-box-wrap {
+    position: relative;
+    display: inline-flex;
+    align-items: center;
+  }
+
   .search-input {
-    width: 240px;
+    width: 255px;
     max-width: 100%;
-    padding: 4.5px 10px;
-    border: 1px solid var(--border-strong);
+    padding: 4.5px 26px 4.5px 10px;
+    border: 1.5px solid var(--border-strong);
     border-radius: 7px;
     font-size: 12px;
     outline: none;
+    transition: border-color 0.14s, box-shadow 0.14s;
+  }
+
+  .search-input:focus,
+  .search-input.has-q {
+    border-color: #2563eb;
+    background: #fffef7;
+    box-shadow: 0 0 0 2.5px rgba(250, 204, 21, 0.35);
+  }
+
+  .search-clear-btn {
+    position: absolute;
+    right: 5px;
+    top: 50%;
+    transform: translateY(-50%);
+    width: 18px;
+    height: 18px;
+    border-radius: 50%;
+    border: none;
+    background: #cbd5e1;
+    color: #0f172a;
+    font-size: 10px;
+    font-weight: 900;
+    line-height: 1;
+    cursor: pointer;
+    display: none;
+    align-items: center;
+    justify-content: center;
+    padding: 0;
+  }
+
+  .search-clear-btn:hover {
+    background: #ef4444;
+    color: #ffffff;
+  }
+
+  /* Prominent "Show All Schemes in One Table" Bar Directly Above Property Table */
+  .table-top-bar {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    flex-wrap: wrap;
+    gap: 8px;
+    margin-bottom: 5px;
+    padding: 5px 10px;
+    background: #ffffff;
+    border: 1px solid var(--border);
+    border-radius: 9px;
+    box-shadow: 0 1px 5px rgba(15, 23, 42, 0.03);
+  }
+
+  .all-schemes-btn {
+    display: inline-flex;
+    align-items: center;
+    gap: 5px;
+    border: 1.5px solid #2563eb;
+    background: linear-gradient(90deg, #eff6ff 0%, #dbeafe 100%);
+    color: #1d4ed8;
+    font-size: 12px;
+    font-weight: 800;
+    padding: 4.5px 12px;
+    border-radius: 7px;
+    cursor: pointer;
+    box-shadow: 0 2px 6px rgba(37, 99, 235, 0.14);
+    transition: all 0.14s ease;
+  }
+
+  .all-schemes-btn:hover {
+    background: #1d4ed8;
+    color: #ffffff;
+    transform: translateY(-0.5px);
+  }
+
+  .all-schemes-btn.is-all-active {
+    background: #1d4ed8;
+    border-color: #1e40af;
+    color: #ffffff;
+    box-shadow: 0 2px 7px rgba(29, 78, 216, 0.26);
+  }
+
+  mark.kw-hl {
+    background: linear-gradient(180deg, #fef08a 0%, #fde047 100%);
+    color: #991b1b;
+    font-weight: 900;
+    padding: 0 2.5px;
+    border-radius: 3px;
+    box-shadow: 0 0 0 1px #f59e0b;
+  }
+
+  tr.row-kw-match {
+    box-shadow: inset 3.5px 0 0 #f59e0b;
   }
 
   .sort-select {
@@ -2852,7 +2954,7 @@ window.__SUPABASE_CONFIG__ = {
     <div class="hero-top-line">
       <h1>嘉诺撒圣心学校私立部（坚道34号）· 校车地铁楼盘图 &amp; 多人协同选房 &amp; 早间作息指南</h1>
       <div class="hero-right-group">
-        <span class="hero-badge">V38.0 书签三页版 · 全屏默认展开顶栏与房源详情 · 零遮挡纯净全屏</span>
+        <span class="hero-badge">V39.0 书签三页版 · 全方案一键汇总 · 搜索词表格与地图双端高亮</span>
         <button type="button" class="cloud-mini-btn" style="background:rgba(16,185,129,0.32);border-color:rgba(110,231,183,0.6);" onclick="refreshListingsFeed(true)" title="同步全网最新上下架状态与租金变动">🔄 刷新房源</button>
         <span class="cloud-pill">
           <span class="cloud-dot syncing" id="cloudDot"></span>
@@ -2956,9 +3058,12 @@ window.__SUPABASE_CONFIG__ = {
     <div class="controls-topbar">
       <div style="display:flex;align-items:center;gap:8px;flex-wrap:wrap;">
         <span class="collapse-title">快速检索</span>
-        <input type="text" id="searchInput" class="search-input" placeholder="输入屋苑、街道、备注关键词..." />
+        <div class="search-box-wrap">
+          <input type="text" id="searchInput" class="search-input" placeholder="输入小区名称(如尚翘峰/君汇港)、街道、关键词..." />
+          <button type="button" class="search-clear-btn" id="clearSearchBtn" onclick="clearSearchQuery()" title="清空搜索关键词">✕</button>
+        </div>
         <button type="button" class="refresh-btn" id="refreshFeedBtn" onclick="refreshListingsFeed(true)">🔄 刷新房源</button>
-        <span class="feed-meta-badge" id="feedUpdatedBadge">默认按房租+校车总账升序 · 表头首行下拉即可筛选</span>
+        <span class="feed-meta-badge" id="feedUpdatedBadge">搜索小区名将在表格与地图同步高亮</span>
       </div>
       <div style="display:flex;align-items:center;gap:8px;flex-wrap:wrap;">
         <span class="result-summary" id="countLabel"></span>
@@ -3111,6 +3216,15 @@ window.__SUPABASE_CONFIG__ = {
 
     <!-- RIGHT PANE: Scrollable Property Table -->
     <div class="right-pane" id="rightTablePane">
+      <div class="table-top-bar" id="tableTopActionBar">
+        <div style="display:flex;align-items:center;gap:8px;flex-wrap:wrap;">
+          <button type="button" class="all-schemes-btn is-all-active" id="showAllSchemesBtn" onclick="showAllSchemesInOneTable()">
+            <span id="showAllSchemesBtnTxt">📋 显示所有方案房源</span>
+          </button>
+          <span id="tableScopeHint" style="font-size:11.3px;font-weight:700;color:#475569;">当前已将全部方案房源汇总显示在同一张表内</span>
+        </div>
+        <span id="searchMatchHint" style="display:none;font-size:11.2px;font-weight:800;color:#b45309;background:#fef3c7;border:1px solid #fcd34d;padding:2px 8px;border-radius:999px;"></span>
+      </div>
       <div class="table-card">
         <table>
           <thead id="tableHead"></thead>
@@ -6767,6 +6881,7 @@ function drawMap() {
     const starred = isItemStarred(it);
     const isAg = !!it.isAgentRec;
 
+    const isKwHit = !!state.q;
     // Non-green jewel colors + dark inner rim + bright white outer halo so every ★ pops off green parks, hills & roads!
     let fillCol = isAg ? "#a855f7" : "#f43f5e";
     let strokeCol = isAg ? "#3b0764" : "#881337";
@@ -6781,6 +6896,13 @@ function drawMap() {
       strokeW = 1.75;
       zOff = 950;
     }
+    if (isKwHit && !isSel) {
+      fillCol = "#fde047";
+      strokeCol = "#dc2626";
+      pxSize = 28;
+      strokeW = 1.95;
+      zOff = 1850;
+    }
     if (isSel) {
       fillCol = "#fde047";
       strokeCol = "#dc2626";
@@ -6790,12 +6912,13 @@ function drawMap() {
     }
 
     const shortName = it.name.split("（")[0];
+    const pulseCls = isSel ? " sel-pulse" : (isKwHit ? " kw-pulse" : "");
     const mk = L.marker(pos, {
       keyboard: false,
       zIndexOffset: zOff,
       icon: L.divIcon({
         className: "",
-        html: `<div class="t2-star-pin${isSel ? " sel-pulse" : ""}">${t2StarSvg(fillCol, strokeCol, pxSize, strokeW)}</div>`,
+        html: `<div class="t2-star-pin${pulseCls}">${t2StarSvg(fillCol, strokeCol, pxSize, strokeW)}</div>`,
         iconSize: [pxSize, pxSize],
         iconAnchor: [pxSize / 2, pxSize / 2],
         popupAnchor: [0, -pxSize / 2 - 2]
@@ -6978,12 +7101,14 @@ function layoutTab2EstateLabels() {
     const priceSuffix = (eg.count > 1 && it.rent === eg.minRent) ? "起" : "";
     const cntBadge = eg.count > 1 ? `<span class="cnt">优选/${eg.count}套</span>` : "";
 
+    const isKwActive = !!state.q;
+    const estDispHtml = isKwActive ? highlightSearchHtml(eg.estateName, state.q) : eg.estateName;
     const el = document.createElement("div");
-    el.className = "t2-ovl-item t2-prop-label" + (eg.hasSel ? " sel" : "");
+    el.className = "t2-ovl-item t2-prop-label" + (eg.hasSel ? " sel" : "") + (isKwActive ? " kw-match" : "");
     el.style.borderLeftColor = borderCol;
     el.innerHTML = `
       <div class="pl1">
-        <b>${eg.estateName}</b>
+        <b>${estDispHtml}</b>
         <span class="rm">${rmTxt}</span>
         ${cntBadge}
         <span class="pr">$${it.rent.toLocaleString()}${priceSuffix}</span>
@@ -7035,9 +7160,9 @@ function layoutTab2EstateLabels() {
       best = { left: fx, top: fy, rect: fRect, labelOv: fOv, leader: 14 };
     }
 
-    // At zoomed-out overview, hide crowded lower-priority cards that would overlap existing cards (selected card always stays!)
+    // At zoomed-out overview, hide crowded lower-priority cards that would overlap existing cards (selected or searched cards always stay!)
     const maxAllowOv = z >= 14.8 ? w * h * 0.28 : w * h * 0.08;
-    if (!eg.hasSel && best.labelOv > maxAllowOv) {
+    if (!eg.hasSel && !isKwActive && best.labelOv > maxAllowOv) {
       el.remove();
       return;
     }
@@ -7236,11 +7361,7 @@ function selectFsRoute(rid) {
 }
 
 function onFsSearchInput(val) {
-  state.q = (val || "").trim();
-  const mainInp = document.getElementById("searchInput");
-  if (mainInp && mainInp.value !== val) mainInp.value = val;
-  syncHeaderControlsUI();
-  renderAll();
+  handleSearchQueryInput(val, true);
 }
 
 let fsPropPanelOpen = false;
@@ -8053,6 +8174,29 @@ function syncHeaderControlsUI() {
   const anyFilter = state.onlyStarred || hasAnyMsFilterActive() || state.sort !== "total_asc" || !!state.q;
   const rBtn = document.getElementById("resetFiltersBtn");
   if (rBtn) rBtn.style.display = anyFilter ? "inline-flex" : "none";
+
+  const mainInp = document.getElementById("searchInput");
+  if (mainInp) mainInp.classList.toggle("has-q", !!state.q);
+  const clrBtn = document.getElementById("clearSearchBtn");
+  if (clrBtn) clrBtn.style.display = state.q ? "inline-flex" : "none";
+
+  const totalAllCnt = getBaseWorkingPool().filter(it => !isItemDeleted(it) && (!isItemOffMarket(it) || isItemStarred(it))).length;
+  const isShowingAll = !state.onlyStarred && !hasAnyMsFilterActive() && !state.q;
+  const allBtn = document.getElementById("showAllSchemesBtn");
+  const allBtnTxt = document.getElementById("showAllSchemesBtnTxt");
+  const scopeHint = document.getElementById("tableScopeHint");
+  if (allBtn) allBtn.classList.toggle("is-all-active", isShowingAll);
+  if (allBtnTxt) {
+    allBtnTxt.textContent = isShowingAll
+      ? `📋 已显示全部方案房源（共 ${totalAllCnt} 套）`
+      : `📋 显示所有方案房源（一键汇集全部 ${totalAllCnt} 套）`;
+  }
+  if (scopeHint) {
+    scopeHint.textContent = isShowingAll
+      ? "当前已将全部 6 类方案房源汇总显示在同一张表内"
+      : "当前已启用筛选过滤 · 点击左侧按钮即可恢复显示所有方案全部房源";
+  }
+
   if (typeof syncFsFilterBarUI === "function") syncFsFilterBarUI();
 }
 
@@ -8237,6 +8381,178 @@ function getItemAuditMeta(it) {
   };
 }
 
+// 1-to-1 Traditional-to-Simplified normalization for instant HK estate & street search + exact-index highlighting
+const ZH_NORM_FROM = "灣匯滙軒園臺翹閣峯華廣豐達曉雋維凱濱鐵奧運環堅鰂魚筲藍鴨黃澤駿麗寶學恆龍禮樂樓號層廳廚儲間區東邊場專線車費鐘鎖獨悅濤晉";
+const ZH_NORM_TO   = "湾汇汇轩园台翘阁峰华广丰达晓隽维凯滨铁奥运环坚鲗鱼筲蓝鸭黄泽骏丽宝学恒龙礼乐楼号层厅厨储间区东边场专线车费钟锁独悦涛晋";
+const ZH_CHAR_MAP = {};
+for (let i = 0; i < ZH_NORM_FROM.length; i++) {
+  ZH_CHAR_MAP[ZH_NORM_FROM[i]] = ZH_NORM_TO[i];
+}
+
+function normZhSearch(str) {
+  const s = String(str || "");
+  let out = "";
+  for (let i = 0; i < s.length; i++) {
+    const ch = s[i];
+    out += ZH_CHAR_MAP[ch] || ch;
+  }
+  return out.toLowerCase();
+}
+
+function itemMatchesSearchQuery(it, rawQ) {
+  const q = String(rawQ || "").trim();
+  if (!q) return true;
+  const hay = normZhSearch(
+    `${it.name || ""} ${it.zone || ""} ${it.addr || ""} ${it.rooms || ""} ${it.stopName || ""} ${it.schoolDesc || ""} ${it.helperType || ""} ${it.wkDesc || ""} ${it.agency || ""} ${it.portal || ""} ${it.auditNote || ""} ${getItemNote(it)}`
+  );
+  const tokens = normZhSearch(q).split(/\s+/).filter(Boolean);
+  return tokens.every(tok => hay.includes(tok));
+}
+
+function highlightSearchHtml(htmlOrTxt, rawQ) {
+  const s = String(htmlOrTxt || "");
+  const q = String(rawQ || "").trim();
+  if (!q || !s) return s;
+  const tokens = normZhSearch(q).split(/\s+/).filter(Boolean);
+  if (!tokens.length) return s;
+
+  return s.split(/(<[^>]+>)/g).map(seg => {
+    if (!seg || seg.startsWith("<")) return seg;
+    const normSeg = normZhSearch(seg);
+    const intervals = [];
+    tokens.forEach(tok => {
+      if (!tok) return;
+      let start = 0;
+      while (start < normSeg.length) {
+        const idx = normSeg.indexOf(tok, start);
+        if (idx < 0) break;
+        intervals.push([idx, idx + tok.length]);
+        start = idx + tok.length;
+      }
+    });
+    if (!intervals.length) return seg;
+    intervals.sort((a, b) => a[0] - b[0] || b[1] - a[1]);
+    const merged = [intervals[0]];
+    for (let i = 1; i < intervals.length; i++) {
+      const prev = merged[merged.length - 1];
+      const cur = intervals[i];
+      if (cur[0] <= prev[1]) prev[1] = Math.max(prev[1], cur[1]);
+      else merged.push(cur);
+    }
+    let res = "";
+    let pos = 0;
+    merged.forEach(([a, b]) => {
+      res += seg.slice(pos, a) + `<mark class="kw-hl">${seg.slice(a, b)}</mark>`;
+      pos = b;
+    });
+    res += seg.slice(pos);
+    return res;
+  }).join("");
+}
+
+let searchMapFocusTimer = null;
+
+function focusMapOnSearchMatches() {
+  ensureTab2Map();
+  if (!tab2Map) return;
+  const q = state.q;
+  if (!q) {
+    zoomPreset("all");
+    return;
+  }
+  const sec = document.getElementById("mapSection");
+  if (sec && sec.classList.contains("is-collapsed")) {
+    sec.classList.remove("is-collapsed");
+    const lbl = document.getElementById("mapBtnLabel");
+    if (lbl) lbl.textContent = "隐藏地图";
+    tab2Map.invalidateSize({ pan: false });
+  }
+  const toast = document.getElementById("mapLocatorToast");
+  if (!visibleRows.length) {
+    if (toast) {
+      toast.textContent = `🔍 未找到包含「${q}」的房源`;
+      toast.classList.add("show");
+      if (mapHighlightAnim.toastTimer) clearTimeout(mapHighlightAnim.toastTimer);
+      mapHighlightAnim.toastTimer = setTimeout(() => toast.classList.remove("show"), 2800);
+    }
+    return;
+  }
+
+  if (!visibleRows.some(x => x.id === state.selectedId)) {
+    state.selectedId = visibleRows[0].id;
+    renderTableOnly();
+    renderLegend();
+    renderFsSelectedPropPanel();
+  }
+
+  const lats = visibleRows.map(r => r.lat);
+  const lngs = visibleRows.map(r => r.lng);
+  const span = Math.max(Math.max(...lats) - Math.min(...lats), Math.max(...lngs) - Math.min(...lngs));
+  if (span < 0.0032) {
+    const avgLat = lats.reduce((a, b) => a + b, 0) / lats.length;
+    const avgLng = lngs.reduce((a, b) => a + b, 0) / lngs.length;
+    tab2Map.flyTo([avgLat, avgLng], 16.35, { duration: 0.45 });
+  } else {
+    const pts = visibleRows.map(r => [r.lat, r.lng]);
+    tab2Map.flyToBounds(L.latLngBounds(pts), { padding: [44, 44], maxZoom: 16.0, duration: 0.45 });
+  }
+  tab2Map.once("moveend", () => { drawMap(); });
+
+  if (toast) {
+    toast.textContent = `🔍 搜索高亮：「${q}」共匹配 ${visibleRows.length} 套房源，已在地图星标与浮窗高亮！`;
+    toast.classList.add("show");
+    if (mapHighlightAnim.toastTimer) clearTimeout(mapHighlightAnim.toastTimer);
+    mapHighlightAnim.toastTimer = setTimeout(() => toast.classList.remove("show"), 3400);
+  }
+}
+
+function handleSearchQueryInput(rawVal, fromFs = false) {
+  const val = String(rawVal || "");
+  state.q = val.trim();
+  const mainInp = document.getElementById("searchInput");
+  if (!fromFs && mainInp && mainInp.value !== val) mainInp.value = val;
+  if (fromFs && mainInp) mainInp.value = val;
+
+  // If user searches an estate name while a narrow scheme/star filter was active and yields 0 rows, auto-expand to all schemes so search always finds it!
+  if (state.q && getFilteredRows().length === 0) {
+    const anyInFullPool = getBaseWorkingPool().some(it => !isItemDeleted(it) && itemMatchesSearchQuery(it, state.q));
+    if (anyInFullPool && (state.ms.schemes.size > 0 || state.onlyStarred)) {
+      state.ms.schemes.clear();
+      state.onlyStarred = false;
+      renderOpenMsMenuContent();
+    }
+  }
+
+  syncHeaderControlsUI();
+  renderAll();
+  if (typeof renderFsSelectedPropPanel === "function") renderFsSelectedPropPanel();
+
+  if (searchMapFocusTimer) clearTimeout(searchMapFocusTimer);
+  searchMapFocusTimer = setTimeout(focusMapOnSearchMatches, 170);
+}
+
+function clearSearchQuery() {
+  const mainInp = document.getElementById("searchInput");
+  if (mainInp) mainInp.value = "";
+  const fsInp = document.getElementById("t2FsSearchInput");
+  if (fsInp) fsInp.value = "";
+  handleSearchQueryInput("", false);
+}
+
+function showAllSchemesInOneTable() {
+  resetFilterStateForMode();
+  state.q = "";
+  state.activeRoute = null;
+  const si = document.getElementById("searchInput");
+  if (si) si.value = "";
+  const fsi = document.getElementById("t2FsSearchInput");
+  if (fsi) fsi.value = "";
+  buildModeControls();
+  renderAll();
+  if (typeof renderFsSelectedPropPanel === "function") renderFsSelectedPropPanel();
+  zoomPreset("all");
+}
+
 function matchesCommonFilters(it) {
   const isDel = isItemDeleted(it);
   const inTrash = state.ms.portalFlags.has("TRASH");
@@ -8346,8 +8662,7 @@ function matchesCommonFilters(it) {
   }
 
   if (state.q) {
-    const hay = (it.name + " " + it.addr + " " + it.stopName + " " + it.schoolDesc + " " + (it.helperType || "") + " " + (it.wkDesc || "") + " " + it.agency + " " + (it.auditNote || "") + " " + getItemNote(it)).toLowerCase();
-    if (!hay.includes(state.q.toLowerCase())) return false;
+    if (!itemMatchesSearchQuery(it, state.q)) return false;
   }
   return true;
 }
@@ -8410,21 +8725,26 @@ function renderSingleRowHtml(it, isObsoleteDrawer = false) {
   const offRowCls = starredOff ? "row-offmarket-starred" : "";
   const rowTitleAttr = starredOff ? `title="已下架：该收藏房源已在网站下架（因您已收藏，系统为您保留记录）"` : "";
 
+  const q = state.q;
+  const hl = txt => (q ? highlightSearchHtml(txt, q) : txt);
+  const kwRowCls = q ? "row-kw-match" : "";
+
   const middleCols = `
     <td class="commute-line">
-      <div style="font-weight:700;color:#0f172a;">${it.helperType || "标准两房"}</div>
+      <div style="font-weight:700;color:#0f172a;">${hl(it.helperType || "标准两房")}</div>
     </td>
     <td class="commute-line">
-      <div><span class="route-dot" style="background:${rt.color};"></span>${it.schoolDesc}</div>
+      <div><span class="route-dot" style="background:${rt.color};"></span>${hl(it.schoolDesc)}</div>
     </td>
-    <td class="commute-line">${it.wkDesc || "港铁/巴士过海"}</td>
+    <td class="commute-line">${hl(it.wkDesc || "港铁/巴士过海")}</td>
   `;
 
+  const hlName = hl(it.name);
   const nameSpan = starredOff
-    ? `<span class="offtip-wrap" data-offtip="⚠️ 已下架：该收藏房源已在原网站下架"><span class="offmarket-strike">${it.name}</span></span>`
+    ? `<span class="offtip-wrap" data-offtip="⚠️ 已下架：该收藏房源已在原网站下架"><span class="offmarket-strike">${hlName}</span></span>`
     : (isObsoleteDrawer
-        ? `<span class="offmarket-strike">${it.name}</span>`
-        : `<span class="${it.isNew ? "new-estate-name" : ""}" style="${it.isAgentRec ? "color:#5b21b6;" : ""}">${it.name}</span>`);
+        ? `<span class="offmarket-strike">${hlName}</span>`
+        : `<span class="${it.isNew ? "new-estate-name" : ""}" style="${it.isAgentRec ? "color:#5b21b6;" : ""}">${hlName}</span>`);
 
   const nonAgentSchemes = getItemSchemes(it).filter(s => s.mode !== "agent");
   const schemesHtml = `
@@ -8443,12 +8763,12 @@ function renderSingleRowHtml(it, isObsoleteDrawer = false) {
   const priceDiffCellHtml = `
     <td>
       <span class="pdiff-pill ${auditMeta.cls}">${auditMeta.badge}</span>
-      <div class="pdiff-sub">${auditMeta.note}</div>
+      <div class="pdiff-sub">${hl(auditMeta.note)}</div>
     </td>
   `;
 
   return `
-    <tr id="row-${it.id}" class="tier-${itemTier} ${isSel} ${passCls} ${newCls} ${agentRowCls} ${offRowCls}" ${rowTitleAttr} onclick="selectRow('${it.id}')">
+    <tr id="row-${it.id}" class="tier-${itemTier} ${isSel} ${passCls} ${newCls} ${agentRowCls} ${offRowCls} ${kwRowCls}" ${rowTitleAttr} onclick="selectRow('${it.id}')">
       <td class="star-col" style="vertical-align:middle;" onclick="event.stopPropagation()">
         <input type="checkbox" class="star-chk" data-starkey="${escapeHtmlAttr(starKey)}" ${checked} title="实时同步收藏（地图显示五角星★）" />
       </td>
@@ -8458,11 +8778,11 @@ function renderSingleRowHtml(it, isObsoleteDrawer = false) {
           ${starredOff ? `<span class="tag tag-off" title="已下架">⚠️已下架</span>` : ""}
           ${(it.isNew && !offMkt) ? `<span class="new-flag-badge">🔥 新房源</span>` : ""}
           ${it.isAgentRec ? `<span class="agent-diff-tag">🤝 中介单列</span>` : ""}
-          <span class="tag tag-${itemTier}">${badgeTxt}</span>
+          <span class="tag tag-${itemTier}">${hl(badgeTxt)}</span>
           ${it.mtrWalk ? `<span class="tag" style="background:#ffedd5;color:#c2410c;border:1px solid #fdba74;">奥运站${it.mtrWalk}分</span>` : ""}
           ${nameSpan}
         </div>
-        <div class="estate-sub">${it.addr}</div>
+        <div class="estate-sub">${hl(it.addr)}</div>
         <div class="collab-inline-row" onclick="event.stopPropagation()">
           <button type="button" class="status-pill ${stMeta.cls}" data-starkey="${escapeHtmlAttr(starKey)}" onclick="cycleItemStatus('${escapeHtmlAttr(starKey)}', this, event)" title="点击切换看房状态（全家人实时同步）">${stMeta.label}</button>
           <input type="text" class="collab-note-inp ${noteCls}" data-starkey="${escapeHtmlAttr(starKey)}" value="${escapeHtmlAttr(noteVal)}" placeholder="📝 共享看房/议价备注..." />
@@ -8470,7 +8790,7 @@ function renderSingleRowHtml(it, isObsoleteDrawer = false) {
       </td>
       <td>${schemesHtml}</td>
       <td>
-        <div style="font-weight:700;">${it.rooms} · ${it.size} 呎</div>
+        <div style="font-weight:700;">${hl(it.rooms)} · ${it.size} 呎</div>
         <div class="estate-sub">楼龄：${ageHtml} · @$${unitRent}/呎</div>
       </td>
       <td>
@@ -8481,8 +8801,8 @@ function renderSingleRowHtml(it, isObsoleteDrawer = false) {
       ${priceDiffCellHtml}
       ${middleCols}
       <td onclick="event.stopPropagation()">
-        <div class="agency-badge ${agClass}">${it.portal}</div>
-        <div class="estate-sub" style="margin-bottom:3px;">${it.agency}</div>
+        <div class="agency-badge ${agClass}">${hl(it.portal)}</div>
+        <div class="estate-sub" style="margin-bottom:3px;">${hl(it.agency)}</div>
         <div class="btn-group">
           <a class="link-btn" href="${it.url}" target="_blank" rel="noopener noreferrer">看盘↗</a>
           <button class="copy-btn" onclick="copyUrl('${it.url}', this, event)">复制</button>
@@ -8537,7 +8857,16 @@ function renderTableOnly() {
   const obsoleteRows = getObsoleteUnstarredRows();
   updateStarPillCount();
   document.getElementById("countLabel").textContent = `当前筛选共 ${visibleRows.length} 套真盘`;
-  if (typeof syncFsFilterBarUI === "function") syncFsFilterBarUI();
+  const smHint = document.getElementById("searchMatchHint");
+  if (smHint) {
+    if (state.q) {
+      smHint.style.display = "inline-flex";
+      smHint.textContent = `🔍 关键词「${state.q}」匹配 ${visibleRows.length} 套 · 表格与地图已同步高亮`;
+    } else {
+      smHint.style.display = "none";
+    }
+  }
+  if (typeof syncHeaderControlsUI === "function") syncHeaderControlsUI();
 
   const tbody = document.getElementById("listingBody");
   tbody.innerHTML = visibleRows.map(it => renderSingleRowHtml(it, false)).join("");
@@ -8566,9 +8895,7 @@ function renderAll() {
 }
 
 document.getElementById("searchInput").addEventListener("input", e => {
-  state.q = e.target.value.trim();
-  syncHeaderControlsUI();
-  renderAll();
+  handleSearchQueryInput(e.target.value, false);
 });
 
 window.addEventListener("resize", resizeCanvas);
