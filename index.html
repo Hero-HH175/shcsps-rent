@@ -3,7 +3,7 @@
 <head>
 <meta charset="UTF-8" />
 <meta name="viewport" content="width=device-width, initial-scale=1.0, minimum-scale=0.15, maximum-scale=5.0, user-scalable=yes" />
-<title>嘉诺撒圣心私立部 · 1.校车地铁楼盘图 ⇄ 2.严选房源总表 ⇄ 3.小四早间作息指南（V40.0 新抓房源全量归并 · 丝滑秒选与双端地图高亮版）</title>
+<title>嘉诺撒圣心私立部 · 1.校车地铁楼盘图 ⇄ 2.严选房源总表 ⇄ 3.小四早间作息指南（V41.0 极速丝滑滚动 · 按钮选中高对比版）</title>
 <script src="leaflet_bundle.js?v=30.0"></script>
 <style>
   :root {
@@ -28,17 +28,22 @@
 
   * { box-sizing: border-box; }
 
-  html, body {
+  html {
+    margin: 0;
+    padding: 0;
+    overflow-x: clip;
+    -webkit-text-size-adjust: 100%;
+  }
+
+  body {
     margin: 0;
     padding: 0;
     font-family: -apple-system, BlinkMacSystemFont, "PingFang SC", "Hiragino Sans GB", "Microsoft YaHei", sans-serif;
     background: var(--bg);
     color: var(--ink);
     line-height: 1.4;
-    overflow-x: hidden;
-    overflow-y: auto;
+    overflow-x: clip;
     touch-action: pan-x pan-y pinch-zoom;
-    -webkit-text-size-adjust: 100%;
   }
 
   .container {
@@ -506,6 +511,12 @@
   .t2-fs-pill.star-pill.active {
     background: #f59e0b;
     border-color: #d97706;
+    color: #ffffff;
+  }
+
+  .t2-fs-pill.new-pill-btn.active {
+    background: #ea580c;
+    border-color: #c2410c;
     color: #ffffff;
   }
 
@@ -1060,8 +1071,7 @@
     align-items: center;
     justify-content: center;
     cursor: pointer;
-    filter: drop-shadow(0 2px 4px rgba(15, 23, 42, 0.38));
-    transition: transform 0.14s ease;
+    transition: transform 0.12s ease;
   }
 
   .t2-star-pin:hover {
@@ -1070,7 +1080,7 @@
 
   .t2-star-pin.sel-pulse,
   .t2-star-pin.kw-pulse {
-    filter: drop-shadow(0 3px 8px rgba(220, 38, 38, 0.58));
+    z-index: 20;
   }
 
   .t2-star-pin.sel-pulse::before,
@@ -1085,9 +1095,8 @@
     height: 30px;
     border-radius: 50%;
     border: 2.5px solid #dc2626;
-    box-shadow: 0 0 0 2px rgba(250, 204, 21, 0.55);
     pointer-events: none;
-    animation: t2StarRadar 1.3s cubic-bezier(0.16, 0.8, 0.3, 1) infinite;
+    animation: t2StarRadar 1.25s cubic-bezier(0.16, 0.8, 0.3, 1) 3 forwards;
   }
 
   .t2-star-pin.sel-pulse::after,
@@ -1498,72 +1507,72 @@
     display: inline-flex;
     align-items: center;
     gap: 5px;
-    border: 1.5px solid #2563eb;
-    background: linear-gradient(90deg, #eff6ff 0%, #dbeafe 100%);
-    color: #1d4ed8;
+    border: 1px solid #cbd5e1;
+    background: #f1f5f9;
+    color: #64748b;
     font-size: 12px;
-    font-weight: 800;
+    font-weight: 600;
     padding: 4.5px 12px;
     border-radius: 7px;
     cursor: pointer;
-    box-shadow: 0 2px 6px rgba(37, 99, 235, 0.14);
-    transition: all 0.14s ease;
+    box-shadow: none;
+    transition: background-color 0.14s ease, color 0.14s ease, border-color 0.14s ease;
   }
 
-  .all-schemes-btn:hover {
-    background: #1d4ed8;
-    color: #ffffff;
-    transform: translateY(-0.5px);
+  .all-schemes-btn:hover:not(.is-all-active) {
+    background: #e2e8f0;
+    border-color: #94a3b8;
+    color: #334155;
   }
 
   .all-schemes-btn.is-all-active {
     background: #1d4ed8;
-    border-color: #1e40af;
+    border: 1.5px solid #1e3a8a;
     color: #ffffff;
-    box-shadow: 0 2px 7px rgba(29, 78, 216, 0.26);
+    font-weight: 800;
+    box-shadow: 0 2px 7px rgba(29, 78, 216, 0.28);
   }
 
   .only-new-btn {
     display: inline-flex;
     align-items: center;
     gap: 5px;
-    border: 1.5px solid #ea580c;
-    background: linear-gradient(90deg, #fff7ed 0%, #ffedd5 100%);
-    color: #c2410c;
+    border: 1px solid #cbd5e1;
+    background: #f1f5f9;
+    color: #64748b;
     font-size: 12px;
-    font-weight: 800;
+    font-weight: 600;
     padding: 4.5px 12px;
     border-radius: 7px;
     cursor: pointer;
-    box-shadow: 0 2px 6px rgba(234, 88, 12, 0.14);
-    transition: all 0.14s ease;
+    box-shadow: none;
+    transition: background-color 0.14s ease, color 0.14s ease, border-color 0.14s ease;
   }
 
-  .only-new-btn:hover {
-    background: linear-gradient(135deg, #ea580c 0%, #dc2626 100%);
-    border-color: #c2410c;
-    color: #ffffff;
-    transform: translateY(-0.5px);
+  .only-new-btn:hover:not(.is-new-active) {
+    background: #e2e8f0;
+    border-color: #94a3b8;
+    color: #334155;
   }
 
   .only-new-btn.is-new-active {
-    background: linear-gradient(135deg, #ff1e56 0%, #ea580c 100%);
-    border-color: #be123c;
+    background: #ea580c;
+    border: 1.5px solid #9a3412;
     color: #ffffff;
-    box-shadow: 0 2px 8px rgba(225, 29, 72, 0.34);
+    font-weight: 800;
+    box-shadow: 0 2px 8px rgba(234, 88, 12, 0.32);
   }
 
   mark.kw-hl {
-    background: linear-gradient(180deg, #fef08a 0%, #fde047 100%);
+    background-color: #fde047;
     color: #991b1b;
     font-weight: 900;
     padding: 0 2.5px;
     border-radius: 3px;
-    box-shadow: 0 0 0 1px #f59e0b;
   }
 
-  tr.row-kw-match {
-    box-shadow: inset 3.5px 0 0 #f59e0b;
+  tr.row-kw-match > td:first-child {
+    border-left: 3.5px solid #f59e0b !important;
   }
 
   .sort-select {
@@ -1584,24 +1593,28 @@
     white-space: nowrap;
   }
 
-  /* Zero-Horizontal-Scroll Property Table (Right Pane) */
+  /* Zero-Horizontal-Scroll GPU-Composited Property Table (Right Pane) */
   .table-card {
     max-height: 82vh;
     min-height: 360px;
     width: 100%;
-    background: var(--card);
+    background-color: #ffffff;
     border: 1px solid var(--border);
-    border-radius: 10px;
+    border-radius: 8px;
     overflow-y: auto;
     overflow-x: hidden;
-    box-shadow: 0 2px 10px rgba(15, 23, 42, 0.04);
+    -webkit-overflow-scrolling: touch;
+    overscroll-behavior: contain;
+    transform: translateZ(0);
+    backface-visibility: hidden;
   }
 
   table {
     width: 100%;
     min-width: 0;
     table-layout: fixed;
-    border-collapse: collapse;
+    border-collapse: separate;
+    border-spacing: 0;
     font-size: 10.8px;
   }
 
@@ -1609,17 +1622,18 @@
     position: sticky;
     top: 0;
     z-index: 6;
-    background: #f1f5f9;
+    background-color: #f1f5f9;
     color: var(--ink);
     font-weight: 800;
     font-size: 10.3px;
     line-height: 1.22;
     text-align: left;
     padding: 5px 4px 6px;
-    box-shadow: inset 0 -2px 0 var(--border-strong);
+    border-bottom: 2px solid var(--border-strong);
     white-space: normal;
     word-break: break-word;
     vertical-align: bottom;
+    transform: translateZ(0);
   }
 
   .th-label {
@@ -1887,18 +1901,14 @@
   .sc-dual { background: #e0f2fe; color: #0369a1; border-color: #7dd3fc; }
   .sc-agent { background: #7c3aed; color: #ffffff; border-color: #6d28d9; font-weight: 900; }
 
-  /* Distinct Visual Styling for Agent-Recommended Rows ("中介推荐") */
-  tbody tr.row-agent-rec {
-    background: linear-gradient(90deg, #f5f3ff 0%, #faf5ff 55%, #ffffff 100%) !important;
-    box-shadow: inset 4px 0 0 #7c3aed;
+  /* Distinct Solid-Color Visual Styling for Agent-Recommended Rows (Zero tr gradient tessellation!) */
+  tbody tr.row-agent-rec > td {
+    background-color: #faf5ff;
   }
 
-  tbody tr.row-agent-rec:hover {
-    background: #ede9fe !important;
-  }
-
-  tbody tr.row-agent-merged {
-    box-shadow: inset 4px 0 0 #7c3aed;
+  tbody tr.row-agent-rec > td:first-child,
+  tbody tr.row-agent-merged > td:first-child {
+    border-left: 3.5px solid #7c3aed;
   }
 
   .agent-diff-tag {
@@ -1990,34 +2000,53 @@
 
   tbody tr {
     cursor: pointer;
-    transition: background 0.12s;
   }
 
   tbody td {
     padding: 6.5px 5px;
     border-bottom: 1px solid var(--border);
+    background-color: #ffffff;
     vertical-align: top;
     word-break: break-word;
-    overflow-wrap: anywhere;
     line-height: 1.34;
     -webkit-user-select: text;
     user-select: text;
   }
 
-  tbody tr:hover {
-    background: #eff6ff !important;
+  tbody tr.tier-S > td {
+    background-color: #f4fdf7;
   }
 
-  tbody tr.selected-row,
-  tbody tr.row-is-new.selected-row,
-  tbody tr.row-agent-rec.selected-row {
-    background: #dbeafe !important;
-    outline: 2px solid #2563eb;
-    outline-offset: -2px;
+  tbody tr.row-is-new > td {
+    background-color: #fffaf5;
   }
 
-  tbody tr.tier-S {
-    background: #f0fdf4;
+  tbody tr.row-is-new > td:first-child {
+    border-left: 3.5px solid #f97316;
+  }
+
+  tbody:not(.is-scrolling) tr:hover > td {
+    background-color: #eff6ff;
+  }
+
+  tbody:not(.is-scrolling) tr.row-agent-rec:hover > td {
+    background-color: #f3e8ff;
+  }
+
+  tbody tr.selected-row > td,
+  tbody tr.row-is-new.selected-row > td,
+  tbody tr.row-agent-rec.selected-row > td {
+    background-color: #dbeafe !important;
+    border-top: 1.5px solid #2563eb;
+    border-bottom: 1.5px solid #2563eb;
+  }
+
+  tbody tr.selected-row > td:first-child {
+    border-left: 3.5px solid #2563eb !important;
+  }
+
+  tbody tr.selected-row > td:last-child {
+    border-right: 2px solid #2563eb;
   }
 
   .estate-title {
@@ -2207,14 +2236,13 @@
   .new-flag-badge {
     display: inline-flex;
     align-items: center;
-    background: linear-gradient(135deg, #ff1e56 0%, #ff6b00 100%);
+    background-color: #ea580c;
     color: #ffffff;
     font-size: 10px;
     font-weight: 900;
     padding: 1.5px 6px;
     border-radius: 4px;
-    box-shadow: 0 2px 6px rgba(255, 30, 86, 0.35);
-    letter-spacing: 0.3px;
+    letter-spacing: 0.2px;
   }
 
   .new-estate-name {
@@ -2222,13 +2250,8 @@
     font-weight: 900;
   }
 
-  tbody tr.row-is-new {
-    background: linear-gradient(90deg, #fff7ed 0%, #ffffff 50%);
-  }
-
-  tbody tr.row-offmarket-starred {
-    position: relative;
-    background: #f8fafc !important;
+  tbody tr.row-offmarket-starred > td {
+    background-color: #f8fafc !important;
   }
 
   .offmarket-strike {
@@ -2411,30 +2434,45 @@
     opacity: 0.48;
   }
 
-  .collab-note-inp {
+  .collab-note-inp,
+  .collab-note-box {
     flex: 1;
     min-width: 0;
     width: 100%;
     border: 1px dashed #cbd5e1;
-    background: rgba(248, 250, 252, 0.85);
+    background-color: #f8fafc;
     color: var(--ink);
     font-size: 10px;
+    line-height: 1.3;
     padding: 2px 5px;
     border-radius: 4px;
     outline: none;
-    transition: border-color 0.14s, background 0.14s;
+  }
+
+  .collab-note-box {
+    cursor: text;
+    min-height: 19px;
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+  }
+
+  .collab-note-box .note-ph {
+    color: #94a3b8;
+    font-weight: 400;
   }
 
   .collab-note-inp:focus {
     border-style: solid;
     border-color: var(--blue);
-    background: #ffffff;
+    background-color: #ffffff;
   }
 
-  .collab-note-inp.has-note {
+  .collab-note-inp.has-note,
+  .collab-note-box.has-note {
     border-style: solid;
     border-color: #93c5fd;
-    background: #eff6ff;
+    background-color: #eff6ff;
     font-weight: 600;
   }
 
@@ -2673,6 +2711,8 @@
   .doc-folder-wrap.mode-rent .doc-sheet {
     border-radius: 0 12px 12px 12px;
     padding: 8px;
+    overflow: visible;
+    box-shadow: none;
   }
 
   .doc-folder-wrap.mode-schedule .doc-sheet {
@@ -3095,7 +3135,7 @@ window.__SUPABASE_CONFIG__ = {
     <div class="hero-top-line">
       <h1>嘉诺撒圣心学校私立部（坚道34号）· 校车地铁楼盘图 &amp; 多人协同选房 &amp; 早间作息指南</h1>
       <div class="hero-right-group">
-        <span class="hero-badge">V40.0 书签三页版 · 新抓房源自动归并全方案与地图 · 丝滑秒选双端高亮</span>
+        <span class="hero-badge">V41.0 书签三页版 · 极速丝滑滚动 · 按钮选中高对比与区域直达</span>
         <button type="button" class="cloud-mini-btn" style="background:rgba(16,185,129,0.32);border-color:rgba(110,231,183,0.6);" onclick="refreshListingsFeed(true)" title="同步全网最新上下架状态与租金变动">🔄 刷新房源</button>
         <span class="cloud-pill">
           <span class="cloud-dot syncing" id="cloudDot"></span>
@@ -3309,7 +3349,7 @@ window.__SUPABASE_CONFIG__ = {
             <button type="button" class="t2-fs-pill" data-fssm="agent" onclick="selectFsScheme('agent')">🤝 中介推荐</button>
             <span class="t2-style-sep" style="height:16px;"></span>
             <button type="button" class="t2-fs-pill star-pill" id="t2FsStarBtn" onclick="toggleHeaderStarFilter()">☆ 只看收藏</button>
-            <button type="button" class="t2-fs-pill" id="t2FsNewBtn" onclick="toggleOnlyNewListingsFilter()" style="border-color:#fdba74;color:#c2410c;">🔥 仅看近期新抓盘</button>
+            <button type="button" class="t2-fs-pill new-pill-btn" id="t2FsNewBtn" onclick="toggleOnlyNewListingsFilter()">🔥 仅看近期新抓盘</button>
             <select class="t2-fs-select" id="t2FsRouteSelect" onchange="selectFsRoute(this.value)" title="按校车子线路筛选高亮">
               <option value="">🚌 全部12条校车线</option>
             </select>
@@ -6263,6 +6303,10 @@ function applyCloudRowsToMemoryAndDOM(rows, isFullLoad = false) {
           inp.value = entry.note;
           inp.classList.toggle("has-note", !!entry.note.trim());
         }
+      });
+      document.querySelectorAll(`.collab-note-box[data-starkey="${CSS.escape(r.item_key)}"]`).forEach(box => {
+        box.classList.toggle("has-note", !!entry.note.trim());
+        box.innerHTML = entry.note ? escapeHtmlAttr(entry.note) : '<span class="note-ph">📝 共享看房/议价备注...</span>';
       });
     }
   });
@@ -9332,7 +9376,7 @@ function renderSingleRowHtml(it, isObsoleteDrawer = false) {
         <div class="estate-sub">${hl(it.addr)}</div>
         <div class="collab-inline-row">
           <button type="button" class="status-pill ${stMeta.cls}" data-starkey="${escapeHtmlAttr(starKey)}" onclick="cycleItemStatus('${escapeHtmlAttr(starKey)}', this, event)" title="点击切换看房状态（全家人实时同步）">${stMeta.label}</button>
-          <input type="text" class="collab-note-inp ${noteCls}" data-starkey="${escapeHtmlAttr(starKey)}" value="${escapeHtmlAttr(noteVal)}" onclick="event.stopPropagation()" placeholder="📝 共享看房/议价备注..." />
+          <div class="collab-note-box ${noteCls}" data-starkey="${escapeHtmlAttr(starKey)}" onclick="activateNoteEditor(this, event)" title="点击输入共享看房/议价备注">${noteVal ? escapeHtmlAttr(noteVal) : '<span class="note-ph">📝 共享看房/议价备注...</span>'}</div>
         </div>
       </td>
       <td>${schemesHtml}</td>
@@ -9360,6 +9404,58 @@ function renderSingleRowHtml(it, isObsoleteDrawer = false) {
   `;
 }
 
+function activateNoteEditor(boxEl, ev) {
+  if (ev) ev.stopPropagation();
+  if (!boxEl) return;
+  const sk = boxEl.getAttribute("data-starkey");
+  if (!sk) return;
+
+  const curVal = getCollabEntry(sk).note || "";
+  const inp = document.createElement("input");
+  inp.type = "text";
+  inp.className = "collab-note-inp" + (curVal.trim() ? " has-note" : "");
+  inp.setAttribute("data-starkey", sk);
+  inp.placeholder = "📝 共享看房/议价备注...";
+  inp.value = curVal;
+  inp.addEventListener("click", e => e.stopPropagation());
+  inp.addEventListener("input", e => {
+    const val = e.target.value;
+    getCollabEntry(sk).note = val;
+    e.target.classList.toggle("has-note", !!val.trim());
+    scheduleDebouncedCloudField(sk, "note", val);
+  });
+
+  const finishEdit = () => {
+    const val = inp.value;
+    getCollabEntry(sk).note = val;
+    const pKey = `${sk}::note`;
+    if (pKey in PENDING_TIMERS || pKey in PENDING_FIELD_VALS) {
+      pushCloudFieldNow(sk, "note", val, true);
+    }
+    const newBox = document.createElement("div");
+    newBox.className = "collab-note-box" + (val.trim() ? " has-note" : "");
+    newBox.setAttribute("data-starkey", sk);
+    newBox.title = "点击输入共享看房/议价备注";
+    newBox.innerHTML = val ? escapeHtmlAttr(val) : '<span class="note-ph">📝 共享看房/议价备注...</span>';
+    newBox.onclick = e => activateNoteEditor(newBox, e);
+    if (inp.parentNode) inp.parentNode.replaceChild(newBox, inp);
+  };
+
+  inp.addEventListener("blur", finishEdit);
+  inp.addEventListener("keydown", e => {
+    if (e.key === "Enter") {
+      e.preventDefault();
+      inp.blur();
+    }
+  });
+
+  if (boxEl.parentNode) {
+    boxEl.parentNode.replaceChild(inp, boxEl);
+    inp.focus();
+    try { inp.setSelectionRange(inp.value.length, inp.value.length); } catch (_) {}
+  }
+}
+
 function bindRowEvents(container) {
   if (!container) return;
   container.querySelectorAll(".star-chk").forEach(chk => {
@@ -9380,24 +9476,24 @@ function bindRowEvents(container) {
       if (typeof renderFsSelectedPropPanel === "function") renderFsSelectedPropPanel();
     });
   });
-
-  container.querySelectorAll(".collab-note-inp").forEach(inp => {
-    inp.addEventListener("input", e => {
-      const sk = e.target.getAttribute("data-starkey");
-      const val = e.target.value;
-      getCollabEntry(sk).note = val;
-      e.target.classList.toggle("has-note", !!val.trim());
-      scheduleDebouncedCloudField(sk, "note", val);
-    });
-    inp.addEventListener("blur", e => {
-      const sk = e.target.getAttribute("data-starkey");
-      const pKey = `${sk}::note`;
-      if (pKey in PENDING_TIMERS || pKey in PENDING_FIELD_VALS) {
-        pushCloudFieldNow(sk, "note", e.target.value, true);
-      }
-    });
-  });
 }
+
+// Suppress expensive hover background repaints while actively scrolling the table (120fps zero-jank guard)
+(function initSmoothTableScrollGuard() {
+  const tc = document.querySelector("#rightTablePane .table-card");
+  const tb = document.getElementById("listingBody");
+  if (!tc || !tb) return;
+  let scrollIdleTimer = 0;
+  tc.addEventListener("scroll", () => {
+    if (!tb.classList.contains("is-scrolling")) {
+      tb.classList.add("is-scrolling");
+    }
+    clearTimeout(scrollIdleTimer);
+    scrollIdleTimer = setTimeout(() => {
+      tb.classList.remove("is-scrolling");
+    }, 110);
+  }, { passive: true });
+})();
 
 function renderTableOnly() {
   visibleRows = getFilteredRows();
