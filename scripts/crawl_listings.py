@@ -95,12 +95,13 @@ def verify_centa_ref_alive(ref_no: str) -> bool:
 
 
 def check_28hse_alive(url: str) -> bool:
-    """Checks if a 28Hse property detail URL is still active."""
+    """Checks if a 28Hse or Squarefoot property detail URL is still active."""
     m = re.search(r"property-(\d+)", url)
     if not m:
         return True
     prop_id = m.group(1)
-    check_url = f"https://www.28hse.com/rent/apartment/property-{prop_id}"
+    host = "www.squarefoot.com.hk" if "squarefoot.com" in url else "www.28hse.com"
+    check_url = f"https://{host}/rent/apartment/property-{prop_id}"
     try:
         out = subprocess.check_output(
             ["curl", "-sSL", "-m", "10", "-w", "\n__HTTP_CODE__:%{http_code}", "-A", "Mozilla/5.0", check_url],
@@ -128,12 +129,39 @@ def t2s_basic(txt: str) -> str:
 
 
 def route_info_for_hk_island(hma: str, db: str, est: str):
-    """Maps HK Island HMA/estate to SHCSPS official school bus route, fee, and commute minutes."""
+    """Maps HK Island HMA/estate to SHCSPS official school bus route, canonical zone, fee, and commute minutes."""
     s_hma = t2s_basic(hma)
     s_est = t2s_basic(est)
     # Exclude non-bus remote areas
     if any(x in s_hma for x in ["赤柱", "石澳", "浅水湾", "大潭", "山顶", "愉景湾"]):
         return None
+    if any(x in s_hma for x in ["西半山", "中半山"]) or any(x in s_est for x in ["坚道", "罗便臣道", "西摩道", "干德道", "般咸道", "柏道"]):
+        rid = "R09_BON" if any(x in s_est for x in ["般咸", "柏道", "嘉丽苑", "豫苑", "宝威阁"]) else "R10_ML"
+        return (rid, "西半山/中上环", 1120, 8, 21)
+    if any(x in s_hma for x in ["上环", "中环"]):
+        return ("R06_CH", "西半山/中上环", 1120, 10, 17)
+    if any(x in s_hma for x in ["坚尼地城"]) or any(x in s_est for x in ["泓都", "高逸华轩", "加多近", "卑路乍"]):
+        return ("R08_KT", "坚尼地城海旁", 1135, 16, 18)
+    if any(x in s_hma for x in ["西营盘", "石塘咀", "西环"]):
+        rid = "R07_SYP" if any(x in s_est for x in ["均益", "朝光", "兆安", "艺里坊", "尚逸", "瑧璈", "普顿"]) else "R08_KT"
+        return (rid, "西营盘/石塘咀/港大", 1120 if rid == "R07_SYP" else 1135, 13, 17)
+    if any(x in s_hma for x in ["湾仔", "铜锣湾", "大坑", "跑马地", "天后", "炮台山", "北角半山"]):
+        fee = 1495 if any(x in s_hma for x in ["大坑", "炮台山", "北角半山"]) else 1225
+        return ("R05_WC", "湾仔", fee, 17, 24)
+    if any(x in s_hma for x in ["北角"]):
+        return ("R04_NP", "北角/太古/西湾河", 1375, 21, 30)
+    if any(x in s_hma for x in ["太古城", "筲箕湾"]) and any(x in s_est for x in ["太古城", "耀东", "兴东", "天悦"]):
+        return ("R03_TKS", "北角/太古/西湾河", 1445, 24, 34)
+    if any(x in s_hma for x in ["柴湾", "小西湾", "杏花"]):
+        return ("R01_SSW", "北角/太古/西湾河", 1605, 27, 38)
+    if any(x in s_hma for x in ["鰂鱼涌", "太古城", "康怡", "西湾河", "筲箕湾"]):
+        return ("R02_SWH", "北角/太古/西湾河", 1445, 24, 34)
+    if "港岛南岸" in s_est or "黄竹坑" in s_hma or any(x in s_hma for x in ["海怡", "鸭脷洲"]):
+        fee = 1605 if ("港岛南岸" in s_est or "黄竹坑" in s_hma) else 1540
+        return ("R11_ALC", "南区海怡", fee, 25, 28)
+    if db == "南區" or any(x in s_hma for x in ["香港仔", "薄扶林", "置富", "田湾", "华富", "华贵"]):
+        return ("R12_POK", "南区海怡", 1495, 24, 32)
+    return None
     if any(x in s_hma for x in ["西半山", "中半山"]) or any(x in s_est for x in ["坚道", "罗便臣道", "西摩道", "干德道", "般咸道"]):
         return ("WEST", "西半山/般咸道", 1120, 8, 21)
     if any(x in s_hma for x in ["上环", "中环"]):
@@ -219,7 +247,7 @@ def main():
                     price_updates[sk] = new_r
             elif centa_feed_healthy and ref:
                 centa_missing_candidates.append((sk, ref))
-        elif "28hse.com" in url:
+        elif "28hse.com" in url or "squarefoot.com" in url:
             hse_candidates.append((sk, url))
 
     # Double-verify CentaNet missing candidates
@@ -252,7 +280,7 @@ def main():
         sc = p.get("scope") or {}
         hma = sc.get("hma") or ""
         raw_name = ("%s %s %s" % (p.get("bigEstateName") or "", p.get("estateName") or "", p.get("buildingName") or "")).strip()
-        if hma not in ("奧運站", "大角咀") and not any(k in raw_name for k in oly_estates):
+        if hma not in ("奧運站", "大角咀"):
             continue
         if not any(k in raw_name for k in oly_estates):
             continue
@@ -281,21 +309,20 @@ def main():
         sname = t2s_basic(raw_name)
         saddr = t2s_basic(p.get("address") or "奥运站片区")
         tier = "N" if rent > 33000 else ("B3" if beds >= 3 else "C")
-        zone = (
-            "奥运站上盖零距离(1-5分)" if oly_walk <= 5
-            else ("港湾豪庭(性价比3房)" if "港湾豪庭" in sname else ("奥运海滨(穿梭巴+步8分)" if oly_walk >= 8 else "奥运站天桥直连(1-6分)"))
-        )
+        oly_modes = ["olympic"]
+        if beds >= 3 and rent <= 33000:
+            oly_modes.append("helper")
         discovered[sk] = {
             "id": f"new-oly-{ref}",
             "starKey": sk,
-            "modes": ["olympic"],
+            "modes": oly_modes,
             "name": f"{sname}（{l2 or str(beds)+'房'}）",
-            "zone": zone,
+            "zone": "九龙奥运站",
             "addr": f"奥运 {saddr}（距奥运站步行约{oly_walk}分钟）",
             "lng": float(gm["lng"]),
             "lat": float(gm["lat"]),
-            "routeId": "CW",
-            "stopName": "奥运站→香港站接$1,120校车",
+            "routeId": "R06_CH",
+            "stopName": "奥运站→香港站接⑥车$1,120校车",
             "mtrWalk": oly_walk,
             "rooms": f"正{beds}房" if beds >= 3 else f"大{beds}房",
             "helperType": "独立有窗第3房住菲佣" if beds >= 3 else f"{size}呎阔绰两房梗厨",
