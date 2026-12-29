@@ -1,6 +1,6 @@
 {
-  "updatedAt": "2026-12-29 10:56",
-  "scannedTotal": 3649,
+  "updatedAt": "2026-12-29 20:25",
+  "scannedTotal": 3658,
   "offMarketKeys": [
     "https://hk.centanet.com/findproperty/detail/%e6%9d%8f%e8%8a%b1%e9%82%a8_dgd930",
     "https://hk.centanet.com/findproperty/detail/%e6%9d%8f%e8%8a%b1%e9%82%a8_dge382",
@@ -9,8 +9,12 @@
     "https://hk.centanet.com/findproperty/detail/%e6%b5%b7%e6%80%a1%e5%8d%8a%e5%b3%b6_tja106"
   ],
   "priceUpdates": {
+    "https://hk.centanet.com/findproperty/detail/%e5%ad%b8%e5%a3%ab%e8%87%ba_lin000": 31000,
+    "https://hk.centanet.com/findproperty/detail/%e7%be%85%e4%be%bf%e8%87%a3%e9%81%9344%e8%99%9f_lar099": 29800,
     "https://hk.centanet.com/findproperty/detail/%e6%b5%b7%e5%be%b7%e5%9c%92_drh828": 28000,
-    "https://hk.centanet.com/findproperty/detail/%e6%81%86%e9%be%8d%e9%96%a3_liq490": 35000
+    "https://hk.centanet.com/findproperty/detail/%e6%81%86%e9%be%8d%e9%96%a3_liq490": 35000,
+    "https://hk.centanet.com/findproperty/detail/%e7%b6%ad%e6%b8%af%e7%81%a3_svx209": 35800,
+    "https://hk.centanet.com/findproperty/detail/%e6%b5%b7%e6%a1%83%e7%81%a3_syf848": 24000
   },
   "newListings": [
     {
@@ -31,7 +35,7 @@
       "helperType": "502呎阔绰两房梗厨",
       "size": 502,
       "age": 18,
-      "rent": 23500,
+      "rent": 24000,
       "busFee": 1120,
       "schoolMins": 16,
       "olyRank": 12,
@@ -42,7 +46,7 @@
       "wkDesc": "<span class='commute-fast'>9分到西九龙站</span>：奥运站东涌线1站2分直达九龙站",
       "portal": "中原地产",
       "agency": "中原实时新盘 SYF848",
-      "url": "https://hk.centanet.com/findproperty/detail/%E6%B5%B7%E6%A1%83%E7%81%A3_SYF848?fromagent=49587",
+      "url": "https://hk.centanet.com/findproperty/detail/%E6%B5%B7%E6%A1%83%E7%81%A3_SYF848",
       "isNew": true,
       "firstSeenAt": "2026-12-29 02:57"
     },
